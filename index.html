@@ -932,6 +932,36 @@ window.uwAnimate=()=>{$('uw-animated').animate([{transform:'scale(1)',opacity:.3
 </script>
 <!-- UW ADVANCED 10 END -->
 
+
+<!-- UW TOOLBOX 10 START -->
+<div id="uw-toolbox" style="position:fixed;left:12px;top:100px;z-index:99996;font:14px Arial">
+<button onclick="document.getElementById('uw-toolbox-panel').style.display='block'" style="background:#06b6d4;color:#082f49;padding:12px;border:0;border-radius:18px;font-weight:bold">🧰 Toolbox</button>
+<div id="uw-toolbox-panel" style="display:none;background:#101827;color:white;padding:14px;border-radius:15px;width:min(300px,85vw);max-height:70vh;overflow:auto">
+<button onclick="document.getElementById('uw-toolbox-panel').style.display='none'">✕ Close</button>
+<h3>🧰 UshanuWorld Toolbox</h3>
+<section><h4>📰 Live News</h4><button onclick="window.open('https://news.google.com/','_blank')">Open News</button></section>
+<section><h4>🌍 Country Information</h4><input id="uw-country" placeholder="Country name"><button onclick="uwCountry()">Search</button><p id="uw-country-result"></p></section>
+<section><h4>💱 Currency Converter</h4><input id="uw-money" type="number" placeholder="Amount"><select id="uw-currency"><option value="USD">USD to INR</option><option value="EUR">EUR to INR</option><option value="GBP">GBP to INR</option></select><button onclick="uwCurrency()">Convert</button><p id="uw-currency-result">Uses an online search for current rates.</p></section>
+<section><h4>📅 Calendar</h4><input type="date" id="uw-calendar"><p id="uw-calendar-result"></p></section>
+<section><h4>⏰ Alarm Clock</h4><input type="time" id="uw-alarm"><button onclick="uwSetAlarm()">Set Alarm</button><p id="uw-alarm-result"></p></section>
+<section><h4>🎨 Color Picker</h4><input type="color" id="uw-color" value="#7138df"><button onclick="document.body.style.background=document.getElementById('uw-color').value">Apply Color</button></section>
+<section><h4>✍️ Word Counter</h4><textarea id="uw-words" placeholder="Write text..." style="width:95%;height:65px"></textarea><button onclick="uwCount()">Count</button><p id="uw-word-result"></p></section>
+<section><h4>📄 QR Code Generator</h4><input id="uw-qr-text" placeholder="Text or website URL"><button onclick="uwQR()">Create QR</button><div id="uw-qr-result"></div><p>QR image uses an external QR service.</p></section>
+<section><h4>🔗 URL Shortener</h4><button onclick="window.open('https://tinyurl.com/','_blank')">Open URL Shortener</button></section>
+<section><h4>🧩 Puzzle Game</h4><p id="uw-puzzle">What has keys but cannot open locks?</p><button onclick="alert('A piano!')">Show Answer</button><button onclick="document.getElementById('uw-puzzle').textContent='What has hands but cannot clap?'">Next Puzzle</button></section>
+</div></div>
+<script>
+(function(){
+window.uwCountry=()=>{let v=document.getElementById('uw-country').value.trim();if(!v)return;window.open('https://www.google.com/search?q='+encodeURIComponent(v+' country information'),'_blank');document.getElementById('uw-country-result').textContent='Opened country information search.'};
+window.uwCurrency=()=>{let v=document.getElementById('uw-money').value,c=document.getElementById('uw-currency').value;if(!v||Number(v)<=0)return;window.open('https://www.google.com/search?q='+encodeURIComponent(v+' '+c+' to INR current rate'),'_blank')};
+document.getElementById('uw-calendar').addEventListener('change',e=>document.getElementById('uw-calendar-result').textContent=e.target.value);
+window.uwSetAlarm=()=>{let v=document.getElementById('uw-alarm').value;if(!v)return;let [h,m]=v.split(':').map(Number),now=new Date(),d=new Date();d.setHours(h,m,0,0);if(d<=now)d.setDate(d.getDate()+1);let ms=d-now;document.getElementById('uw-alarm-result').textContent='Alarm set in '+Math.round(ms/60000)+' minutes. Keep this page open.';setTimeout(()=>{alert('⏰ UshanuWorld Alarm!');},ms)};
+window.uwCount=()=>{let t=document.getElementById('uw-words').value;document.getElementById('uw-word-result').textContent='Words: '+(t.trim()?t.trim().split(/\s+/).length:0)+' | Characters: '+t.length};
+window.uwQR=()=>{let v=document.getElementById('uw-qr-text').value.trim(),box=document.getElementById('uw-qr-result');box.innerHTML='';if(!v)return;let img=document.createElement('img');img.alt='QR code';img.width=180;img.height=180;img.src='https://api.qrserver.com/v1/create-qr-code/?size=180x180&data='+encodeURIComponent(v);box.append(img)};
+})();
+</script>
+<!-- UW TOOLBOX 10 END -->
+
 </body></html>
 
 <style>
