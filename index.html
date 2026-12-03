@@ -890,6 +890,48 @@ window.uwCountdown=()=>{
 </script>
 <!-- UW PREMIUM 10 END -->
 
+
+<!-- UW ADVANCED 10 START -->
+<div id="uw-advanced" style="position:fixed;right:12px;top:100px;z-index:99997;font:14px Arial">
+<button onclick="document.getElementById('uw-advanced-box').style.display='block'" style="background:#e879f9;color:#171326;border:0;padding:12px;border-radius:20px;font-weight:bold">🏆 More Fun</button>
+<div id="uw-advanced-box" style="display:none;background:#171326;color:white;padding:14px;border-radius:15px;width:min(300px,85vw);max-height:70vh;overflow:auto">
+<button onclick="document.getElementById('uw-advanced-box').style.display='none'">✕ Close</button>
+<h3>🏆 UshanuWorld Fun Zone</h3>
+<h4>🎮 Gaming Leaderboard</h4>
+<input id="uw-player" placeholder="Player name">
+<input id="uw-score" type="number" placeholder="Score">
+<button onclick="uwAddScore()">Add Score</button><ol id="uw-leaderboard"></ol>
+<h4>🎯 Daily Challenge</h4><p id="uw-challenge">Click for today's challenge!</p><button onclick="uwChallenge()">Get Challenge</button>
+<h4>🧠 Quiz Game</h4><p id="uw-quiz"></p><button onclick="uwQuiz()">New Question</button>
+<h4>🎨 Background Customizer</h4>
+<button onclick="document.body.style.background='#101827'">Blue</button><button onclick="document.body.style.background='#30104b'">Purple</button><button onclick="document.body.style.background='#164e3b'">Green</button>
+<h4>🔊 Sound Effects</h4><button onclick="uwSound()">Play Sound</button>
+<h4>📸 Photo Gallery</h4><input type="file" id="uw-photos" accept="image/*" multiple><div id="uw-gallery"></div>
+<h4>🎂 Birthday Countdown</h4><input type="date" id="uw-birthday"><button onclick="uwBirthday()">Calculate</button><p id="uw-birthday-result"></p>
+<h4>📊 Local Visit Counter</h4><p id="uw-visits"></p>
+<h4>🌈 Text Animation</h4><p id="uw-animated">Welcome to UshanuWorld!</p><button onclick="uwAnimate()">Animate</button>
+<h4>🌙 Display Mode</h4><button onclick="document.body.style.filter='invert(1) hue-rotate(180deg)'">Toggle Display</button><button onclick="document.body.style.filter=''">Reset</button>
+</div></div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+let scores=JSON.parse(localStorage.getItem('uw-scores')||'[]');
+function draw(){ $('uw-leaderboard').innerHTML='';scores.sort((a,b)=>b.score-a.score).slice(0,10).forEach(x=>{let li=document.createElement('li');li.textContent=x.name+' — '+x.score;$('uw-leaderboard').append(li)});}
+window.uwAddScore=()=>{let name=$('uw-player').value.trim(),score=Number($('uw-score').value);if(!name||!Number.isFinite(score)||score<0)return;scores.push({name,score});localStorage.setItem('uw-scores',JSON.stringify(scores));draw();};
+draw();
+const challenges=['Learn something new today!','Solve a puzzle!','Play a new game!','Share your favourite website feature!'];
+window.uwChallenge=()=>{$('uw-challenge').textContent=challenges[new Date().getDate()%challenges.length]};
+const questions=[['Which planet is called the Red Planet?',['Mars','Venus','Jupiter'],0],['How many days are in a week?',['5','7','10'],1],['Which is the largest ocean?',['Atlantic','Indian','Pacific'],2]];
+window.uwQuiz=()=>{let q=questions[Math.floor(Math.random()*questions.length)],ans=prompt(q[0]+'\n0: '+q[1][0]+'\n1: '+q[1][1]+'\n2: '+q[1][2]);if(ans!==null)alert(Number(ans)===q[2]?'Correct!':'Good try! Correct answer: '+q[1][q[2]])};
+window.uwSound=()=>{try{let c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=660;g.gain.value=.08;o.start();o.stop(c.currentTime+.18)}catch(e){alert('Sound unavailable')}};
+$('uw-photos').addEventListener('change',e=>{for(let f of e.target.files){let img=document.createElement('img');img.src=URL.createObjectURL(f);img.style='width:85px;height:85px;object-fit:cover;margin:4px;border-radius:8px';$('uw-gallery').append(img)}});
+window.uwBirthday=()=>{let v=$('uw-birthday').value;if(!v)return;let d=new Date(v+'T00:00:00'),now=new Date();d.setFullYear(now.getFullYear());if(d<now)d.setFullYear(now.getFullYear()+1);$('uw-birthday-result').textContent=Math.ceil((d-now)/86400000)+' days to go!'};
+let visits=Number(localStorage.getItem('uw-visits')||0)+1;localStorage.setItem('uw-visits',visits);$('uw-visits').textContent='Visits on this browser: '+visits+' (local demo)';
+window.uwAnimate=()=>{$('uw-animated').animate([{transform:'scale(1)',opacity:.3},{transform:'scale(1.2)',opacity:1},{transform:'scale(1)',opacity:1}],{duration:900})};
+})();
+</script>
+<!-- UW ADVANCED 10 END -->
+
 </body></html>
 
 <style>
