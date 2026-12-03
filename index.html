@@ -813,6 +813,80 @@ document.getElementById('uw-audio-file').addEventListener('change',function(){
 </script>
 <!-- UW ALL FEATURES END -->
 
+
+<!-- UW PREMIUM 10 START -->
+<div id="uw-premium" style="position:fixed;left:12px;bottom:16px;z-index:99998;font:14px Arial">
+<button onclick="document.getElementById('uw-premium-box').style.display='block'" style="background:#8b5cf6;color:white;padding:12px;border:0;border-radius:20px">🚀 Premium Tools</button>
+<div id="uw-premium-box" style="display:none;background:#171326;color:white;padding:14px;border-radius:15px;width:min(300px,85vw);max-height:70vh;overflow:auto;margin-top:6px">
+<button onclick="document.getElementById('uw-premium-box').style.display='none'">✕ Close</button>
+<h3>✨ UshanuWorld Tools</h3>
+<hr>
+<h4>🎨 Theme Customizer</h4>
+<button onclick="document.body.style.background='#101827'">Dark Blue</button>
+<button onclick="document.body.style.background='#30104b'">Purple</button>
+<button onclick="document.body.style.background='#164e3b'">Green</button>
+<h4>📝 Personal Notes</h4>
+<textarea id="uw-notes" placeholder="Write notes..." style="width:95%;height:65px"></textarea>
+<button onclick="localStorage.setItem('uw-notes',document.getElementById('uw-notes').value)">Save Notes</button>
+<h4>📅 Event Countdown</h4>
+<input type="datetime-local" id="uw-event-date">
+<button onclick="uwCountdown()">Start Countdown</button><p id="uw-event-result"></p>
+<h4>⏱️ Stopwatch</h4>
+<p id="uw-stopwatch">0 seconds</p>
+<button onclick="uwStart()">Start</button><button onclick="uwStop()">Stop</button><button onclick="uwReset()">Reset</button>
+<h4>🧮 Calculator</h4>
+<input id="uw-calc-a" type="number" placeholder="First number">
+<input id="uw-calc-b" type="number" placeholder="Second number">
+<button onclick="uwCalculate('+')">+</button><button onclick="uwCalculate('-')">−</button><button onclick="uwCalculate('*')">×</button><button onclick="uwCalculate('/')">÷</button><p id="uw-calc-result"></p>
+<h4>🎲 Random Number</h4>
+<input id="uw-rmin" type="number" placeholder="Minimum">
+<input id="uw-rmax" type="number" placeholder="Maximum">
+<button onclick="uwRandom()">Generate</button><p id="uw-random-result"></p>
+<h4>🔐 Password Generator</h4>
+<button onclick="uwPassword()">Generate Password</button><p id="uw-password"></p>
+<h4>📋 To-Do List</h4>
+<input id="uw-todo-input" placeholder="New task">
+<button onclick="uwTodo()">Add Task</button><ul id="uw-todo-list"></ul>
+<h4>🌐 Translator</h4>
+<button onclick="window.open('https://translate.google.com/','_blank')">Open Google Translate</button>
+<h4>📤 Share Website</h4>
+<button onclick="navigator.share?navigator.share({title:'UshanuWorld',url:location.href}):navigator.clipboard.writeText(location.href)">Share / Copy Link</button>
+</div></div>
+<script>
+(function(){
+const n=document.getElementById('uw-notes');if(n)n.value=localStorage.getItem('uw-notes')||'';
+let sec=0,clock=null;
+window.uwStart=()=>{if(!clock)clock=setInterval(()=>{sec++;document.getElementById('uw-stopwatch').textContent=sec+' seconds'},1000)};
+window.uwStop=()=>{clearInterval(clock);clock=null};
+window.uwReset=()=>{uwStop();sec=0;document.getElementById('uw-stopwatch').textContent='0 seconds'};
+window.uwCalculate=op=>{
+ let a=Number(document.getElementById('uw-calc-a').value),b=Number(document.getElementById('uw-calc-b').value);
+ let r=op==='+'?a+b:op==='-'?a-b:op==='*'?a*b:b===0?'Cannot divide by zero':a/b;
+ document.getElementById('uw-calc-result').textContent='Result: '+r;
+};
+window.uwRandom=()=>{
+ let a=Number(document.getElementById('uw-rmin').value),b=Number(document.getElementById('uw-rmax').value);
+ document.getElementById('uw-random-result').textContent=Number.isFinite(a)&&Number.isFinite(b)&&b>=a?'Result: '+Math.floor(Math.random()*(b-a+1))+a:'Enter a valid range';
+};
+window.uwPassword=()=>{
+ let chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%';
+ let out='';for(let i=0;i<14;i++)out+=chars[Math.floor(Math.random()*chars.length)];
+ document.getElementById('uw-password').textContent=out;
+};
+window.uwTodo=()=>{
+ let i=document.getElementById('uw-todo-input'),v=i.value.trim();if(!v)return;
+ let li=document.createElement('li'),c=document.createElement('input'),t=document.createElement('span');
+ c.type='checkbox';t.textContent=' '+v+' ';c.onchange=()=>t.style.textDecoration=c.checked?'line-through':'none';
+ li.append(c,t);document.getElementById('uw-todo-list').append(li);i.value='';
+};
+window.uwCountdown=()=>{
+ let d=new Date(document.getElementById('uw-event-date').value);
+ document.getElementById('uw-event-result').textContent=isNaN(d)?'Choose a date first':d<=new Date()?'Date has passed':Math.ceil((d-new Date())/86400000)+' days remaining';
+};
+})();
+</script>
+<!-- UW PREMIUM 10 END -->
+
 </body></html>
 
 <style>
