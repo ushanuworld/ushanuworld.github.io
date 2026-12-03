@@ -688,6 +688,93 @@ const q=document.getElementById('uwMusicQuery').value.trim();
 if(q)window.open('https://music.youtube.com/search?q='+encodeURIComponent(q),'_blank','noopener');
 });
 </script>
+
+<!-- UW SMART ASSISTANT START -->
+<style>
+#uw-ai{max-width:650px;margin:35px auto;padding:20px;border-radius:20px;background:#17152b;color:white;font-family:Arial}
+#uw-ai h2{text-align:center}
+#uw-chat{height:260px;overflow:auto;background:#ffffff10;border-radius:12px;padding:12px}
+.uw-msg{padding:10px 13px;margin:8px 0;border-radius:12px;background:#ffffff18;overflow-wrap:anywhere}
+.uw-user{background:#6845bd;text-align:right}
+#uw-ai input{width:100%;box-sizing:border-box;padding:13px;border-radius:10px;border:0;margin:10px 0}
+#uw-ai button{padding:10px 14px;margin:4px;border:0;border-radius:10px;background:#8055e9;color:white;cursor:pointer}
+</style>
+<section id="uw-ai">
+<h2>🤖 UshanuWorld Assistant</h2>
+<p style="text-align:center">Ask something about this website</p>
+<div id="uw-chat" aria-live="polite">
+<div class="uw-msg">Hello! Welcome to UshanuWorld. How can I help?</div>
+</div>
+<div>
+<button data-question="What is UshanuWorld?">About</button>
+<button data-question="How can I contact the owner?">Contact</button>
+<button data-question="Show social media information">Social Media</button>
+</div>
+<form id="uw-ai-form">
+<input id="uw-ai-input" placeholder="Ask a question..." autocomplete="off" required>
+<button type="submit">Send ➤</button>
+</form>
+<button id="uw-ai-copy">Copy last answer</button>
+</section>
+<script>
+(()=>{
+const chat=document.getElementById("uw-chat");
+const form=document.getElementById("uw-ai-form");
+const input=document.getElementById("uw-ai-input");
+let last="";
+function say(message,who){
+ const d=document.createElement("div");
+ d.className="uw-msg "+(who==="user"?"uw-user":"");
+ d.textContent=message;
+ chat.appendChild(d);
+ chat.scrollTop=chat.scrollHeight;
+ if(who!=="user")last=message;
+}
+function answer(q){
+ const x=q.toLowerCase();
+ if(x.includes("about")||x.includes("ushanu")||x.includes("who")){
+  return "UshanuWorld is the personal website of Ushanu Bairagi.";
+ }
+ if(x.includes("contact")||x.includes("email")){
+  return "You can contact the website owner at bairagiushanu140@gmail.com.";
+ }
+ if(x.includes("social")||x.includes("instagram")||x.includes("youtube")){
+  return "Visit the social media section on the UshanuWorld homepage.";
+ }
+ if(x.includes("music")||x.includes("song")){
+  return "Explore the Music section of UshanuWorld to find music features.";
+ }
+ if(x.includes("photo")||x.includes("gallery")){
+  return "Explore the Random Photo Gallery on the website.";
+ }
+ if(x.includes("hello")||x.includes("hi")){
+  return "Hello! Welcome to UshanuWorld. What would you like to explore?";
+ }
+ return "I am a website demo assistant. Try asking about UshanuWorld, contact, social media, music or photos.";
+}
+form.addEventListener("submit",e=>{
+ e.preventDefault();
+ const q=input.value.trim();
+ if(!q)return;
+ say(q,"user");
+ input.value="";
+ say(answer(q),"bot");
+});
+document.querySelectorAll("#uw-ai [data-question]").forEach(b=>{
+ b.addEventListener("click",()=>{
+  const q=b.dataset.question;
+  say(q,"user");
+  say(answer(q),"bot");
+ });
+});
+document.getElementById("uw-ai-copy").addEventListener("click",async()=>{
+ if(!last)return;
+ try{await navigator.clipboard.writeText(last);alert("Answer copied!");}
+ catch(e){alert(last);}
+});
+})();
+</script>
+<!-- UW SMART ASSISTANT END -->
 </body></html>
 
 <style>
