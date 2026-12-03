@@ -1456,6 +1456,53 @@ input.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById(
 </script>
 <!-- UW MINI YOUTUBE END -->
 
+
+<!-- UW SMART SEARCH START -->
+<section id="uw-smart-search" style="max-width:750px;margin:25px auto;padding:20px;background:#17172b;color:white;border-radius:20px;text-align:center">
+<h2>🔎 UshanuWorld Smart Search</h2>
+<p>Search the web, videos, games and more</p>
+<input id="uwSearchInput" type="search" placeholder="What are you looking for?" style="box-sizing:border-box;width:100%;padding:15px;border-radius:12px;border:0;font-size:16px;margin:10px 0">
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px">
+<button data-engine="google">🌐 Google</button>
+<button data-engine="youtube">▶ YouTube</button>
+<button data-engine="wiki">📚 Wikipedia</button>
+<button data-engine="anime">🎌 Anime</button>
+<button data-engine="games">🎮 Games</button>
+<button data-engine="images">🖼 Images</button>
+</div>
+<p id="uwSearchStatus" aria-live="polite">Choose a search option or press Enter for Google.</p>
+</section>
+<style>
+#uw-smart-search button{padding:12px 5px;border:1px solid #777;border-radius:10px;background:#292947;color:white;font-weight:600;cursor:pointer}
+#uw-smart-search button:active{transform:scale(.97)}
+@media(max-width:380px){#uw-smart-search button{font-size:12px}}
+</style>
+<script>
+(()=>{
+const root=document.getElementById('uw-smart-search');
+const input=root.querySelector('#uwSearchInput');
+const status=root.querySelector('#uwSearchStatus');
+const engines={
+ google:q=>'https://www.google.com/search?q='+encodeURIComponent(q),
+ youtube:q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q),
+ wiki:q=>'https://en.wikipedia.org/w/index.php?search='+encodeURIComponent(q),
+ anime:q=>'https://www.google.com/search?q='+encodeURIComponent(q+' anime'),
+ games:q=>'https://www.google.com/search?q='+encodeURIComponent(q+' games'),
+ images:q=>'https://www.google.com/search?tbm=isch&q='+encodeURIComponent(q)
+};
+function search(engine){
+ const q=input.value.trim();
+ if(!q){status.textContent='Please type something to search.';input.focus();return;}
+ status.textContent='Opening '+engine+' search...';
+ window.open(engines[engine](q),'_blank','noopener');
+}
+root.querySelectorAll('button[data-engine]').forEach(btn=>{
+ btn.addEventListener('click',()=>search(btn.dataset.engine));
+});
+input.addEventListener('keydown',e=>{if(e.key==='Enter')search('google');});
+})();
+</script>
+<!-- UW SMART SEARCH END -->
 </body></html>
 
 <style>
