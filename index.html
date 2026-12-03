@@ -1592,6 +1592,65 @@ root.querySelector('#uwExploreSearch').addEventListener('input',e=>{
 })();
 </script>
 <!-- UW EXPLORE WORLD END -->
+
+<!-- UW ALL OPTIONS LINE START -->
+<section id="uw-all-options" style="max-width:850px;margin:25px auto;padding:20px;background:#151525;color:white;border-radius:18px">
+<h2 style="text-align:center">🌍 UshanuWORLD — All Features</h2>
+<p style="text-align:center;color:#bbb">All your digital options in one place</p>
+<input id="uwAllSearch" type="search" placeholder="🔎 Search options..." style="box-sizing:border-box;width:100%;padding:13px;border:0;border-radius:10px;margin:10px 0">
+<div id="uwAllList">
+<div class="uw-line"><span>🎵 UshanuWORLD Music</span><small>Music</small></div>
+<div class="uw-line"><span>🔎 Smart Global Search</span><small>Technology</small></div>
+<div class="uw-line"><span>▶️ Mini YouTube Player</span><small>Entertainment</small></div>
+<div class="uw-line"><span>📱 QR Code Generator</span><small>Technology</small></div>
+<div class="uw-line"><span>⌨️ Typing Speed Test</span><small>Creativity</small></div>
+<div class="uw-line"><span>🌍 Explore Our World</span><small>Explore</small></div>
+<div class="uw-line"><span>🕒 Live Digital Clock</span><small>Utilities</small></div>
+<div class="uw-line"><span>👋 Welcome & Daily Greeting</span><small>Utilities</small></div>
+<div class="uw-line"><span>🧰 50+ Digital Tools Hub</span><small>Technology</small></div>
+<div class="uw-line"><span>🧮 Calculator & Scientific Tools</span><small>Utilities</small></div>
+<div class="uw-line"><span>📝 Notes & To-do List</span><small>Productivity</small></div>
+<div class="uw-line"><span>⏱️ Stopwatch & Countdown</span><small>Utilities</small></div>
+<div class="uw-line"><span>🎮 Mini Games & Quiz</span><small>Gaming</small></div>
+<div class="uw-line"><span>🏆 Challenges & Achievements</span><small>Gaming</small></div>
+<div class="uw-line"><span>🎨 Theme & Display Tools</span><small>Creativity</small></div>
+<div class="uw-line"><span>📸 Image Preview Tool</span><small>Creativity</small></div>
+<div class="uw-line"><span>🔤 Text & Word Counter</span><small>Productivity</small></div>
+<div class="uw-line"><span>🔐 Password Generator</span><small>Utilities</small></div>
+<div class="uw-line"><span>🌐 Translate & Language Tools</span><small>Technology</small></div>
+<div class="uw-line"><span>📅 Calendar & Date Tools</span><small>Utilities</small></div>
+<div class="uw-line"><span>🌦️ Weather Search</span><small>Information</small></div>
+<div class="uw-line"><span>💱 Currency Search</span><small>Information</small></div>
+<div class="uw-line"><span>🎬 Anime & Movie Search</span><small>Entertainment</small></div>
+<div class="uw-line"><span>📰 News Search</span><small>Information</small></div>
+<div class="uw-line"><span>👤 Creator Dashboard</span><small>Creator</small></div>
+<div class="uw-line"><span>🤖 Smart Assistant Demo</span><small>Innovation</small></div>
+<div class="uw-line"><span>📤 Website Share</span><small>Social</small></div>
+<div class="uw-line"><span>✉️ Feedback & Contact</span><small>Social</small></div>
+</div>
+<p id="uwAllCount" style="text-align:center;color:#bbb">27 options listed</p>
+</section>
+<style>
+#uw-all-options .uw-line{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 12px;margin:7px 0;background:#25253b;border:1px solid #393952;border-radius:10px}
+#uw-all-options .uw-line span{font-weight:600}
+#uw-all-options .uw-line small{color:#bdb5ff;white-space:nowrap}
+#uw-all-options .uw-line.uw-hide{display:none}
+</style>
+<script>
+(()=>{
+const root=document.getElementById('uw-all-options');
+const rows=[...root.querySelectorAll('.uw-line')];
+root.querySelector('#uwAllSearch').addEventListener('input',e=>{
+ const q=e.target.value.toLowerCase().trim();let count=0;
+ rows.forEach(row=>{
+  const show=row.textContent.toLowerCase().includes(q);
+  row.classList.toggle('uw-hide',!show);if(show)count++;
+ });
+ root.querySelector('#uwAllCount').textContent=count+' options found';
+});
+})();
+</script>
+<!-- UW ALL OPTIONS LINE END -->
 </body></html>
 
 <style>
