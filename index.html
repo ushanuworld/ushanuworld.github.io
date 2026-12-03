@@ -1503,6 +1503,95 @@ input.addEventListener('keydown',e=>{if(e.key==='Enter')search('google');});
 })();
 </script>
 <!-- UW SMART SEARCH END -->
+
+<!-- UW EXPLORE WORLD START -->
+<section id="uw-explore-world" style="max-width:1100px;margin:30px auto;padding:22px;border-radius:22px;background:linear-gradient(135deg,#111827,#25204a);color:white">
+ <div style="text-align:center">
+  <h2 style="font-size:28px;margin:8px">🌍 Explore Our World</h2>
+  <p style="color:#d1d5db">Discover different digital categories and explore everything in UshanuWorld.</p>
+  <input id="uwExploreSearch" type="search" placeholder="🔎 Search any feature..." style="box-sizing:border-box;width:100%;max-width:600px;padding:14px;border:0;border-radius:12px;font-size:16px;margin:12px 0">
+ </div>
+ <div id="uwExploreGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px;margin-top:18px">
+  <article class="uw-explore-card" style="background:#202b45;padding:18px;border-radius:16px">
+   <h3>💻 Technology</h3><p>Coding, websites, mobile apps and digital tools.</p>
+   <div class="uw-explore-items">
+    <button data-target="uw-smart-search">Smart Search</button>
+    <button data-target="uw-qr">QR Generator</button>
+    <button data-target="uw50">50+ Digital Tools</button>
+    <button data-target="uw-tools">Website Tools</button>
+    <button data-target="uw-premium">Calculator & Utilities</button>
+    <button data-target="uw-toolbox">Digital Toolbox</button>
+   </div>
+  </article>
+  <article class="uw-explore-card" style="background:#202b45;padding:18px;border-radius:16px">
+   <h3>🎮 Gaming</h3><p>Gaming interests, tips and entertainment.</p>
+   <div class="uw-explore-items">
+    <button data-target="uw-entertainment">Gaming & Entertainment</button>
+    <button data-target="uw-advanced">Quiz & Challenges</button>
+    <button data-target="uw50">Mini Games</button>
+    <button data-search="gaming">Explore Gaming</button>
+   </div>
+  </article>
+  <article class="uw-explore-card" style="background:#202b45;padding:18px;border-radius:16px">
+   <h3>🎨 Creativity</h3><p>Design, digital art and creative ideas.</p>
+   <div class="uw-explore-items">
+    <button data-target="uw-typing-test">Typing Speed Test</button>
+    <button data-target="uw-creator">Creator Dashboard</button>
+    <button data-target="uw-custom">Customization Tools</button>
+    <button data-target="uw50">Text & Image Tools</button>
+   </div>
+  </article>
+  <article class="uw-explore-card" style="background:#202b45;padding:18px;border-radius:16px">
+   <h3>🚀 Innovation</h3><p>Explore new ideas and future technology.</p>
+   <div class="uw-explore-items">
+    <button data-target="uw-mini-youtube">Mini YouTube</button>
+    <button data-target="uw-live-welcome">Live Digital Clock</button>
+    <button data-target="uw-creator">Creator Studio</button>
+    <button data-target="uw50">Explore 50+ Features</button>
+   </div>
+  </article>
+ </div>
+ <p id="uwExploreStatus" style="text-align:center;color:#ddd;margin-top:15px" aria-live="polite">Choose a category or search for a feature.</p>
+</section>
+<style>
+#uw-explore-world .uw-explore-card h3{margin:0 0 8px;font-size:21px}
+#uw-explore-world .uw-explore-card p{color:#d1d5db;line-height:1.5}
+#uw-explore-world .uw-explore-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#uw-explore-world .uw-explore-items button{background:#373568;color:white;border:1px solid #66618c;border-radius:9px;padding:10px 6px;font-size:13px;cursor:pointer}
+#uw-explore-world .uw-explore-items button:hover{background:#5b4cc4}
+#uw-explore-world .uw-explore-card.uw-hidden{display:none}
+@media(max-width:360px){#uw-explore-world .uw-explore-items{grid-template-columns:1fr}}
+</style>
+<script>
+(()=>{
+const root=document.getElementById('uw-explore-world');
+const status=root.querySelector('#uwExploreStatus');
+root.querySelectorAll('[data-target]').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  const target=document.getElementById(btn.dataset.target);
+  if(target){target.scrollIntoView({behavior:'smooth',block:'start'});status.textContent='Opened '+btn.textContent+'.'}
+  else{status.textContent=btn.textContent+' is not currently available as a separate section.';}
+ });
+});
+root.querySelectorAll('[data-search]').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  const q=btn.dataset.search;
+  window.open('https://www.google.com/search?q='+encodeURIComponent(q+' games'),'_blank','noopener');
+ });
+});
+root.querySelector('#uwExploreSearch').addEventListener('input',e=>{
+ const q=e.target.value.toLowerCase().trim();
+ let count=0;
+ root.querySelectorAll('.uw-explore-card').forEach(card=>{
+  const show=card.textContent.toLowerCase().includes(q);
+  card.classList.toggle('uw-hidden',!show);
+  if(show)count++;
+ });
+ status.textContent=count?count+' categories found.':'No matching category found.';
+});
+})();
+</script>
+<!-- UW EXPLORE WORLD END -->
 </body></html>
 
 <style>
