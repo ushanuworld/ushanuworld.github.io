@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090914">
+<meta name="description" content="UshanuWorld - Technology, Gaming, Creativity, Projects and Digital Innovation from India.">
+<meta name="author" content="UshanuWorld">
+<meta property="og:title" content="UshanuWorld Official">
+<meta property="og:description" content="Explore Beyond Limits.">
+<title>UshanuWorld | Official Digital World</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon.svg">
+<style>
+:root{--bg:#090914;--panel:#17172b;--text:#fff;--muted:#aaa8c0;--accent:#a78bfa;--border:#35304c}
+.light{--bg:#f5f3ff;--panel:#fff;--text:#17132c;--muted:#66617b;--border:#ded7f1}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.7;transition:.3s}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--border)}
+nav{max-width:1150px;margin:auto;padding:15px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:900;color:var(--accent)}
+.links{display:flex;gap:15px;align-items:center}
+.links a,.links button{font-size:13px}
+.links a:hover{color:var(--accent)}
+button{cursor:pointer}
+.menu,.theme{padding:9px 12px;border:1px solid var(--border);background:transparent;color:var(--text);border-radius:9px}
+.menu{display:none}
+.hero{text-align:center;padding:110px 20px;background:radial-gradient(ellipse at top,#49237e,#17102d 45%,var(--bg) 85%)}
+.tag{border:1px solid #8b6bc4;border-radius:30px;padding:7px 16px;color:#e0d2ff;font-size:13px}
+h1{font-size:clamp(40px,8vw,75px);line-height:1.2;margin:25px 0}
+.gradient{background:linear-gradient(90deg,#a78bfa,#f0abfc);background-clip:text;color:transparent}
+.hero p{max-width:700px;margin:auto;color:#ddd}
+.btn{display:inline-block;background:#8755d7;color:white;border:0;padding:12px 23px;border-radius:30px;margin:20px 5px}
+.btn.alt{background:transparent;border:1px solid #a78bfa}
+section{max-width:1150px;margin:auto;padding:65px 20px}
+.heading{text-align:center;font-size:33px;margin:0}
+.sub{text-align:center;color:var(--muted);margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:17px;padding:23px;transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:var(--accent)}
+.card h3{color:var(--accent)}
+.card p{color:var(--muted);font-size:14px}
+.icon{font-size:34px}
+.about{max-width:780px;margin:auto;text-align:center;color:var(--muted)}
+.search,form input,form textarea{width:100%;padding:13px;background:var(--panel);border:1px solid var(--border);border-radius:10px;color:var(--text);font:inherit}
+.search{max-width:500px;display:block;margin:20px auto}
+form{max-width:550px;margin:20px auto;display:grid;gap:12px}
+form textarea{min-height:110px}
+footer{text-align:center;background:var(--panel);padding:35px 15px;color:var(--muted);border-top:1px solid var(--border)}
+footer a{color:var(--accent);margin:6px}
+details{padding:15px;border-bottom:1px solid var(--border)}
+summary{cursor:pointer;color:var(--accent)}
+.hidden{display:none!important}
+#clock{color:#d0b8ff}
+.top{position:fixed;right:18px;bottom:18px;border:0;border-radius:50%;background:#8755d7;color:white;padding:13px}
+@media(max-width:800px){
+.menu{display:block}
+.links{display:none;position:absolute;top:60px;left:0;width:100%;padding:22px;background:var(--panel);flex-direction:column}
+.links.show{display:flex}
+.hero{padding:80px 18px}
+section{padding:50px 18px}
+}
+</style>
+</head>
+<body>
+<header><nav>
+<a href="#home" class="logo">🌍 UshanuWorld</a>
+<button class="menu" onclick="document.querySelector('.links').classList.toggle('show')">☰</button>
+<div class="links">
+<a href="#home">Home</a><a href="#about">About</a>
+<a href="#gaming">Gaming</a><a href="#technology">Technology</a>
+<a href="#blog">Blog</a><a href="#projects">Projects</a>
+<a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+<button class="theme" onclick="toggleTheme()">🌙</button>
+<button class="theme" onclick="toggleLanguage()">বাংলা / EN</button>
+</div>
+</nav>
+
+
+</header>
+
+<main>
+<div class="hero" id="home">
+<span class="tag">🇮🇳 Proudly Created in India</span>
+<h1>Welcome to<br><span class="gradient">UshanuWorld</span></h1>
+<p id="heroText">Explore technology, gaming, creativity and innovation. Discover new ideas and enjoy a digital world built with passion.</p>
+<a class="btn" href="#explore">Explore Now →</a>
+<a class="btn alt" href="#about">Discover More</a>
+<p id="clock"></p>
+</div>
+
+<section id="about">
+<h2 class="heading">About UshanuWorld</h2>
+<p class="sub">My World. My Creativity. My Journey.</p>
+<div class="about">
+<p>Welcome to UshanuWorld, a personal digital platform created in India to share ideas, explore technology and celebrate creativity.</p>
+<p>Our interests include gaming, digital innovation, web development, entertainment and continuous learning.</p>
+<p>Our mission is simple: Learn, Create, Explore and Grow.</p>
+</div>
+</section>
+
+<section id="explore">
+<h2 class="heading">Explore Our World</h2>
+<p class="sub">Discover different digital categories.</p>
+<div class="grid">
+<div class="card"><div class="icon">💻</div><h3>Technology</h3><p>Coding, websites, mobile apps and digital tools.</p></div>
+<div class="card"><div class="icon">🎮</div><h3>Gaming</h3><p>Gaming interests, tips and entertainment.</p></div>
+<div class="card"><div class="icon">🎨</div><h3>Creativity</h3><p>Design, digital art and creative ideas.</p></div>
+<div class="card"><div class="icon">🚀</div><h3>Innovation</h3><p>Explore new ideas and future technology.</p></div>
+</div>
+</section>
+
+<section id="gaming">
+<h2 class="heading">Gaming Zone 🎮</h2>
+<p class="sub">Discover the world of gaming.</p>
+<div class="grid">
+<div class="card"><h3>Mobile Gaming</h3><p>Explore mobile gaming and entertainment.</p></div>
+<div class="card"><h3>Game Guides</h3><p>Tips, strategies and gaming guides.</p></div>
+<div class="card"><h3>Gaming Updates</h3><p>Future gaming articles and updates.</p></div>
+</div>
+</section>
+
+<section id="technology">
+<h2 class="heading">Technology Zone 💻</h2>
+<p class="sub">Learn, discover and innovate.</p>
+<div class="grid">
+<div class="card"><h3>Web Development</h3><p>HTML, CSS, JavaScript and website creation.</p></div>
+<div class="card"><h3>Mobile Technology</h3><p>Apps, smartphones and digital tools.</p></div>
+<div class="card"><h3>Digital Learning</h3><p>Explore technology and useful knowledge.</p></div>
+</div>
+</section>
+
+<section id="blog">
+<h2 class="heading">Blog & Articles</h2>
+<p class="sub">Search articles and discover ideas.</p>
+<input class="search" id="search" placeholder="🔎 Search content..." oninput="filter()">
+<div class="grid searchable">
+<div class="card"><h3>Welcome to UshanuWorld</h3><p>Discover our digital journey.</p></div>
+<div class="card"><h3>Learn Website Development</h3><p>Start exploring modern web technology.</p></div>
+<div class="card"><h3>Gaming World</h3><p>Discover gaming and entertainment.</p></div>
+<div class="card"><h3>Technology Trends</h3><p>Explore new digital innovations.</p></div>
+</div>
+</section>
+
+<section id="projects">
+<h2 class="heading">Projects Portfolio</h2>
+<p class="sub">Our digital creations and experiments.</p>
+<div class="grid searchable">
+<div class="card"><div class="icon">🌐</div><h3>Website Project</h3><p>Modern web development.</p></div>
+<div class="card"><div class="icon">📱</div><h3>Mobile Project</h3><p>Mobile app concepts and ideas.</p></div>
+<div class="card"><div class="icon">🎬</div><h3>Creative Project</h3><p>Digital media and content creation.</p></div>
+</div>
+</section>
+
+<section id="gallery">
+<h2 class="heading">Gallery</h2>
+<p class="sub">Your future photo and video collection.</p>
+<div class="grid">
+<div class="card"><div class="icon">🖼️</div><h3>Photo Gallery</h3><p>Add your own photos inside the assets folder.</p></div>
+<div class="card"><div class="icon">🎥</div><h3>Video Gallery</h3><p>Add your own video content in future updates.</p></div>
+<div class="card"><div class="icon">📥</div><h3>Downloads</h3><p>Share your own downloadable projects.</p></div>
+</div>
+</section>
+
+<section id="faq">
+<h2 class="heading">Frequently Asked Questions</h2>
+<p class="sub">Everything you need to know.</p>
+<details><summary>What is UshanuWorld?</summary><p>A personal digital platform about technology, gaming and creativity.</p></details>
+<details><summary>Where is it based?</summary><p>Created in India.</p></details>
+<details><summary>Is it mobile friendly?</summary><p>Yes, it adapts to different screen sizes.</p></details>
+<details><summary>Can I contact the owner?</summary><p>Contact information can be added by the owner.</p></details>
+</section>
+
+<section id="contact">
+<h2 class="heading">Contact Us</h2>
+<p class="sub">Share your ideas and suggestions.</p>
+<div class="about">
+<p>Have a suggestion or collaboration idea? We welcome friendly messages.</p>
+<p>Email: Add your real email address here.</p>
+</div>
+<form onsubmit="contact(event)">
+<input id="name" placeholder="Your Name" required>
+<input id="email" type="email" placeholder="Your Email" required>
+<textarea id="message" placeholder="Your Message" required></textarea>
+<button class="btn">Prepare Email</button>
+</form>
+</section>
+
+<section><div class="card" style="text-align:center">
+<h2 class="heading">Explore Beyond Limits</h2>
+<p>Think Big. Create More. Keep Learning.</p>
+<a class="btn" href="#home">Back to Home ↑</a>
+</div></section>
+</main>
+
+<footer>
+<h2 class="gradient">🌍 UshanuWorld</h2>
+<p>Explore • Create • Innovate</p>
+<p>🇮🇳 Made with passion in India</p>
+<p><a href="#about">About</a><a href="#contact">Contact</a><a href="#faq">FAQ</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></p>
+<p>© <span id="year"></span> UshanuWorld. All Rights Reserved.</p>
+
+<!-- USHANUWORLD SOCIAL START -->
+<style>
+.uw-social{padding:35px 18px;margin:30px auto;max-width:1000px;text-align:center}
+.uw-social h2{font-size:27px;margin:0 0 8px}
+.uw-social p{opacity:.75;margin:0 0 22px}
+.uw-social-links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.uw-social-btn{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;
+border-radius:14px;text-decoration:none;font-weight:700;color:white;
+background:linear-gradient(135deg,#24243e,#302b63);border:1px solid #ffffff25;
+transition:transform .2s,filter .2s;box-shadow:0 6px 20px #0002}
+.uw-social-btn:hover{transform:translateY(-4px);filter:brightness(1.2)}
+.uw-social-btn svg{width:23px;height:23px;fill:currentColor}
+.uw-instagram{background:linear-gradient(45deg,#feda75,#d62976,#962fbf,#4f5bd5);color:white}
+.uw-youtube{background:#e62117;color:white}
+.uw-whatsapp{background:#128c4a;color:white}
+.uw-telegram{background:#168bd1;color:white}
+</style>
+<section class="uw-social" id="social-media">
+  <h2>Connect With Me</h2>
+  <p>Follow UshanuWorld on social media</p>
+  <div class="uw-social-links">
+    <a class="uw-social-btn uw-instagram" href="https://www.instagram.com/ushanubairagi?evlk=MnV1dWNhbnQ2eG54" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2.2A2.8 2.8 0 0 0 4.2 7v10A2.8 2.8 0 0 0 7 19.8h10a2.8 2.8 0 0 0 2.8-2.8V7A2.8 2.8 0 0 0 17 4.2H7zm5 2.3a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 2.2a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6zm5.8-3.5a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6z"/></svg>
+      Instagram
+    </a>
+    <a class="uw-social-btn uw-youtube" href="https://youtube.com/@warriergaming238?si=2pvier6tBb3jZ4c2" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+      <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
+      YouTube
+    </a>
+    <a class="uw-social-btn uw-whatsapp" href="https://chat.whatsapp.com/Ef20DOqfAKlC3m7T0lcpsM?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+      <svg viewBox="0 0 24 24"><path d="M12 2a9.8 9.8 0 0 0-8.4 14.9L2.3 22l5.2-1.4A9.9 9.9 0 1 0 12 2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8 8 0 1 1 12 19.8zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8.9-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-1.9-1.2 7 7 0 0 1-1.3-1.6c-.1-.2 0-.3.1-.4l.4-.5c.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4a9 9 0 0 0 3.5 3.1c.5.2.9.4 1.2.5.5.1 1 .1 1.3.1.4-.1 1.4-.6 1.6-1.1.2-.5.2-.9.1-1-.1-.1-.3-.2-.5-.3z"/></svg>
+      WhatsApp
+    </a>
+    <a class="uw-social-btn uw-telegram" href="https://t.me/+ke99xenHeEJjYWY1" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+      <svg viewBox="0 0 24 24"><path d="M22 3.2 18.8 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.2 13.6l-5-1.6c-1.1-.3-1.1-1.1.2-1.6L21 2.8c.9-.3 1.6.2 1 1.4z"/></svg>
+      Telegram
+    </a>
+  </div>
+</section>
+<!-- USHANUWORLD SOCIAL END -->
+
+</footer>
+<button class="top" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+function toggleTheme(){document.body.classList.toggle('light')}
+function toggleLanguage(){
+let b=document.getElementById('heroText');
+b.textContent=b.textContent.startsWith('Explore')?'প্রযুক্তি, গেমিং, সৃজনশীলতা এবং নতুন ধারণার জগতে স্বাগতম।':'Explore technology, gaming, creativity and innovation. Discover new ideas and enjoy a digital world built with passion.';
+}
+function filter(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.searchable .card').forEach(c=>c.classList.toggle('hidden',!c.innerText.toLowerCase().includes(q)));
+}
+function contact(e){
+e.preventDefault();
+alert('Contact form preview only. Configure a trusted form service to receive messages online.');
+}
+document.getElementById('year').textContent=new Date().getFullYear();
+function clock(){document.getElementById('clock').textContent='India Time: '+new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata'})}
+clock();setInterval(clock,1000);
+document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.links').classList.remove('show')));
+</script>
+
+<!-- USHANUWORLD FEEDBACK EMAIL -->
+<section id="feedback" style="text-align:center;padding:35px 18px;margin:25px auto;max-width:850px">
+  <h2>Feedback & Contact</h2>
+  <p>Have a suggestion or feedback? Send me an email!</p>
+  <a href="mailto:bairagiushanu140@gmail.com?subject=UshanuWorld%20Feedback"
+     style="display:inline-block;padding:14px 25px;background:#6c4cff;color:white;
+     border-radius:12px;text-decoration:none;font-weight:bold">
+     ✉ Send Feedback
+  </a>
+  <p style="margin-top:15px">
+    Email: <a href="mailto:bairagiushanu140@gmail.com">bairagiushanu140@gmail.com</a>
+  </p>
+</section>
+<!-- END USHANUWORLD FEEDBACK EMAIL -->
+
+
+<!-- USHANUWORLD NEW FEATURES START -->
+<style>
+#uw-tools{position:fixed;right:15px;bottom:18px;z-index:9999;display:flex;flex-direction:column;gap:9px}
+.uw-tool{border:0;border-radius:50%;width:46px;height:46px;background:#7657ff;color:white;font-size:20px;box-shadow:0 4px 16px #0004;cursor:pointer}
+#uw-search-panel{display:none;position:fixed;z-index:9998;top:15%;left:5%;width:90%;max-width:550px;margin:auto;padding:20px;border-radius:18px;background:#202033;color:white;box-shadow:0 10px 50px #0009}
+#uw-search-panel input{box-sizing:border-box;width:100%;padding:13px;border-radius:10px;border:1px solid #888;background:#fff;color:#111;font-size:16px}
+#uw-search-results a{display:block;color:inherit;padding:10px;border-bottom:1px solid #ffffff22;text-decoration:none}
+#uw-search-results a:hover{background:#7657ff}
+#uw-extra-footer{text-align:center;padding:25px 12px;margin-top:30px;border-top:1px solid #8885}
+#uw-extra-footer a{color:inherit;margin:5px}
+#uw-clock{font-size:13px;opacity:.8;text-align:center;padding:8px}
+.uw-reveal{animation:uwFade .6s ease both}
+@keyframes uwFade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+body.uw-light-mode{background:#f5f5fa!important;color:#202033!important}
+body.uw-light-mode section,body.uw-light-mode header,body.uw-light-mode footer{color:#202033}
+#uw-feedback{display:inline-block;background:#7657ff;color:white;padding:11px 18px;border-radius:10px;text-decoration:none;font-weight:bold}
+@media(max-width:600px){#uw-tools{right:10px;bottom:12px}.uw-tool{width:42px;height:42px}}
+</style>
+
+<div id="uw-search-panel" hidden role="dialog" aria-label="Website search">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+    <strong>Search UshanuWorld</strong>
+    <button id="uw-search-close" class="uw-tool" aria-label="Close search">×</button>
+  </div>
+  <input id="uw-search-input" type="search" placeholder="Search anything on this page..." autocomplete="off">
+  <div id="uw-search-results"></div>
+</div>
+
+<div id="uw-tools">
+  
+  <button class="uw-tool" id="uw-theme" title="Change theme" aria-label="Change theme">☀</button>
+  <button class="uw-tool" id="uw-top" title="Back to top" aria-label="Back to top">↑</button>
+</div>
+
+<div id="uw-clock">Loading date and time...</div>
+
+<footer id="uw-extra-footer">
+  <h3>UshanuWorld</h3>
+  <p>Explore • Create • Connect</p>
+  <p>
+    <a href="https://www.instagram.com/ushanubairagi?evlk=MnV1dWNhbnQ2eG54" target="_blank" rel="noopener">Instagram</a> |
+    <a href="https://youtube.com/@warriergaming238?si=2pvier6tBb3jZ4c2" target="_blank" rel="noopener">YouTube</a> |
+    <a href="https://chat.whatsapp.com/Ef20DOqfAKlC3m7T0lcpsM?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener">WhatsApp</a> |
+    <a href="https://t.me/+ke99xenHeEJjYWY1" target="_blank" rel="noopener">Telegram</a>
+  </p>
+  <p>Email: <a href="mailto:bairagiushanu140@gmail.com">bairagiushanu140@gmail.com</a></p>
+  <a id="uw-feedback" href="mailto:bairagiushanu140@gmail.com?subject=UshanuWorld%20Feedback">✉ Send Feedback</a>
+  <p style="font-size:12px;opacity:.7">© <span id="uw-year"></span> UshanuWorld. All rights reserved.</p>
+  <p style="font-size:11px;opacity:.6">Made with ❤️</p>
+</footer>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const panel = $("uw-search-panel");
+  const input = $("uw-search-input");
+  const results = $("uw-search-results");
+
+  // Search visible page sections and headings
+  function runSearch(){
+    const q = input.value.trim().toLowerCase();
+    results.innerHTML = "";
+    if(!q) return;
+    const nodes = [...document.querySelectorAll("h1,h2,h3,h4,section,article")];
+    const seen = new Set();
+    let count = 0;
+    nodes.forEach((el, i) => {
+      if(el.closest("#uw-search-panel,#uw-tools,#uw-extra-footer")) return;
+      const text = (el.innerText || "").trim();
+      if(!text || !text.toLowerCase().includes(q)) return;
+      const label = (text.split("\n")[0] || "Matching content").slice(0,90);
+      if(seen.has(label)) return;
+      seen.add(label);
+      const a = document.createElement("a");
+      a.href = "#uw-result-" + i;
+      a.textContent = "🔎 " + label;
+      el.id = "uw-result-" + i;
+      a.addEventListener("click", () => {
+        panel.style.display = "none";
+        el.scrollIntoView({behavior:"smooth",block:"center"});
+      });
+      results.appendChild(a);
+      count++;
+    });
+    if(!count) results.textContent = "No matching content found.";
+  }
+
+  $("uw-search-open").addEventListener("click",()=>{
+    panel.style.display = "block";
+    input.focus();
+  });
+  $("uw-search-close").addEventListener("click",()=>panel.style.display="none");
+  input.addEventListener("input",runSearch);
+  document.addEventListener("keydown",e=>{
+    if((e.ctrlKey || e.metaKey) && e.key.toLowerCase()==="k"){
+      e.preventDefault(); panel.style.display="block"; input.focus();
+    }
+    if(e.key==="Escape") panel.style.display="none";
+  });
+
+  // Theme toggle
+  try {
+    if(localStorage.getItem("uw-theme")==="light") document.body.classList.add("uw-light-mode");
+    $("uw-theme").textContent = document.body.classList.contains("uw-light-mode") ? "☾" : "☀";
+    $("uw-theme").addEventListener("click",()=>{
+      document.body.classList.toggle("uw-light-mode");
+      const light = document.body.classList.contains("uw-light-mode");
+      $("uw-theme").textContent = light ? "☾" : "☀";
+      localStorage.setItem("uw-theme",light ? "light" : "dark");
+    });
+  } catch(e) {}
+
+  // Back to top
+  $("uw-top").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+
+  // Live date and time
+  function clock(){
+    $("uw-clock").textContent = new Date().toLocaleString();
+  }
+  clock();
+  setInterval(clock,1000);
+  $("uw-year").textContent = new Date().getFullYear();
+
+  // Gentle reveal effect
+  document.querySelectorAll("section,article").forEach(el=>{
+    if(!el.closest("#uw-extra-footer")) el.classList.add("uw-reveal");
+  });
+})();
+</script>
+<!-- USHANUWORLD NEW FEATURES END -->
+
+
+<!-- UW PREMIUM TOOLS START -->
+<style>
+#uw-progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,#7657ff,#00d4ff);z-index:100001}
+#uw-float{position:fixed;right:14px;bottom:18px;z-index:100000;display:flex;flex-direction:column;gap:9px}
+.uw-fbtn{width:45px;height:45px;border:0;border-radius:50%;background:#7657ff;color:white;font-size:19px;cursor:pointer;box-shadow:0 4px 16px #0004}
+#uw-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#202033;color:white;padding:12px 18px;border-radius:12px;z-index:100002;display:none;max-width:85%;text-align:center}
+#uw-status{font-size:12px;text-align:center;opacity:.75;padding:7px}
+body.uw-light{background:#f5f6fc!important;color:#202033!important}
+body.uw-light header,body.uw-light footer,body.uw-light section{color:inherit}
+html{scroll-behavior:smooth}
+@media print{#uw-float,#uw-progress,#uw-toast{display:none!important}}
+</style>
+
+<div id="uw-progress"></div>
+<div id="uw-float">
+ <button class="uw-fbtn" id="uw-theme-btn" title="Dark / Light mode" aria-label="Change theme">☀️</button>
+ <button class="uw-fbtn" id="uw-share-btn" title="Share website" aria-label="Share website">↗</button>
+ <button class="uw-fbtn" id="uw-copy-btn" title="Copy website link" aria-label="Copy website link">🔗</button>
+ <button class="uw-fbtn" id="uw-email-btn" title="Copy email" aria-label="Copy email">✉</button>
+ <button class="uw-fbtn" id="uw-print-btn" title="Print website" aria-label="Print website">🖨</button>
+ <button class="uw-fbtn" id="uw-top-btn" title="Back to top" aria-label="Back to top">↑</button>
+</div>
+<div id="uw-toast" role="status" aria-live="polite"></div>
+<div id="uw-status">Checking connection...</div>
+<div id="uw-live-clock" style="text-align:center;font-size:12px;opacity:.7;padding:5px"></div>
+
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ const toast=$("uw-toast");
+ let toastTimer;
+ function message(t){
+   toast.textContent=t;
+   toast.style.display="block";
+   clearTimeout(toastTimer);
+   toastTimer=setTimeout(()=>toast.style.display="none",2300);
+ }
+ async function copyText(t){
+   try{
+     if(navigator.clipboard && window.isSecureContext){
+       await navigator.clipboard.writeText(t);
+     }else{
+       const el=document.createElement("textarea");
+       el.value=t;el.style.position="fixed";el.style.opacity="0";
+       document.body.appendChild(el);el.select();
+       document.execCommand("copy");el.remove();
+     }
+     message("Copied successfully!");
+   }catch(e){message("Copy unavailable in this browser.");}
+ }
+
+ // Reading progress
+ function progress(){
+   const max=document.documentElement.scrollHeight-innerHeight;
+   const percent=max>0?(scrollY/max)*100:0;
+   $("uw-progress").style.width=percent+"%";
+ }
+ addEventListener("scroll",progress,{passive:true});
+ addEventListener("resize",progress);
+ progress();
+
+ // Theme setting
+ try{
+   if(localStorage.getItem("uw-premium-theme")==="light")document.body.classList.add("uw-light");
+ }catch(e){}
+ function updateThemeIcon(){
+   $("uw-theme-btn").textContent=document.body.classList.contains("uw-light")?"🌙":"☀️";
+ }
+ updateThemeIcon();
+ $("uw-theme-btn").addEventListener("click",()=>{
+   document.body.classList.toggle("uw-light");
+   try{localStorage.setItem("uw-premium-theme",document.body.classList.contains("uw-light")?"light":"dark");}catch(e){}
+   updateThemeIcon();
+   message("Theme changed!");
+ });
+
+ // Share
+ $("uw-share-btn").addEventListener("click",async()=>{
+   const data={title:document.title||"UshanuWorld",text:"Visit my website!",url:location.href};
+   if(navigator.share){
+     try{await navigator.share(data);}catch(e){}
+   }else{
+     copyText(location.href);
+   }
+ });
+
+ // Copy website and email
+ $("uw-copy-btn").addEventListener("click",()=>copyText(location.href));
+ $("uw-email-btn").addEventListener("click",()=>copyText("bairagiushanu140@gmail.com"));
+
+ // Print
+ $("uw-print-btn").addEventListener("click",()=>window.print());
+
+ // Back to top
+ $("uw-top-btn").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+
+ // Online / offline status
+ function connection(){
+   $("uw-status").textContent=navigator.onLine?"🟢 You are online":"🔴 You are offline";
+ }
+ addEventListener("online",connection);
+ addEventListener("offline",connection);
+ connection();
+
+ // Live date and time
+ function clock(){
+   $("uw-live-clock").textContent=new Date().toLocaleString();
+ }
+ clock();
+ setInterval(clock,1000);
+})();
+</script>
+<!-- UW PREMIUM TOOLS END -->
+
+
+<!-- UW PERSONAL PROFILE START -->
+<section id="about" style="max-width:850px;margin:35px auto;padding:30px 18px;text-align:center">
+  <div style="width:105px;height:105px;margin:auto;border-radius:50%;background:linear-gradient(135deg,#7657ff,#00c8ff);display:grid;place-items:center;color:white;font-size:40px;font-weight:bold">U</div>
+  <h2>About Me</h2>
+  <h3>Ushanu Bairagi</h3>
+  <p>Welcome to my personal website — UshanuWorld!</p>
+</section>
+<!-- UW PERSONAL PROFILE END -->
+
+
+<!-- UW RANDOM GALLERY START -->
+<style>
+#uw-random-gallery{max-width:1100px;margin:40px auto;padding:20px;text-align:center}
+.uw-photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px;margin:22px 0}
+.uw-photo-card{overflow:hidden;border-radius:16px;background:#8882;box-shadow:0 5px 18px #0002}
+.uw-photo-card img{width:100%;height:190px;object-fit:cover;display:block;cursor:zoom-in;transition:transform .3s}
+.uw-photo-card img:hover{transform:scale(1.06)}
+#uw-more-photos{border:0;padding:13px 25px;border-radius:12px;background:#7657ff;color:white;font-weight:bold;font-size:15px;cursor:pointer}
+#uw-photo-viewer{display:none;position:fixed;inset:0;background:#000e;z-index:999999;align-items:center;justify-content:center;padding:15px}
+#uw-photo-viewer img{max-width:95%;max-height:85vh;object-fit:contain;border-radius:12px}
+#uw-photo-close{position:absolute;top:20px;right:22px;background:white;color:#111;border:0;border-radius:50%;width:42px;height:42px;font-size:25px;cursor:pointer}
+</style>
+
+<section id="uw-random-gallery">
+  <h2>Random Photo Gallery 📸</h2>
+  <p>Explore beautiful random photos</p>
+  <div class="uw-photo-grid" id="uw-photo-grid"></div>
+  <button id="uw-more-photos">↻ Show More Photos</button>
+</section>
+
+<div id="uw-photo-viewer" role="dialog" aria-label="Photo viewer">
+  <button id="uw-photo-close" aria-label="Close photo">×</button>
+  <img id="uw-large-photo" alt="Enlarged gallery photo">
+</div>
+
+<script>
+(function(){
+ const grid=document.getElementById("uw-photo-grid");
+ const viewer=document.getElementById("uw-photo-viewer");
+ const large=document.getElementById("uw-large-photo");
+ const seeds=["nature","mountains","ocean","forest","flowers","city","travel","sunset","wildlife","architecture","space","beach","waterfall","desert","sky","garden","river","village","bridge","night"];
+ function showPhotos(){
+   grid.innerHTML="";
+   const chosen=[...seeds].sort(()=>Math.random()-.5).slice(0,6);
+   chosen.forEach((seed,i)=>{
+     const card=document.createElement("div");
+     card.className="uw-photo-card";
+     const img=document.createElement("img");
+     img.src="https://picsum.photos/seed/"+seed+"-"+Date.now()+"-"+i+"/600/400";
+     img.alt="Random photo "+seed;
+     img.loading="lazy";
+     img.addEventListener("click",()=>{
+       large.src=img.src;
+       viewer.style.display="flex";
+     });
+     card.appendChild(img);
+     grid.appendChild(card);
+   });
+ }
+ document.getElementById("uw-more-photos").addEventListener("click",showPhotos);
+ document.getElementById("uw-photo-close").addEventListener("click",()=>viewer.style.display="none");
+ viewer.addEventListener("click",e=>{if(e.target===viewer)viewer.style.display="none";});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")viewer.style.display="none";});
+ showPhotos();
+})();
+</script>
+<!-- UW RANDOM GALLERY END -->
+
+</body></html>
+
+<style>
+#uw-search, #uw-search-panel, #uw-search-open,
+#uw-search-form, #uw-search-results {display:none !important;}
+</style>
+
+<style>
+#uw-float,
+#uw-tools,
+#uw-search-open,
+#uw-top,
+#uw-theme,
+#uw-share-btn,
+#uw-copy-btn,
+#uw-email-btn,
+#uw-print-btn,
+#uw-top-btn {
+  display: none !important;
+}
+</style>
