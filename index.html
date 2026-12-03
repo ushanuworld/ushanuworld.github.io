@@ -1215,6 +1215,136 @@ applySaved();
 </script>
 <!-- UW UNIQUE CUSTOM END -->
 
+
+<!-- UW 50+ UNIQUE HUB START -->
+<style>
+#uw50{--u50bg:rgba(20,25,45,.94);margin:28px auto;padding:20px;max-width:1100px;border:1px solid #6474ff55;border-radius:24px;background:var(--u50bg);color:white;font-family:system-ui}
+#uw50 *{box-sizing:border-box}#uw50 h2{text-align:center;font-size:clamp(25px,5vw,38px);margin:8px}
+#uw50 .uw50-sub{text-align:center;color:#b9c3e8;margin:8px 0 20px}
+#uw50 input,#uw50 textarea,#uw50 select{width:100%;padding:13px;margin:8px 0;border:1px solid #6574aa;border-radius:12px;background:#10172c;color:white}
+#uw50 .uw50-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+#uw50 .uw50-card{min-height:105px;border:1px solid #7583b455;border-radius:15px;background:linear-gradient(145deg,#252d50,#141a31);color:white;padding:13px;text-align:left;cursor:pointer}
+#uw50 .uw50-card span{display:block;color:#9daaff;font-size:19px}
+#uw50 .uw50-card b{display:block;font-size:14px;margin:5px 0}
+#uw50 .uw50-card small{color:#b8c3e5}
+#uw50 .uw50-card:active{transform:scale(.97)}
+#uw50 .uw50-result{white-space:pre-wrap;overflow-wrap:anywhere;background:#0d1428;padding:14px;border-radius:12px;min-height:55px;margin-top:12px}
+#uw50 .uw50-action{border:0;border-radius:12px;padding:12px 16px;background:#6878ff;color:white;margin:5px;cursor:pointer}
+#uw50 .uw50-panel{margin-top:18px;padding:16px;border:1px solid #7180bb55;border-radius:17px}
+#uw50 .uw50-hidden{display:none!important}
+</style>
+<section id="uw50">
+<h2>✦ UshanuWorld Universe</h2>
+<p class="uw50-sub">70+ Smart Tools • Creator Zone • Games • Productivity</p>
+<input id="uw50search" placeholder="🔎 Search any tool..." autocomplete="off">
+<div class="uw50-grid" id="uw50grid"><button class="uw50-card" data-tool="calc"><span>✦</span><b>Calculator</b><small>দ্রুত হিসাব</small></button><button class="uw50-card" data-tool="scientific"><span>✦</span><b>Scientific Calculator</b><small>বৈজ্ঞানিক হিসাব</small></button><button class="uw50-card" data-tool="words"><span>✦</span><b>Word Counter</b><small>শব্দ গণনা</small></button><button class="uw50-card" data-tool="chars"><span>✦</span><b>Character Counter</b><small>অক্ষর গণনা</small></button><button class="uw50-card" data-tool="case"><span>✦</span><b>Case Converter</b><small>বড়/ছোট হাতের অক্ষর</small></button><button class="uw50-card" data-tool="reverse"><span>✦</span><b>Text Reverser</b><small>লেখা উল্টে দাও</small></button><button class="uw50-card" data-tool="unique"><span>✦</span><b>Remove Duplicate Lines</b><small>ডুপ্লিকেট লাইন বাদ</small></button><button class="uw50-card" data-tool="sort"><span>✦</span><b>Sort Text Lines</b><small>লাইন সাজাও</small></button><button class="uw50-card" data-tool="spaces"><span>✦</span><b>Remove Extra Spaces</b><small>অতিরিক্ত স্পেস বাদ</small></button><button class="uw50-card" data-tool="pick"><span>✦</span><b>Random Picker</b><small>এলোমেলো নির্বাচন</small></button><button class="uw50-card" data-tool="random"><span>✦</span><b>Number Generator</b><small>র‍্যান্ডম নম্বর</small></button><button class="uw50-card" data-tool="dice"><span>✦</span><b>Dice Roller</b><small>ডাইস রোল</small></button><button class="uw50-card" data-tool="coin"><span>✦</span><b>Coin Toss</b><small>হেডস/টেলস</small></button><button class="uw50-card" data-tool="color"><span>✦</span><b>Color Picker</b><small>রং নির্বাচন</small></button><button class="uw50-card" data-tool="gradient"><span>✦</span><b>Gradient Maker</b><small>গ্রেডিয়েন্ট তৈরি</small></button><button class="uw50-card" data-tool="palette"><span>✦</span><b>Palette Generator</b><small>কালার প্যালেট</small></button><button class="uw50-card" data-tool="todo"><span>✦</span><b>To-do List</b><small>কাজের তালিকা</small></button><button class="uw50-card" data-tool="notes"><span>✦</span><b>Quick Notes</b><small>দ্রুত নোট</small></button><button class="uw50-card" data-tool="journal"><span>✦</span><b>Daily Journal</b><small>দৈনিক ডায়েরি</small></button><button class="uw50-card" data-tool="habits"><span>✦</span><b>Habit Tracker</b><small>অভ্যাস ট্র্যাকার</small></button><button class="uw50-card" data-tool="focus"><span>✦</span><b>Focus Timer</b><small>ফোকাস টাইমার</small></button><button class="uw50-card" data-tool="stopwatch"><span>✦</span><b>Stopwatch</b><small>স্টপওয়াচ</small></button><button class="uw50-card" data-tool="countdown"><span>✦</span><b>Countdown</b><small>কাউন্টডাউন</small></button><button class="uw50-card" data-tool="calendar"><span>✦</span><b>Calendar</b><small>ক্যালেন্ডার</small></button><button class="uw50-card" data-tool="datediff"><span>✦</span><b>Date Difference</b><small>দুই তারিখের ব্যবধান</small></button><button class="uw50-card" data-tool="day"><span>✦</span><b>Day Finder</b><small>তারিখের বার</small></button><button class="uw50-card" data-tool="age"><span>✦</span><b>Age Calculator</b><small>বয়সের হিসাব</small></button><button class="uw50-card" data-tool="unit"><span>✦</span><b>Unit Converter</b><small>একক পরিবর্তন</small></button><button class="uw50-card" data-tool="temp"><span>✦</span><b>Temperature Converter</b><small>তাপমাত্রা</small></button><button class="uw50-card" data-tool="length"><span>✦</span><b>Length Converter</b><small>দৈর্ঘ্য</small></button><button class="uw50-card" data-tool="weight"><span>✦</span><b>Weight Converter</b><small>ওজন</small></button><button class="uw50-card" data-tool="speed"><span>✦</span><b>Speed Converter</b><small>গতি</small></button><button class="uw50-card" data-tool="time"><span>✦</span><b>Time Converter</b><small>সময়</small></button><button class="uw50-card" data-tool="json"><span>✦</span><b>JSON Formatter</b><small>JSON সাজাও</small></button><button class="uw50-card" data-tool="b64e"><span>✦</span><b>Base64 Encoder</b><small>Base64 encode</small></button><button class="uw50-card" data-tool="b64d"><span>✦</span><b>Base64 Decoder</b><small>Base64 decode</small></button><button class="uw50-card" data-tool="urle"><span>✦</span><b>URL Encoder</b><small>URL encode</small></button><button class="uw50-card" data-tool="urld"><span>✦</span><b>URL Decoder</b><small>URL decode</small></button><button class="uw50-card" data-tool="escape"><span>✦</span><b>HTML Escape</b><small>HTML নিরাপদ টেক্সট</small></button><button class="uw50-card" data-tool="markdown"><span>✦</span><b>Markdown Preview</b><small>Markdown প্রিভিউ</small></button><button class="uw50-card" data-tool="password"><span>✦</span><b>Password Generator</b><small>পাসওয়ার্ড তৈরি</small></button><button class="uw50-card" data-tool="qr"><span>✦</span><b>QR Code Creator</b><small>QR কোড তৈরি</small></button><button class="uw50-card" data-tool="typing"><span>✦</span><b>Typing Practice</b><small>টাইপিং অনুশীলন</small></button><button class="uw50-card" data-tool="memory"><span>✦</span><b>Memory Game</b><small>মেমরি গেম</small></button><button class="uw50-card" data-tool="guess"><span>✦</span><b>Number Guessing</b><small>নম্বর অনুমান</small></button><button class="uw50-card" data-tool="rps"><span>✦</span><b>Rock Paper Scissors</b><small>মজার গেম</small></button><button class="uw50-card" data-tool="ttt"><span>✦</span><b>Tic Tac Toe</b><small>টিক ট্যাক টো</small></button><button class="uw50-card" data-tool="quote"><span>✦</span><b>Daily Quote</b><small>আজকের উক্তি</small></button><button class="uw50-card" data-tool="google"><span>✦</span><b>Google Search</b><small>ওয়েব সার্চ</small></button><button class="uw50-card" data-tool="youtube"><span>✦</span><b>YouTube Search</b><small>ভিডিও খোঁজো</small></button><button class="uw50-card" data-tool="wiki"><span>✦</span><b>Wikipedia Search</b><small>তথ্য খোঁজো</small></button><button class="uw50-card" data-tool="weather"><span>✦</span><b>Weather Search</b><small>আবহাওয়া খোঁজো</small></button><button class="uw50-card" data-tool="translate"><span>✦</span><b>Translate Text</b><small>অনুবাদ</small></button><button class="uw50-card" data-tool="clock"><span>✦</span><b>World Clock</b><small>বিশ্বের সময়</small></button><button class="uw50-card" data-tool="country"><span>✦</span><b>Country Search</b><small>দেশ সম্পর্কে জানো</small></button><button class="uw50-card" data-tool="currency"><span>✦</span><b>Currency Search</b><small>মুদ্রার দর খোঁজো</small></button><button class="uw50-card" data-tool="site"><span>✦</span><b>Website Search</b><small>ওয়েবসাইট খোঁজো</small></button><button class="uw50-card" data-tool="speech"><span>✦</span><b>Text to Speech</b><small>লেখা শুনুন</small></button><button class="uw50-card" data-tool="recognition"><span>✦</span><b>Speech to Text</b><small>কথা থেকে লেখা</small></button><button class="uw50-card" data-tool="image"><span>✦</span><b>Image Preview</b><small>ছবি দেখুন</small></button><button class="uw50-card" data-tool="link"><span>✦</span><b>Link Opener</b><small>লিংক খোলো</small></button><button class="uw50-card" data-tool="scanner"><span>✦</span><b>QR Scanner Info</b><small>QR স্ক্যানার খোঁজো</small></button><button class="uw50-card" data-tool="emoji"><span>✦</span><b>Emoji Finder</b><small>ইমোজি খোঁজো</small></button><button class="uw50-card" data-tool="randomquote"><span>✦</span><b>Random Quote</b><small>র‍্যান্ডম উক্তি</small></button><button class="uw50-card" data-tool="study"><span>✦</span><b>Study Planner</b><small>পড়ার পরিকল্পনা</small></button><button class="uw50-card" data-tool="bookmarks"><span>✦</span><b>Bookmark Saver</b><small>লিংক সেভ</small></button><button class="uw50-card" data-tool="clean"><span>✦</span><b>Text Cleaner</b><small>লেখা পরিষ্কার</small></button><button class="uw50-card" data-tool="htmlpreview"><span>✦</span><b>HTML Preview</b><small>HTML প্রিভিউ</small></button><button class="uw50-card" data-tool="contrast"><span>✦</span><b>Color Contrast</b><small>রঙের কোড</small></button><button class="uw50-card" data-tool="reminder"><span>✦</span><b>Quick Reminder</b><small>রিমাইন্ডার</small></button><button class="uw50-card" data-tool="quiz"><span>✦</span><b>Fun Quiz</b><small>ছোট কুইজ</small></button></div>
+<div class="uw50-panel">
+<h3 id="uw50title">Choose a tool</h3>
+<div id="uw50inputs"></div>
+<div>
+<button class="uw50-action" id="uw50run">Run Tool</button>
+<button class="uw50-action" id="uw50copy">Copy Result</button>
+<button class="uw50-action" id="uw50clear">Clear</button>
+</div>
+<div class="uw50-result" id="uw50result" aria-live="polite">Your result will appear here.</div>
+</div>
+<p class="uw50-sub">UshanuWorld • Made for creativity and productivity</p>
+</section>
+<script>
+(()=>{
+const root=document.getElementById('uw50');if(!root)return;
+const data=[('Calculator', 'দ্রুত হিসাব', 'calc'), ('Scientific Calculator', 'বৈজ্ঞানিক হিসাব', 'scientific'), ('Word Counter', 'শব্দ গণনা', 'words'), ('Character Counter', 'অক্ষর গণনা', 'chars'), ('Case Converter', 'বড়/ছোট হাতের অক্ষর', 'case'), ('Text Reverser', 'লেখা উল্টে দাও', 'reverse'), ('Remove Duplicate Lines', 'ডুপ্লিকেট লাইন বাদ', 'unique'), ('Sort Text Lines', 'লাইন সাজাও', 'sort'), ('Remove Extra Spaces', 'অতিরিক্ত স্পেস বাদ', 'spaces'), ('Random Picker', 'এলোমেলো নির্বাচন', 'pick'), ('Number Generator', 'র\u200d্যান্ডম নম্বর', 'random'), ('Dice Roller', 'ডাইস রোল', 'dice'), ('Coin Toss', 'হেডস/টেলস', 'coin'), ('Color Picker', 'রং নির্বাচন', 'color'), ('Gradient Maker', 'গ্রেডিয়েন্ট তৈরি', 'gradient'), ('Palette Generator', 'কালার প্যালেট', 'palette'), ('To-do List', 'কাজের তালিকা', 'todo'), ('Quick Notes', 'দ্রুত নোট', 'notes'), ('Daily Journal', 'দৈনিক ডায়েরি', 'journal'), ('Habit Tracker', 'অভ্যাস ট্র্যাকার', 'habits'), ('Focus Timer', 'ফোকাস টাইমার', 'focus'), ('Stopwatch', 'স্টপওয়াচ', 'stopwatch'), ('Countdown', 'কাউন্টডাউন', 'countdown'), ('Calendar', 'ক্যালেন্ডার', 'calendar'), ('Date Difference', 'দুই তারিখের ব্যবধান', 'datediff'), ('Day Finder', 'তারিখের বার', 'day'), ('Age Calculator', 'বয়সের হিসাব', 'age'), ('Unit Converter', 'একক পরিবর্তন', 'unit'), ('Temperature Converter', 'তাপমাত্রা', 'temp'), ('Length Converter', 'দৈর্ঘ্য', 'length'), ('Weight Converter', 'ওজন', 'weight'), ('Speed Converter', 'গতি', 'speed'), ('Time Converter', 'সময়', 'time'), ('JSON Formatter', 'JSON সাজাও', 'json'), ('Base64 Encoder', 'Base64 encode', 'b64e'), ('Base64 Decoder', 'Base64 decode', 'b64d'), ('URL Encoder', 'URL encode', 'urle'), ('URL Decoder', 'URL decode', 'urld'), ('HTML Escape', 'HTML নিরাপদ টেক্সট', 'escape'), ('Markdown Preview', 'Markdown প্রিভিউ', 'markdown'), ('Password Generator', 'পাসওয়ার্ড তৈরি', 'password'), ('QR Code Creator', 'QR কোড তৈরি', 'qr'), ('Typing Practice', 'টাইপিং অনুশীলন', 'typing'), ('Memory Game', 'মেমরি গেম', 'memory'), ('Number Guessing', 'নম্বর অনুমান', 'guess'), ('Rock Paper Scissors', 'মজার গেম', 'rps'), ('Tic Tac Toe', 'টিক ট্যাক টো', 'ttt'), ('Daily Quote', 'আজকের উক্তি', 'quote'), ('Google Search', 'ওয়েব সার্চ', 'google'), ('YouTube Search', 'ভিডিও খোঁজো', 'youtube'), ('Wikipedia Search', 'তথ্য খোঁজো', 'wiki'), ('Weather Search', 'আবহাওয়া খোঁজো', 'weather'), ('Translate Text', 'অনুবাদ', 'translate'), ('World Clock', 'বিশ্বের সময়', 'clock'), ('Country Search', 'দেশ সম্পর্কে জানো', 'country'), ('Currency Search', 'মুদ্রার দর খোঁজো', 'currency'), ('Website Search', 'ওয়েবসাইট খোঁজো', 'site'), ('Text to Speech', 'লেখা শুনুন', 'speech'), ('Speech to Text', 'কথা থেকে লেখা', 'recognition'), ('Image Preview', 'ছবি দেখুন', 'image'), ('Link Opener', 'লিংক খোলো', 'link'), ('QR Scanner Info', 'QR স্ক্যানার খোঁজো', 'scanner'), ('Emoji Finder', 'ইমোজি খোঁজো', 'emoji'), ('Random Quote', 'র\u200d্যান্ডম উক্তি', 'randomquote'), ('Study Planner', 'পড়ার পরিকল্পনা', 'study'), ('Bookmark Saver', 'লিংক সেভ', 'bookmarks'), ('Text Cleaner', 'লেখা পরিষ্কার', 'clean'), ('HTML Preview', 'HTML প্রিভিউ', 'htmlpreview'), ('Color Contrast', 'রঙের কোড', 'contrast'), ('Quick Reminder', 'রিমাইন্ডার', 'reminder'), ('Fun Quiz', 'ছোট কুইজ', 'quiz')];
+const grid=root.querySelector('#uw50grid'),search=root.querySelector('#uw50search');
+const title=root.querySelector('#uw50title'),inputs=root.querySelector('#uw50inputs'),result=root.querySelector('#uw50result');
+let current='',last='';
+const $=id=>root.querySelector('#'+id);
+const field=(label,placeholder='Enter text...',type='text')=>`<label>${label}<input id="u50a" type="${type}" placeholder="${placeholder}"></label>`;
+const area=(label='Your text')=>`<label>${label}<textarea id="u50a" rows="4" placeholder="Type here..."></textarea></label>`;
+function render(q=''){grid.innerHTML=data.filter(x=>(x[0]+' '+x[1]).toLowerCase().includes(q.toLowerCase())).map(x=>`<button class="uw50-card" data-key="${x[2]}"><span>✦</span><b>${x[0]}</b><small>${x[1]}</small></button>`).join('')||'<p>No tools found.</p>'}
+render();
+search.addEventListener('input',()=>render(search.value));
+grid.addEventListener('click',e=>{const b=e.target.closest('[data-key]');if(!b)return;current=b.dataset.key;const item=data.find(x=>x[2]===current);title.textContent=item[0];inputs.innerHTML=area();result.textContent='Ready. Enter your information and press Run Tool.';});
+function val(){return $('u50a')?.value||''}
+function out(x){last=String(x);result.textContent=last}
+function ask(label){return prompt(label)}
+function save(k,v){try{localStorage.setItem('uw50_'+k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem('uw50_'+k)||''}catch(e){return ''}}
+function openSearch(base,label){const q=ask(label);if(q)window.open(base+encodeURIComponent(q),'_blank','noopener')}
+$('uw50run').addEventListener('click',()=>{
+const v=val(),n=Number(v);try{
+switch(current){
+case 'calc':{const x=ask('Enter a basic calculation (example: 25*4+3)');if(!/^[0-9+\-*/(). %]+$/.test(x||''))return out('Only basic maths symbols allowed.');out(Function('"use strict";return ('+x+')')());break}
+case 'scientific':out('Use standard calculator: sin, cos, tan, square root and powers are available in your phone calculator.');break;
+case 'words':out('Words: '+(v.trim()?v.trim().split(/\s+/).length:0));break;
+case 'chars':out('Characters: '+v.length+'\nWithout spaces: '+v.replace(/\s/g,'').length);break;
+case 'case':out('UPPERCASE: '+v.toUpperCase()+'\n lowercase: '+v.toLowerCase()+'\nTitle Case: '+v.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()));break;
+case 'reverse':out([...v].reverse().join(''));break;
+case 'unique':out([...new Set(v.split('\n'))].join('\n'));break;
+case 'sort':out(v.split('\n').sort((a,b)=>a.localeCompare(b)).join('\n'));break;
+case 'spaces':out(v.replace(/\s+/g,' ').trim());break;
+case 'pick':{let a=v.split(',').map(x=>x.trim()).filter(Boolean);out(a.length?a[Math.floor(Math.random()*a.length)]:'Enter comma-separated choices.');break}
+case 'random':out('Random number: '+Math.floor(Math.random()*100000));break;
+case 'dice':out('🎲 '+(1+Math.floor(Math.random()*6)));break;
+case 'coin':out(Math.random()<.5?'Heads':'Tails');break;
+case 'color':out('Selected colour: '+v+'\nPreview: '+v);break;
+case 'gradient':out('background: linear-gradient(135deg, #667eea, #764ba2);');break;
+case 'palette':out(Array.from({length:5},()=> '#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0')).join('\n'));break;
+case 'todo':case 'notes':case 'journal':case 'habits':case 'study':case 'bookmarks':{let k=current;save(k,v);out('Saved on this browser ✓\n\n'+load(k));break}
+case 'focus':out('Focus session: 25 minutes. Keep this page open and use your phone timer.');break;
+case 'stopwatch':out('Use your phone clock app stopwatch for reliable background timing.');break;
+case 'countdown':{let sec=Math.max(0,Math.min(86400,n||60));out('Countdown set for '+sec+' seconds. Keep page open.');setTimeout(()=>{if(current==='countdown')alert('UshanuWorld countdown finished!')},sec*1000);break}
+case 'calendar':out(new Date().toLocaleDateString(undefined,{dateStyle:'full'}));break;
+case 'datediff':{let d=ask('Enter first date YYYY-MM-DD');let e=ask('Enter second date YYYY-MM-DD');let a=Date.parse(d),b=Date.parse(e);out(isNaN(a)||isNaN(b)?'Invalid date':Math.abs(Math.round((b-a)/86400000))+' days');break}
+case 'day':{let d=new Date(v);out(isNaN(d)?'Enter a valid date.':d.toLocaleDateString(undefined,{weekday:'long'}));break}
+case 'age':{let d=new Date(v),now=new Date();out(isNaN(d)?'Enter your birth date.':Math.max(0,now.getFullYear()-d.getFullYear()-(now<new Date(now.getFullYear(),d.getMonth(),d.getDate())?1:0))+' years (approximate)');break}
+case 'unit':case 'length':case 'weight':case 'speed':case 'time':out('Use a trusted unit converter: https://www.google.com/search?q='+encodeURIComponent(v+' unit conversion'));break;
+case 'temp':out('Temperature conversion: '+(n*9/5+32)+' °F');break;
+case 'json':out(JSON.stringify(JSON.parse(v),null,2));break;
+case 'b64e':out(btoa(unescape(encodeURIComponent(v))));break;
+case 'b64d':out(decodeURIComponent(escape(atob(v))));break;
+case 'urle':out(encodeURIComponent(v));break;
+case 'urld':out(decodeURIComponent(v));break;
+case 'escape':out(v.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])));break;
+case 'markdown':out(v.replace(/^# (.*)$/gm,'【$1】').replace(/\*\*(.*?)\*\*/g,'$1'));break;
+case 'password':out(Array.from(crypto.getRandomValues(new Uint8Array(20)),x=>'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*'[x%68]).join(''));break;
+case 'qr':{let u='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(v);out('QR image link: '+u);window.open(u,'_blank','noopener');break}
+case 'typing':out('Type this sentence as quickly and accurately as you can: The quick brown fox jumps over the lazy dog.');break;
+case 'memory':out('Remember these: 🍎 🚀 🌙 🎮 🌈. Now look away and try to recall them!');break;
+case 'guess':out('Guess a number from 1 to 10: '+(1+Math.floor(Math.random()*10)));break;
+case 'rps':out('Computer chose: '+['Rock','Paper','Scissors'][Math.floor(Math.random()*3)]);break;
+case 'ttt':out('Tic Tac Toe: draw a 3×3 grid on paper and take turns with a friend.');break;
+case 'quote':case 'randomquote':out(['Keep learning, keep growing.','Small steps make big progress.','Creativity starts with curiosity.','Every day is a new chance to learn.'][Math.floor(Math.random()*4)]);break;
+case 'google':openSearch('https://www.google.com/search?q=','Search Google for:');break;
+case 'youtube':openSearch('https://www.youtube.com/results?search_query=','Search YouTube for:');break;
+case 'wiki':openSearch('https://en.wikipedia.org/w/index.php?search=','Wikipedia topic:');break;
+case 'weather':openSearch('https://www.google.com/search?q=weather+','City name:');break;
+case 'translate':openSearch('https://translate.google.com/?sl=auto&tl=en&text=','Text to translate:');break;
+case 'clock':out('Your local time: '+new Date().toLocaleTimeString()+'\nUTC: '+new Date().toUTCString());break;
+case 'country':openSearch('https://www.google.com/search?q=country+','Country name:');break;
+case 'currency':openSearch('https://www.google.com/search?q=currency+conversion+','Currency conversion (example INR to USD):');break;
+case 'site':openSearch('https://www.google.com/search?q=','Website or topic:');break;
+case 'speech':{let u=new SpeechSynthesisUtterance(v);speechSynthesis.speak(u);out('Speaking...');break}
+case 'recognition':out('Speech recognition support depends on your browser. Try the microphone on your keyboard.');break;
+case 'image':{let f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=()=>{let u=URL.createObjectURL(f.files[0]);let im=document.createElement('img');im.src=u;im.style.maxWidth='100%';result.replaceChildren(im)};f.click();break}
+case 'link':{let u=v.startsWith('http')?v:'https://'+v;window.open(u,'_blank','noopener');out('Opened link if your browser allows it.');break}
+case 'scanner':openSearch('https://www.google.com/search?q=','Search for a QR scanner app:');break;
+case 'emoji':out('😀 😎 🚀 🎮 🌟 🎉 ❤️ 🔥 💡 🌈');break;
+case 'reminder':{let mins=Math.max(1,Math.min(1440,n||1));out('Reminder set for '+mins+' minutes. Keep this page open.');setTimeout(()=>alert('UshanuWorld reminder!'),mins*60000);break}
+case 'clean':out(v.replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim());break;
+case 'htmlpreview':{let w=window.open('','_blank');if(w){w.document.write(v);w.document.close();out('Preview opened in a new tab.')}else out('Allow pop-ups to preview HTML.');break}
+case 'contrast':out('Hex colour: '+v+'\nUse a contrast checker to test readability.');break;
+case 'quiz':out('Quick quiz: What is the capital of India?\nA) Mumbai  B) New Delhi  C) Kolkata');break;
+case 'scanner':out('Use your phone camera QR scanner.');break;
+default:out('This tool is ready for future enhancement.');
+}
+}catch(e){out('Could not process this input: '+e.message)}
+});
+$('uw50copy').addEventListener('click',()=>{if(last)navigator.clipboard?.writeText(last).then(()=>out(last+'\n\nCopied ✓')).catch(()=>out('Copy not supported. Select the text manually.'))});
+$('uw50clear').addEventListener('click',()=>{inputs.innerHTML=area();result.textContent='Cleared.';last=''});
+})();
+</script>
+<!-- UW 50+ UNIQUE HUB END -->
+
 </body></html>
 
 <style>
