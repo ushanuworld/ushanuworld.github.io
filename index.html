@@ -1073,6 +1073,54 @@ render();
 </script>
 <!-- UW CREATOR DASHBOARD END -->
 
+
+<!-- UW ENTERTAINMENT START -->
+<section id="uw-entertainment" style="max-width:900px;margin:25px auto;padding:18px;border-radius:18px;background:#211637;color:white;font-family:Arial">
+<h2>🎉 Ultimate Entertainment Zone</h2>
+<h3>🎬 Movie & Anime Search</h3>
+<input id="uw-media-search" placeholder="Movie or anime name">
+<button onclick="uwMedia()">Search</button>
+<h3>🎮 Gaming News</h3>
+<button onclick="window.open('https://www.google.com/search?q=gaming+news','_blank')">Latest Gaming News</button>
+<h3>🎧 Online Radio</h3>
+<button onclick="window.open('https://radio.garden/','_blank')">Explore Online Radio</button>
+<h3>🧩 Memory Matching Game</h3>
+<div id="uw-memory" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px"></div>
+<button onclick="uwMemory()">New Game</button><p id="uw-memory-status"></p>
+<h3>❓ Trivia Quiz</h3>
+<p id="uw-trivia-question">Press Start Quiz</p>
+<div id="uw-trivia-options"></div><p id="uw-trivia-result"></p>
+<button onclick="uwTrivia()">Start Quiz</button>
+<h3>🎲 Spin the Wheel</h3>
+<button onclick="uwSpin()">SPIN!</button><p id="uw-spin-result"></p>
+<h3>🏅 Achievements</h3>
+<p id="uw-achievements">Play games to unlock achievements.</p>
+<h3>📅 Daily Quote</h3>
+<p id="uw-quote"></p>
+<h3>🎨 Emoji Generator</h3>
+<button onclick="uwEmoji()">Generate Emoji</button><p id="uw-emoji"></p>
+<h3>🎉 Celebration</h3>
+<button onclick="uwCelebrate()">Celebrate!</button><p id="uw-celebrate"></p>
+</section>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const quotes=["Keep learning and keep growing!","Small steps make big progress.","Creativity makes every day special.","Never stop exploring new ideas."];
+$('uw-quote').textContent=quotes[Math.floor((Date.now()/86400000))%quotes.length];
+window.uwMedia=()=>{let q=$('uw-media-search').value.trim();if(q)window.open('https://www.google.com/search?q='+encodeURIComponent(q+' movie anime'),'_blank')};
+let symbols=['🍎','🚀','⭐','🎮','🌈','🎵','🐱','⚽'],first=null,lock=false,moves=0,matches=0;
+window.uwMemory=()=>{first=null;lock=false;moves=0;matches=0;let arr=[...symbols,...symbols].sort(()=>Math.random()-.5),box=$('uw-memory');box.innerHTML='';arr.forEach((v)=>{let b=document.createElement('button');b.textContent='❔';b.style='font-size:23px;padding:12px;background:#7541a5';b.dataset.value=v;b.onclick=()=>{if(lock||b.dataset.open)return;b.textContent=v;b.dataset.open='1';if(!first){first=b;return}moves++;if(first.dataset.value===v){matches++;first=null;if(matches===8){$('uw-memory-status').textContent='You won in '+moves+' moves!';uwAchievement('Memory Master')}}else{lock=true;let prev=first;first=null;setTimeout(()=>{prev.textContent='❔';b.textContent='❔';delete prev.dataset.open;delete b.dataset.open;lock=false},700)}};box.append(b)})};
+window.uwTrivia=()=>{let q=[['Which planet is known as the Red Planet?',['Mars','Earth','Venus'],0],['How many sides has a triangle?',['2','3','4'],1],['Which animal is known as the king of the jungle?',['Tiger','Lion','Elephant'],1]][Math.floor(Math.random()*3)];$('uw-trivia-question').textContent=q[0];let box=$('uw-trivia-options');box.innerHTML='';q[1].forEach((v,i)=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>{$('uw-trivia-result').textContent=i===q[2]?'Correct! 🎉':'Try again!';if(i===q[2])uwAchievement('Quiz Star')};box.append(b)})};
+window.uwSpin=()=>{let opts=['Play a game 🎮','Listen to music 🎵','Learn something 📚','Take a break 🌿','Watch anime 🎬'];$('uw-spin-result').textContent='Result: '+opts[Math.floor(Math.random()*opts.length)]};
+function uwAchievement(v){let a=JSON.parse(localStorage.getItem('uw-achievements')||'[]');if(!a.includes(v))a.push(v);localStorage.setItem('uw-achievements',JSON.stringify(a));$('uw-achievements').textContent=a.join(' • ')||'Play games to unlock achievements.'}
+$('uw-achievements').textContent=(JSON.parse(localStorage.getItem('uw-achievements')||'[]')).join(' • ')||'Play games to unlock achievements.';
+window.uwEmoji=()=>{$('uw-emoji').textContent=['😀','🥳','🚀','🎮','🌟','🐱','🔥','🎉'][Math.floor(Math.random()*8)]};
+window.uwCelebrate=()=>{$('uw-celebrate').textContent='🎉 🎊 ✨ 🌟 🎈 🎉';$('uw-celebrate').animate([{transform:'scale(.7)'},{transform:'scale(1.2)'},{transform:'scale(1)'}],{duration:700})};
+uwMemory();
+})();
+</script>
+<!-- UW ENTERTAINMENT END -->
+
 </body></html>
 
 <style>
