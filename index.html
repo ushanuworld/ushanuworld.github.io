@@ -74,7 +74,17 @@ section{padding:50px 18px}
 #uwMusic .track.active{background:#7045c5}
 #uwMusic small{color:#c4b5fd}
 </style>
-\n</head>
+\n
+<style id="uw-unified-menu-style">
+#uw-tools,#uw-premium,#uw-advanced,#uw-toolbox{display:none!important}
+#uw-menu-button{position:fixed;top:15px;right:15px;z-index:100001;background:#7138df;color:white;border:0;border-radius:12px;padding:12px 16px;font-size:23px;cursor:pointer}
+#uw-menu-panel{display:none;position:fixed;top:65px;right:12px;z-index:100000;width:min(310px,88vw);max-height:78vh;overflow:auto;background:#171326;color:white;padding:16px;border-radius:16px;box-shadow:0 5px 25px #0009;font:15px Arial}
+#uw-menu-panel button{background:#7138df;color:white;border:0;border-radius:8px;padding:9px;margin:4px;cursor:pointer}
+#uw-menu-panel a{color:#c5a5ff}
+#uw-menu-panel input{max-width:95%;padding:8px;margin:5px}
+</style>
+
+</head>
 <body>
 <header><nav>
 <a href="#home" class="logo">🌍 UshanuWorld</a>
@@ -961,6 +971,50 @@ window.uwQR=()=>{let v=document.getElementById('uw-qr-text').value.trim(),box=do
 })();
 </script>
 <!-- UW TOOLBOX 10 END -->
+
+
+<!-- UW UNIFIED MENU START -->
+<button id="uw-menu-button" onclick="uwToggleMenu()" aria-label="Open menu">☰</button>
+<div id="uw-menu-panel">
+<h2>🌐 UshanuWorld Menu</h2>
+<button onclick="uwToggleMenu()">✕ Close</button>
+<h3>🤖 Assistant & Search</h3>
+<button onclick="uwOpen('uw-chat')">AI Assistant</button>
+<button onclick="uwOpen('uw-search')">Website Search</button>
+<h3>🎵 Music & Gallery</h3>
+<button onclick="uwOpen('uw-audio-file')">Music Player</button>
+<button onclick="uwOpen('uw-photos')">Photo Gallery</button>
+<h3>🌦️ Internet Tools</h3>
+<button onclick="window.open('https://www.google.com/search?q=weather','_blank')">Weather</button>
+<button onclick="window.open('https://news.google.com/','_blank')">Live News</button>
+<button onclick="window.open('https://translate.google.com/','_blank')">Translator</button>
+<button onclick="window.open('https://www.google.com/search?q=currency+converter','_blank')">Currency</button>
+<h3>🎮 Games & Fun</h3>
+<button onclick="uwOpen('uw-advanced-box')">Gaming & Quiz</button>
+<button onclick="uwOpen('uw-puzzle')">Puzzle</button>
+<h3>🧰 Useful Tools</h3>
+<button onclick="uwOpen('uw-premium-box')">Calculator, Notes & To-Do</button>
+<button onclick="uwOpen('uw-toolbox-panel')">Calendar, Alarm & QR</button>
+<button onclick="uwOpen('uw-clock')">World Clock</button>
+<h3>📱 Social Media</h3>
+<a href="https://www.instagram.com/ushanubairagi" target="_blank">Instagram</a> ·
+<a href="https://youtube.com/@warriergaming238" target="_blank">YouTube</a> ·
+<a href="https://t.me/+ke99xenHeEJjYWY1" target="_blank">Telegram</a>
+<h3>✉️ Contact</h3>
+<a href="mailto:bairagiushanu140@gmail.com">Feedback Email</a>
+</div>
+<script>
+function uwToggleMenu(){
+ let p=document.getElementById('uw-menu-panel');
+ p.style.display=p.style.display==='block'?'none':'block';
+}
+function uwOpen(id){
+ let el=document.getElementById(id);
+ if(el){el.style.display='block';el.scrollIntoView({behavior:'smooth',block:'center'});}
+ else alert('এই ফিচারটি পাওয়া যায়নি।');
+}
+</script>
+<!-- UW UNIFIED MENU END -->
 
 </body></html>
 
