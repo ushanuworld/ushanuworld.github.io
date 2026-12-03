@@ -115,6 +115,34 @@ section{padding:50px 18px}
 
 </style>
 <!-- UW THREE COLUMN MENU END -->
+
+<!-- UW ALL CARDS THREE COLUMNS START -->
+<style>
+@media(min-width:0px){
+#uw50 .uw50-grid,
+#uw-tools .grid,#uw-premium .grid,#uw-advanced .grid,
+#uw-toolbox .grid,#uw-creator .grid,#uw-entertainment .grid,
+#uw-custom .grid,#uw-explore-world #uwExploreGrid,
+#uw-all-options #uwAllList,
+.uw-menu-grid,.uw-sidebar-options,.sidebar-menu,
+.side-menu,.tools-grid,.feature-grid,.shortcuts-grid,
+.cards-grid,.options-grid,.tools-container{
+display:grid!important;
+grid-template-columns:repeat(3,minmax(0,1fr))!important;
+gap:10px!important;
+}
+#uw-all-options .uw-line{
+display:flex!important;
+flex-direction:column!important;
+align-items:flex-start!important;
+justify-content:center!important;
+min-width:0!important;
+overflow-wrap:anywhere!important;
+}
+#uw-all-options .uw-line small{white-space:normal!important}
+}
+</style>
+<!-- UW ALL CARDS THREE COLUMNS END -->
 </head>
 <body>
 <header><nav>
