@@ -666,7 +666,29 @@ audio.onended=()=>load(index+1);
 document.getElementById('uwVolume').oninput=e=>audio.volume=e.target.value;
 })();
 </script>
-\n</body></html>
+\n
+<style id="uw-global-music-search">
+#uwGlobalMusic{max-width:650px;margin:30px auto;padding:22px;background:#19152b;color:white;border-radius:20px;text-align:center}
+#uwGlobalMusic input{box-sizing:border-box;width:100%;padding:14px;border-radius:12px;border:1px solid #777;margin:12px 0;background:#fff;color:#111;font-size:16px}
+#uwGlobalMusic button{padding:13px 20px;border:0;border-radius:12px;background:#8b5cf6;color:white;font-weight:bold;font-size:16px}
+</style>
+<section id="uwGlobalMusic">
+<h2>🎵 UshanuWorld Music</h2>
+<p>Search for your favourite songs</p>
+<form id="uwMusicSearch">
+<input id="uwMusicQuery" type="search" placeholder="Search any song or artist..." required>
+<button type="submit">🔎 Search Music</button>
+</form>
+<p>Find songs, artists, albums and playlists on YouTube Music.</p>
+</section>
+<script>
+document.getElementById('uwMusicSearch').addEventListener('submit',function(e){
+e.preventDefault();
+const q=document.getElementById('uwMusicQuery').value.trim();
+if(q)window.open('https://music.youtube.com/search?q='+encodeURIComponent(q),'_blank','noopener');
+});
+</script>
+</body></html>
 
 <style>
 #uw-search, #uw-search-panel, #uw-search-open,
