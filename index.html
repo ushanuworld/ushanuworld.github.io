@@ -1413,47 +1413,49 @@ reset.addEventListener('click',()=>{
 </script>
 <!-- UW TYPING TEST END -->
 
+
 <!-- UW MINI YOUTUBE START -->
-<section id="uw-mini-youtube" style="max-width:680px;margin:25px auto;padding:20px;border-radius:20px;background:#17172b;color:white;text-align:center">
-<h2>▶️ Mini YouTube</h2>
-<p>Watch YouTube videos directly on UshanuWorld</p>
-<input id="uwYTLink" type="text" placeholder="Paste YouTube video link or ID" style="box-sizing:border-box;width:100%;padding:13px;border-radius:10px;border:0;margin:10px 0;font-size:15px">
-<button id="uwYTPlay" type="button" style="padding:12px 22px;background:#ff0033;color:white;border:0;border-radius:10px;font-weight:bold">▶ Play Video</button>
-<div id="uwYTFrame" style="margin-top:18px;display:none;position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden">
-<iframe id="uwYTPlayer" title="Mini YouTube Player" style="width:100%;height:100%;border:0;position:absolute;inset:0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<section id="uw-mini-youtube" style="max-width:720px;margin:25px auto;padding:20px;background:#17172b;color:white;border-radius:20px;text-align:center">
+<h2>▶️ UshanuWorld YouTube</h2>
+<p>Play YouTube videos on your website</p>
+<input id="uwYTLink" placeholder="Paste YouTube URL or Video ID" style="box-sizing:border-box;width:100%;padding:14px;border-radius:10px;border:0;margin:10px 0">
+<button id="uwYTPlay" style="padding:12px 24px;background:#ff0033;color:white;border:0;border-radius:10px;font-weight:bold">▶ Play Video</button>
+<div id="uwYTFrame" style="display:none;position:relative;width:100%;aspect-ratio:16/9;margin-top:18px;background:black;border-radius:12px;overflow:hidden">
+<iframe id="uwYTPlayer" title="YouTube video player" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
 </div>
-<p id="uwYTStatus" aria-live="polite">Paste a video link to start.</p>
+<p id="uwYTStatus" aria-live="polite">Paste a video link and press Play.</p>
 </section>
 <script>
-(function(){
+(()=>{
 const input=document.getElementById('uwYTLink');
 const frame=document.getElementById('uwYTFrame');
 const player=document.getElementById('uwYTPlayer');
 const status=document.getElementById('uwYTStatus');
-function getId(value){
- value=value.trim();
- if(/^[a-zA-Z0-9_-]{11}$/.test(value))return value;
- try{
-  const u=new URL(value);
-  let id='';
-  if(u.hostname==='youtu.be'||u.hostname.endsWith('.youtu.be'))id=u.pathname.split('/')[1]||'';
-  else if(u.hostname.endsWith('youtube.com')){
-   if(u.pathname==='/watch')id=u.searchParams.get('v')||'';
-   else if(/^\/(embed|shorts|live)\//.test(u.pathname))id=u.pathname.split('/')[2]||'';
-  }
-  return /^[a-zA-Z0-9_-]{11}$/.test(id)?id:'';
- }catch(e){return '';}
+function extract(v){
+v=v.trim();
+if(/^[\w-]{11}$/.test(v))return v;
+try{
+const u=new URL(v);
+if(!/(^|\.)youtube\.com$|(^|\.)youtu\.be$/.test(u.hostname))return '';
+let id='';
+if(u.hostname==='youtu.be')id=u.pathname.split('/')[1]||'';
+else if(u.pathname==='/watch')id=u.searchParams.get('v')||'';
+else if(/^\/(embed|shorts|live)\//.test(u.pathname))id=u.pathname.split('/')[2]||'';
+return /^[\w-]{11}$/.test(id)?id:'';
+}catch(e){return '';}
 }
-document.getElementById('uwYTPlay').addEventListener('click',()=>{
- const id=getId(input.value);
- if(!id){status.textContent='Please enter a valid YouTube video link or 11-character video ID.';return;}
- player.src='https://www.youtube-nocookie.com/embed/'+id;
- frame.style.display='block';
- status.textContent='Video loaded. Press Play inside the player.';
-});
+document.getElementById('uwYTPlay').onclick=()=>{
+const id=extract(input.value);
+if(!id){status.textContent='Invalid YouTube link or Video ID.';return;}
+player.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0';
+frame.style.display='block';
+status.textContent='Video ready. Tap Play in the video player.';
+};
+input.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('uwYTPlay').click();});
 })();
 </script>
 <!-- UW MINI YOUTUBE END -->
+
 </body></html>
 
 <style>
