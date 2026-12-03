@@ -84,6 +84,37 @@ section{padding:50px 18px}
 #uw-menu-panel input{max-width:95%;padding:8px;margin:5px}
 </style>
 
+<!-- UW THREE COLUMN MENU START -->
+<style>
+
+/* UW THREE COLUMN MENU */
+@media (min-width:0px){
+  #uw50 .uw50-grid,
+  #uw-tools .grid,#uw-premium .grid,
+  #uw-advanced .grid,#uw-toolbox .grid,
+  #uw-creator .grid,#uw-entertainment .grid,
+  #uw-custom .grid,
+  .uw-menu-grid,.uw-sidebar-options,
+  .sidebar-menu,.side-menu,.tools-grid {
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:9px!important;
+    width:100%!important;
+  }
+  #uw50 .uw50-card,
+  .uw-menu-grid button,.uw-sidebar-options button,
+  .sidebar-menu button,.side-menu button,.tools-grid button {
+    min-width:0!important;width:100%!important;
+    overflow-wrap:anywhere!important;
+    text-align:center!important;
+    padding:10px 5px!important;
+    font-size:12px!important;
+  }
+  #uw50{width:100%;max-width:100%}
+}
+
+</style>
+<!-- UW THREE COLUMN MENU END -->
 </head>
 <body>
 <header><nav>
