@@ -62,7 +62,19 @@ summary{cursor:pointer;color:var(--accent)}
 section{padding:50px 18px}
 }
 </style>
-</head>
+
+<style id="uw-music-style">
+#uwMusic{max-width:650px;margin:35px auto;padding:22px;border-radius:22px;background:linear-gradient(145deg,#17152b,#292044);color:white;font-family:Arial,sans-serif;box-shadow:0 12px 35px #0005}
+#uwMusic h2{text-align:center;margin:5px 0 18px}
+#uwMusic button,#uwMusic label{border:0;border-radius:12px;padding:11px 15px;background:#8b5cf6;color:white;font-size:15px;cursor:pointer}
+#uwMusic .controls{display:flex;justify-content:center;gap:12px;margin:15px 0}
+#uwMusic input[type=range]{width:100%;accent-color:#a78bfa}
+#uwMusic input[type=file]{display:none}
+#uwMusic .track{padding:11px;margin:7px 0;background:#ffffff12;border-radius:10px;cursor:pointer}
+#uwMusic .track.active{background:#7045c5}
+#uwMusic small{color:#c4b5fd}
+</style>
+\n</head>
 <body>
 <header><nav>
 <a href="#home" class="logo">🌍 UshanuWorld</a>
@@ -596,7 +608,65 @@ html{scroll-behavior:smooth}
 </script>
 <!-- UW RANDOM GALLERY END -->
 
-</body></html>
+
+<section id="uwMusic">
+<h2>🎵 UshanuWorld Music</h2>
+<p style="text-align:center"><small id="uwNow">Choose your music files</small></p>
+<audio id="uwAudio" controls style="width:100%"></audio>
+<div class="controls">
+<button id="uwPrev">⏮</button>
+<button id="uwPlay">▶ Play</button>
+<button id="uwNext">⏭</button>
+</div>
+<label for="uwFiles">＋ Add Music Files</label>
+<input id="uwFiles" type="file" accept="audio/*" multiple>
+<p>Playlist</p>
+<div id="uwList"></div>
+<p>Volume</p>
+<input id="uwVolume" type="range" min="0" max="1" step="0.01" value="0.8">
+</section>
+<script id="uw-music-script">
+(()=>{
+const audio=document.getElementById('uwAudio');
+const files=document.getElementById('uwFiles');
+const list=document.getElementById('uwList');
+const now=document.getElementById('uwNow');
+const play=document.getElementById('uwPlay');
+let tracks=[],index=0;
+function load(i){
+ if(!tracks.length)return;
+ index=(i+tracks.length)%tracks.length;
+ audio.src=tracks[index].url;
+ now.textContent=tracks[index].name;
+ [...list.children].forEach((el,n)=>el.classList.toggle('active',n===index));
+ audio.play().catch(()=>{});
+ play.textContent='⏸ Pause';
+}
+files.addEventListener('change',()=>{
+ tracks.forEach(t=>URL.revokeObjectURL(t.url));
+ tracks=Array.from(files.files).filter(f=>f.type.startsWith('audio/')).map(f=>({name:f.name,url:URL.createObjectURL(f)}));
+ list.innerHTML='';
+ tracks.forEach((t,i)=>{
+  const el=document.createElement('div');
+  el.className='track';
+  el.textContent='🎵 '+t.name;
+  el.addEventListener('click',()=>load(i));
+  list.appendChild(el);
+ });
+ if(tracks.length)load(0);
+});
+play.addEventListener('click',()=>{
+ if(!tracks.length){files.click();return;}
+ if(audio.paused){audio.play();play.textContent='⏸ Pause';}
+ else{audio.pause();play.textContent='▶ Play';}
+});
+document.getElementById('uwPrev').onclick=()=>load(index-1);
+document.getElementById('uwNext').onclick=()=>load(index+1);
+audio.onended=()=>load(index+1);
+document.getElementById('uwVolume').oninput=e=>audio.volume=e.target.value;
+})();
+</script>
+\n</body></html>
 
 <style>
 #uw-search, #uw-search-panel, #uw-search-open,
