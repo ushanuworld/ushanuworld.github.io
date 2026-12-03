@@ -1360,6 +1360,58 @@ download.addEventListener('click',async()=>{
 })();
 </script>
 <!-- UW QR GENERATOR END -->
+
+<!-- UW TYPING TEST START -->
+<section id="uw-typing-test" style="max-width:650px;margin:25px auto;padding:22px;border-radius:20px;background:#17172b;color:white;text-align:center">
+<h2>⌨️ Typing Speed Test</h2>
+<p>Type the sentence below as quickly and accurately as possible.</p>
+<div id="uw-typing-text" style="padding:16px;background:#292947;border-radius:12px;line-height:1.8">Practice makes progress. Keep learning and never give up.</div>
+<textarea id="uw-typing-input" rows="4" placeholder="Start typing here..." style="box-sizing:border-box;width:100%;margin:14px 0;padding:13px;border-radius:10px;font-size:16px"></textarea>
+<div style="display:flex;justify-content:space-around;gap:8px;flex-wrap:wrap">
+<div>⏱️ <b id="uw-typing-time">60</b>s</div>
+<div>⚡ <b id="uw-typing-wpm">0</b> WPM</div>
+<div>🎯 <b id="uw-typing-accuracy">100</b>%</div>
+</div>
+<p id="uw-typing-result" aria-live="polite">Start typing to begin!</p>
+<button id="uw-typing-reset" type="button" style="padding:11px 20px;border:0;border-radius:10px;font-weight:bold">↻ Restart Test</button>
+</section>
+<script>
+(function(){
+const sentence="Practice makes progress. Keep learning and never give up.";
+const input=document.getElementById('uw-typing-input');
+const time=document.getElementById('uw-typing-time');
+const wpm=document.getElementById('uw-typing-wpm');
+const accuracy=document.getElementById('uw-typing-accuracy');
+const result=document.getElementById('uw-typing-result');
+const reset=document.getElementById('uw-typing-reset');
+let remaining=60,started=false,finished=false,timer=null;
+function update(){
+ const typed=input.value;
+ let correct=0;
+ for(let i=0;i<Math.min(typed.length,sentence.length);i++)if(typed[i]===sentence[i])correct++;
+ const acc=typed.length?Math.round(correct/typed.length*100):100;
+ const elapsed=60-remaining;
+ time.textContent=remaining;
+ accuracy.textContent=acc;
+ wpm.textContent=elapsed?Math.round((typed.trim().split(/\s+/).filter(Boolean).length)/(elapsed/60)):0;
+ if(typed.length>=sentence.length||remaining===0){
+  finished=true;clearInterval(timer);input.disabled=true;
+  result.textContent='Test complete! Final speed: '+wpm.textContent+' WPM, accuracy: '+acc+'%.';
+ }
+}
+input.addEventListener('input',()=>{
+ if(finished)return;
+ if(!started){started=true;result.textContent='Keep going!';timer=setInterval(()=>{remaining--;update();},1000);}
+ update();
+});
+reset.addEventListener('click',()=>{
+ clearInterval(timer);remaining=60;started=false;finished=false;
+ input.disabled=false;input.value='';time.textContent='60';wpm.textContent='0';
+ accuracy.textContent='100';result.textContent='Start typing to begin!';input.focus();
+});
+})();
+</script>
+<!-- UW TYPING TEST END -->
 </body></html>
 
 <style>
