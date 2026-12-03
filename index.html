@@ -1313,6 +1313,53 @@ $('uw50clear').addEventListener('click',()=>{inputs.innerHTML=area();result.text
 })();
 </script>
 <!-- UW LIVE WELCOME END -->
+
+<!-- UW QR GENERATOR START -->
+<section id="uw-qr" style="max-width:600px;margin:25px auto;padding:22px;background:#17172b;color:white;border-radius:18px;text-align:center">
+<h2>📱 Smart QR Generator</h2>
+<p>Create a QR code for any text or website link</p>
+<input id="uwQrInput" type="text" placeholder="Enter text or website URL" style="box-sizing:border-box;width:100%;padding:13px;border-radius:10px;border:1px solid #888;margin:12px 0">
+<button id="uwQrMake" style="padding:12px 20px;border:0;border-radius:9px;background:#7c5cff;color:white;font-weight:bold">Generate QR</button>
+<div id="uwQrResult" style="margin:18px auto"></div>
+<button id="uwQrDownload" hidden style="padding:11px 18px;border:0;border-radius:9px">Download QR</button>
+<p id="uwQrStatus" aria-live="polite"></p>
+</section>
+<script>
+(function(){
+const input=document.getElementById('uwQrInput');
+const result=document.getElementById('uwQrResult');
+const download=document.getElementById('uwQrDownload');
+const status=document.getElementById('uwQrStatus');
+let imageUrl='';
+document.getElementById('uwQrMake').addEventListener('click',()=>{
+ const value=input.value.trim();
+ if(!value){status.textContent='Please enter some text or a URL.';return;}
+ if(value.length>1500){status.textContent='Please keep your text under 1500 characters.';return;}
+ result.innerHTML='';
+ const img=document.createElement('img');
+ img.alt='Generated QR code';
+ img.width=220;img.height=220;
+ img.style.cssText='max-width:100%;background:white;padding:10px;border-radius:12px';
+ img.src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(value);
+ img.onload=()=>{imageUrl=img.src;download.hidden=false;status.textContent='QR code ready!';};
+ img.onerror=()=>{status.textContent='QR service unavailable. Please try again.';download.hidden=true;};
+ result.appendChild(img);
+});
+download.addEventListener('click',async()=>{
+ if(!imageUrl)return;
+ try{
+  const response=await fetch(imageUrl);
+  if(!response.ok)throw new Error();
+  const blob=await response.blob();
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement('a');
+  link.href=url;link.download='ushanuworld-qr.png';link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+ }catch(e){status.textContent='Download failed. You can long-press the QR image to save it.';}
+});
+})();
+</script>
+<!-- UW QR GENERATOR END -->
 </body></html>
 
 <style>
