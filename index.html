@@ -1016,6 +1016,63 @@ function uwOpen(id){
 </script>
 <!-- UW UNIFIED MENU END -->
 
+
+<!-- UW CREATOR DASHBOARD START -->
+<div id="uw-creator" style="max-width:900px;margin:30px auto;padding:18px;background:#171326;color:white;border-radius:18px;font-family:Arial">
+<h2>🚀 UshanuWorld Creator Dashboard</h2>
+<p>Welcome to your personal creator space!</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<div style="padding:12px;background:#30234c;border-radius:12px;flex:1">📊 Local Visits<br><b id="uw-dash-visits">0</b></div>
+<div style="padding:12px;background:#30234c;border-radius:12px;flex:1">📝 Saved Posts<br><b id="uw-dash-posts">0</b></div>
+<div style="padding:12px;background:#30234c;border-radius:12px;flex:1">⭐ Favourites<br><b id="uw-dash-favs">0</b></div>
+</div>
+<h3>👤 Profile Card</h3>
+<input id="uw-creator-name" placeholder="Your display name" value="Ushanu Bairagi">
+<input id="uw-creator-bio" placeholder="Write a short bio">
+<input type="file" id="uw-creator-photo" accept="image/*">
+<img id="uw-creator-preview" style="display:none;width:100px;height:100px;object-fit:cover;border-radius:50%">
+<button onclick="uwSaveProfile()">Save Profile</button>
+<div id="uw-profile-view"></div>
+<h3>📝 Create a Post</h3>
+<input id="uw-post-title" placeholder="Post title">
+<textarea id="uw-post-body" placeholder="Write your post..." style="width:98%;height:75px"></textarea>
+<button onclick="uwCreatePost()">Publish on this browser</button>
+<div id="uw-post-list"></div>
+<h3>⭐ Favourite Links</h3>
+<input id="uw-fav-name" placeholder="Link name">
+<input id="uw-fav-url" placeholder="https://example.com">
+<button onclick="uwAddFav()">Add Favourite</button>
+<div id="uw-fav-list"></div>
+<h3>📤 Share</h3>
+<button onclick="navigator.clipboard.writeText(location.href).then(()=>alert('Website link copied!')).catch(()=>alert(location.href))">Copy Website Link</button>
+<h3>🎨 Profile Theme</h3>
+<input type="color" id="uw-creator-color" value="#30234c" onchange="document.getElementById('uw-creator').style.background=this.value">
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const get=k=>JSON.parse(localStorage.getItem(k)||'[]');
+const put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+$('uw-dash-visits').textContent=localStorage.getItem('uw-visits')||'1';
+let posts=get('uw-creator-posts'),favs=get('uw-creator-favs');
+function render(){
+ $('uw-dash-posts').textContent=posts.length;
+ $('uw-dash-favs').textContent=favs.length;
+ $('uw-post-list').innerHTML='';
+ posts.forEach((p,i)=>{let d=document.createElement('div');d.style='padding:10px;margin:8px 0;background:#30234c;border-radius:10px';let h=document.createElement('b');h.textContent=p.title;let para=document.createElement('p');para.textContent=p.body;let del=document.createElement('button');del.textContent='Delete';del.onclick=()=>{posts.splice(i,1);put('uw-creator-posts',posts);render()};d.append(h,para,del);$('uw-post-list').append(d)});
+ $('uw-fav-list').innerHTML='';
+ favs.forEach((f,i)=>{let d=document.createElement('p'),a=document.createElement('a'),del=document.createElement('button');a.textContent=f.name;a.href=f.url;a.target='_blank';del.textContent='Remove';del.onclick=()=>{favs.splice(i,1);put('uw-creator-favs',favs);render()};d.append(a,del);$('uw-fav-list').append(d)});
+}
+window.uwCreatePost=()=>{let title=$('uw-post-title').value.trim(),body=$('uw-post-body').value.trim();if(!title||!body)return alert('Enter a title and post.');posts.unshift({title,body});put('uw-creator-posts',posts);$('uw-post-title').value='';$('uw-post-body').value='';render()};
+window.uwAddFav=()=>{let name=$('uw-fav-name').value.trim(),url=$('uw-fav-url').value.trim();try{let u=new URL(url);if(!['http:','https:'].includes(u.protocol))throw 0;favs.push({name:name||u.hostname,url:u.href});put('uw-creator-favs',favs);render()}catch(e){alert('Enter a valid http or https link.')}};
+window.uwSaveProfile=()=>{let data={name:$('uw-creator-name').value,bio:$('uw-creator-bio').value};localStorage.setItem('uw-creator-profile',JSON.stringify(data));$('uw-profile-view').textContent=data.name+' — '+data.bio;};
+$('uw-creator-photo').onchange=e=>{let f=e.target.files[0];if(f){let img=$('uw-creator-preview');img.src=URL.createObjectURL(f);img.style.display='block'}};
+let profile=JSON.parse(localStorage.getItem('uw-creator-profile')||'null');if(profile){$('uw-creator-name').value=profile.name;$('uw-creator-bio').value=profile.bio;$('uw-profile-view').textContent=profile.name+' — '+profile.bio}
+render();
+})();
+</script>
+<!-- UW CREATOR DASHBOARD END -->
+
 </body></html>
 
 <style>
