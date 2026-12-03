@@ -716,6 +716,103 @@ document.getElementById('uw-answer').textContent=a;
 </script>
 <!-- UW SMART ASSISTANT END -->
 
+
+<!-- UW ALL FEATURES START -->
+<style>
+#uw-tools{position:fixed;right:12px;bottom:16px;z-index:99999;font:14px Arial}
+#uw-tools button{cursor:pointer;border:0;border-radius:12px;padding:10px;background:#7138df;color:white;margin:3px}
+#uw-panel{display:none;background:#171326;color:white;width:min(310px,85vw);max-height:70vh;overflow:auto;padding:14px;border-radius:16px;box-shadow:0 4px 25px #0008;margin-bottom:8px}
+#uw-panel input{width:95%;padding:9px;border-radius:8px;margin:5px 0}
+#uw-panel section{padding:9px 0;border-bottom:1px solid #555}
+#uw-panel a{color:#c5a5ff}
+</style>
+<div id="uw-tools">
+<div id="uw-panel">
+<b>✨ UshanuWorld Super Tools</b>
+<button onclick="document.getElementById('uw-panel').style.display='none'">Close</button>
+
+<section><b>🤖 Smart Assistant</b>
+<p id="uw-ai-answer">Hello! Ask me about this website.</p>
+<input id="uw-ai-input" placeholder="Ask something">
+<button onclick="uwAsk()">Send</button></section>
+
+<section><b>🌦️ Live Weather</b>
+<input id="uw-city" placeholder="Enter city e.g. Kolkata">
+<button onclick="uwWeather()">Check Weather</button>
+<p id="uw-weather-result">Weather needs internet.</p></section>
+
+<section><b>🔔 Notifications</b>
+<button onclick="uwNotify()">Enable Notifications</button>
+<p id="uw-notify-result"></p></section>
+
+<section><b>🎮 Gaming Zone</b>
+<a href="https://www.youtube.com/results?search_query=mobile+gaming" target="_blank">Gaming videos</a> ·
+<a href="https://www.crazygames.com/" target="_blank">Browser games</a></section>
+
+<section><b>🌍 World Clock</b>
+<p id="uw-clock"></p></section>
+
+<section><b>💬 Live Chat Demo</b>
+<input id="uw-chat-input" placeholder="Write a message">
+<button onclick="uwChat()">Send</button>
+<p id="uw-chat-result">This is a local demo; messages are not sent to other people.</p></section>
+
+<section><b>🔍 Website Search</b>
+<input id="uw-search" placeholder="Search this page">
+<button onclick="uwSearch()">Search</button>
+<p id="uw-search-result"></p></section>
+
+<section><b>🎵 Music Player</b>
+<input type="file" id="uw-audio-file" accept="audio/*">
+<audio id="uw-audio" controls style="width:100%"></audio>
+<p>Choose an audio file saved on your device.</p></section>
+</div>
+<button onclick="let p=document.getElementById('uw-panel');p.style.display=p.style.display==='block'?'none':'block'">✨ All Features</button>
+</div>
+<script>
+function uwAsk(){
+ let q=document.getElementById('uw-ai-input').value.toLowerCase(),a="I am a basic demo assistant. Try asking about YouTube, Instagram, email or music.";
+ if(q.includes('hello')||q.includes('hi'))a="Hello! Welcome to UshanuWorld!";
+ else if(q.includes('youtube'))a="YouTube: youtube.com/@warriergaming238";
+ else if(q.includes('instagram'))a="Instagram: @ushanubairagi";
+ else if(q.includes('email')||q.includes('contact'))a="Feedback: bairagiushanu140@gmail.com";
+ else if(q.includes('music'))a="Choose an audio file in the Music Player.";
+ document.getElementById('uw-ai-answer').textContent=a;
+}
+function uwWeather(){
+ let city=document.getElementById('uw-city').value.trim();
+ if(!city){document.getElementById('uw-weather-result').textContent="Enter a city name first.";return;}
+ window.open("https://www.google.com/search?q="+encodeURIComponent(city+" weather"),"_blank");
+ document.getElementById('uw-weather-result').textContent="Opened live weather search for "+city+".";
+}
+function uwNotify(){
+ let out=document.getElementById('uw-notify-result');
+ if(!("Notification" in window)){out.textContent="Notifications are not supported.";return;}
+ Notification.requestPermission().then(v=>{
+ out.textContent="Permission: "+v;
+ if(v==="granted")new Notification("UshanuWorld",{body:"Notifications are enabled!"});
+ });
+}
+function uwChat(){
+ let v=document.getElementById('uw-chat-input').value.trim();
+ if(v)document.getElementById('uw-chat-result').textContent="You: "+v+" (local demo only)";
+}
+function uwSearch(){
+ let q=document.getElementById('uw-search').value.trim().toLowerCase();
+ let text=document.body.innerText.toLowerCase();
+ document.getElementById('uw-search-result').textContent=q?(text.includes(q)?"Found on this page.":"Not found on this page."):"Enter a search word.";
+}
+function uwTick(){
+ let zones=["Asia/Kolkata","Europe/London","America/New_York","Asia/Tokyo"];
+ document.getElementById('uw-clock').textContent=zones.map(z=>z+": "+new Date().toLocaleTimeString("en-US",{timeZone:z})).join(" | ");
+}
+setInterval(uwTick,1000);uwTick();
+document.getElementById('uw-audio-file').addEventListener('change',function(){
+ if(this.files[0]){let a=document.getElementById('uw-audio');a.src=URL.createObjectURL(this.files[0]);a.play();}
+});
+</script>
+<!-- UW ALL FEATURES END -->
+
 </body></html>
 
 <style>
