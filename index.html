@@ -1282,6 +1282,37 @@ $('uw50clear').addEventListener('click',()=>{inputs.innerHTML=area();result.text
 </script>
 <!-- UW 50+ UNIQUE HUB END -->
 
+
+<!-- UW LIVE WELCOME START -->
+<style>
+#uw-live-welcome{max-width:650px;margin:22px auto;padding:22px;text-align:center;border-radius:20px;background:linear-gradient(135deg,#111827,#312e81);color:white;box-shadow:0 8px 30px #0003}
+#uw-live-welcome .uw-clock{font-size:clamp(30px,8vw,48px);font-weight:800;letter-spacing:2px}
+#uw-live-welcome p{margin:9px 0;color:#ddd}
+#uw-live-welcome button{border:0;border-radius:30px;padding:10px 18px;margin-top:10px;background:#fff;color:#222;font-weight:700}
+</style>
+<section id="uw-live-welcome">
+ <h2>🌍 Welcome to UshanuWorld</h2>
+ <p id="uw-greeting">Welcome!</p>
+ <div class="uw-clock" id="uw-clock">00:00:00</div>
+ <p id="uw-date"></p>
+ <p>✨ Your world, your digital space.</p>
+ <button onclick="if(navigator.share){navigator.share({title:'UshanuWorld',url:location.href})}else{navigator.clipboard.writeText(location.href).then(()=>alert('Website link copied!'))}">Share Website ↗</button>
+</section>
+<script>
+(function(){
+ const clock=document.getElementById('uw-clock');
+ const date=document.getElementById('uw-date');
+ const greeting=document.getElementById('uw-greeting');
+ function update(){
+  const now=new Date(),h=now.getHours();
+  clock.textContent=now.toLocaleTimeString();
+  date.textContent=now.toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  greeting.textContent=h<12?'☀️ Good Morning!':h<17?'🌤️ Good Afternoon!':h<21?'🌆 Good Evening!':'🌙 Good Night!';
+ }
+ update();setInterval(update,1000);
+})();
+</script>
+<!-- UW LIVE WELCOME END -->
 </body></html>
 
 <style>
