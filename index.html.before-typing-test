@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090914">
+<meta name="description" content="UshanuWorld - Technology, Gaming, Creativity, Projects and Digital Innovation from India.">
+<meta name="author" content="UshanuWorld">
+<meta property="og:title" content="UshanuWorld Official">
+<meta property="og:description" content="Explore Beyond Limits.">
+<title>UshanuWorld | Official Digital World</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon.svg">
+<style>
+:root{--bg:#090914;--panel:#17172b;--text:#fff;--muted:#aaa8c0;--accent:#a78bfa;--border:#35304c}
+.light{--bg:#f5f3ff;--panel:#fff;--text:#17132c;--muted:#66617b;--border:#ded7f1}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.7;transition:.3s}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--border)}
+nav{max-width:1150px;margin:auto;padding:15px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:900;color:var(--accent)}
+.links{display:flex;gap:15px;align-items:center}
+.links a,.links button{font-size:13px}
+.links a:hover{color:var(--accent)}
+button{cursor:pointer}
+.menu,.theme{padding:9px 12px;border:1px solid var(--border);background:transparent;color:var(--text);border-radius:9px}
+.menu{display:none}
+.hero{text-align:center;padding:110px 20px;background:radial-gradient(ellipse at top,#49237e,#17102d 45%,var(--bg) 85%)}
+.tag{border:1px solid #8b6bc4;border-radius:30px;padding:7px 16px;color:#e0d2ff;font-size:13px}
+h1{font-size:clamp(40px,8vw,75px);line-height:1.2;margin:25px 0}
+.gradient{background:linear-gradient(90deg,#a78bfa,#f0abfc);background-clip:text;color:transparent}
+.hero p{max-width:700px;margin:auto;color:#ddd}
+.btn{display:inline-block;background:#8755d7;color:white;border:0;padding:12px 23px;border-radius:30px;margin:20px 5px}
+.btn.alt{background:transparent;border:1px solid #a78bfa}
+section{max-width:1150px;margin:auto;padding:65px 20px}
+.heading{text-align:center;font-size:33px;margin:0}
+.sub{text-align:center;color:var(--muted);margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:17px;padding:23px;transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:var(--accent)}
+.card h3{color:var(--accent)}
+.card p{color:var(--muted);font-size:14px}
+.icon{font-size:34px}
+.about{max-width:780px;margin:auto;text-align:center;color:var(--muted)}
+.search,form input,form textarea{width:100%;padding:13px;background:var(--panel);border:1px solid var(--border);border-radius:10px;color:var(--text);font:inherit}
+.search{max-width:500px;display:block;margin:20px auto}
+form{max-width:550px;margin:20px auto;display:grid;gap:12px}
+form textarea{min-height:110px}
+footer{text-align:center;background:var(--panel);padding:35px 15px;color:var(--muted);border-top:1px solid var(--border)}
+footer a{color:var(--accent);margin:6px}
+details{padding:15px;border-bottom:1px solid var(--border)}
+summary{cursor:pointer;color:var(--accent)}
+.hidden{display:none!important}
+#clock{color:#d0b8ff}
+.top{position:fixed;right:18px;bottom:18px;border:0;border-radius:50%;background:#8755d7;color:white;padding:13px}
+@media(max-width:800px){
+.menu{display:block}
+.links{display:none;position:absolute;top:60px;left:0;width:100%;padding:22px;background:var(--panel);flex-direction:column}
+.links.show{display:flex}
+.hero{padding:80px 18px}
+section{padding:50px 18px}
+}
+</style>
+
+<style id="uw-music-style">
+#uwMusic{max-width:650px;margin:35px auto;padding:22px;border-radius:22px;background:linear-gradient(145deg,#17152b,#292044);color:white;font-family:Arial,sans-serif;box-shadow:0 12px 35px #0005}
+#uwMusic h2{text-align:center;margin:5px 0 18px}
+#uwMusic button,#uwMusic label{border:0;border-radius:12px;padding:11px 15px;background:#8b5cf6;color:white;font-size:15px;cursor:pointer}
+#uwMusic .controls{display:flex;justify-content:center;gap:12px;margin:15px 0}
+#uwMusic input[type=range]{width:100%;accent-color:#a78bfa}
+#uwMusic input[type=file]{display:none}
+#uwMusic .track{padding:11px;margin:7px 0;background:#ffffff12;border-radius:10px;cursor:pointer}
+#uwMusic .track.active{background:#7045c5}
+#uwMusic small{color:#c4b5fd}
+</style>
+\n
+<style id="uw-unified-menu-style">
+#uw-tools,#uw-premium,#uw-advanced,#uw-toolbox{display:none!important}
+#uw-menu-button{position:fixed;top:15px;right:15px;z-index:100001;background:#7138df;color:white;border:0;border-radius:12px;padding:12px 16px;font-size:23px;cursor:pointer}
+#uw-menu-panel{display:none;position:fixed;top:65px;right:12px;z-index:100000;width:min(310px,88vw);max-height:78vh;overflow:auto;background:#171326;color:white;padding:16px;border-radius:16px;box-shadow:0 5px 25px #0009;font:15px Arial}
+#uw-menu-panel button{background:#7138df;color:white;border:0;border-radius:8px;padding:9px;margin:4px;cursor:pointer}
+#uw-menu-panel a{color:#c5a5ff}
+#uw-menu-panel input{max-width:95%;padding:8px;margin:5px}
+</style>
+
+<!-- UW THREE COLUMN MENU START -->
+<style>
+
+/* UW THREE COLUMN MENU */
+@media (min-width:0px){
+  #uw50 .uw50-grid,
+  #uw-tools .grid,#uw-premium .grid,
+  #uw-advanced .grid,#uw-toolbox .grid,
+  #uw-creator .grid,#uw-entertainment .grid,
+  #uw-custom .grid,
+  .uw-menu-grid,.uw-sidebar-options,
+  .sidebar-menu,.side-menu,.tools-grid {
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:9px!important;
+    width:100%!important;
+  }
+  #uw50 .uw50-card,
+  .uw-menu-grid button,.uw-sidebar-options button,
+  .sidebar-menu button,.side-menu button,.tools-grid button {
+    min-width:0!important;width:100%!important;
+    overflow-wrap:anywhere!important;
+    text-align:center!important;
+    padding:10px 5px!important;
+    font-size:12px!important;
+  }
+  #uw50{width:100%;max-width:100%}
+}
+
+</style>
+<!-- UW THREE COLUMN MENU END -->
+</head>
+<body>
+<header><nav>
+<a href="#home" class="logo">🌍 UshanuWorld</a>
+<button class="menu" onclick="document.querySelector('.links').classList.toggle('show')">☰</button>
+<div class="links">
+<a href="#home">Home</a><a href="#about">About</a>
+<a href="#gaming">Gaming</a><a href="#technology">Technology</a>
+<a href="#blog">Blog</a><a href="#projects">Projects</a>
+<a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+<button class="theme" onclick="toggleTheme()">🌙</button>
+<button class="theme" onclick="toggleLanguage()">বাংলা / EN</button>
+</div>
+</nav>
+
+
+</header>
+
+<main>
+<div class="hero" id="home">
+<span class="tag">🇮🇳 Proudly Created in India</span>
+<h1>Welcome to<br><span class="gradient">UshanuWorld</span></h1>
+<p id="heroText">Explore technology, gaming, creativity and innovation. Discover new ideas and enjoy a digital world built with passion.</p>
+<a class="btn" href="#explore">Explore Now →</a>
+<a class="btn alt" href="#about">Discover More</a>
+<p id="clock"></p>
+</div>
+
+<section id="about">
+<h2 class="heading">About UshanuWorld</h2>
+<p class="sub">My World. My Creativity. My Journey.</p>
+<div class="about">
+<p>Welcome to UshanuWorld, a personal digital platform created in India to share ideas, explore technology and celebrate creativity.</p>
+<p>Our interests include gaming, digital innovation, web development, entertainment and continuous learning.</p>
+<p>Our mission is simple: Learn, Create, Explore and Grow.</p>
+</div>
+</section>
+
+<section id="explore">
+<h2 class="heading">Explore Our World</h2>
+<p class="sub">Discover different digital categories.</p>
+<div class="grid">
+<div class="card"><div class="icon">💻</div><h3>Technology</h3><p>Coding, websites, mobile apps and digital tools.</p></div>
+<div class="card"><div class="icon">🎮</div><h3>Gaming</h3><p>Gaming interests, tips and entertainment.</p></div>
+<div class="card"><div class="icon">🎨</div><h3>Creativity</h3><p>Design, digital art and creative ideas.</p></div>
+<div class="card"><div class="icon">🚀</div><h3>Innovation</h3><p>Explore new ideas and future technology.</p></div>
+</div>
+</section>
+
+<section id="gaming">
+<h2 class="heading">Gaming Zone 🎮</h2>
+<p class="sub">Discover the world of gaming.</p>
+<div class="grid">
+<div class="card"><h3>Mobile Gaming</h3><p>Explore mobile gaming and entertainment.</p></div>
+<div class="card"><h3>Game Guides</h3><p>Tips, strategies and gaming guides.</p></div>
+<div class="card"><h3>Gaming Updates</h3><p>Future gaming articles and updates.</p></div>
+</div>
+</section>
+
+<section id="technology">
+<h2 class="heading">Technology Zone 💻</h2>
+<p class="sub">Learn, discover and innovate.</p>
+<div class="grid">
+<div class="card"><h3>Web Development</h3><p>HTML, CSS, JavaScript and website creation.</p></div>
+<div class="card"><h3>Mobile Technology</h3><p>Apps, smartphones and digital tools.</p></div>
+<div class="card"><h3>Digital Learning</h3><p>Explore technology and useful knowledge.</p></div>
+</div>
+</section>
+
+<section id="blog">
+<h2 class="heading">Blog & Articles</h2>
+<p class="sub">Search articles and discover ideas.</p>
+<input class="search" id="search" placeholder="🔎 Search content..." oninput="filter()">
+<div class="grid searchable">
+<div class="card"><h3>Welcome to UshanuWorld</h3><p>Discover our digital journey.</p></div>
+<div class="card"><h3>Learn Website Development</h3><p>Start exploring modern web technology.</p></div>
+<div class="card"><h3>Gaming World</h3><p>Discover gaming and entertainment.</p></div>
+<div class="card"><h3>Technology Trends</h3><p>Explore new digital innovations.</p></div>
+</div>
+</section>
+
+<section id="projects">
+<h2 class="heading">Projects Portfolio</h2>
+<p class="sub">Our digital creations and experiments.</p>
+<div class="grid searchable">
+<div class="card"><div class="icon">🌐</div><h3>Website Project</h3><p>Modern web development.</p></div>
+<div class="card"><div class="icon">📱</div><h3>Mobile Project</h3><p>Mobile app concepts and ideas.</p></div>
+<div class="card"><div class="icon">🎬</div><h3>Creative Project</h3><p>Digital media and content creation.</p></div>
+</div>
+</section>
+
+<section id="gallery">
+<h2 class="heading">Gallery</h2>
+<p class="sub">Your future photo and video collection.</p>
+<div class="grid">
+<div class="card"><div class="icon">🖼️</div><h3>Photo Gallery</h3><p>Add your own photos inside the assets folder.</p></div>
+<div class="card"><div class="icon">🎥</div><h3>Video Gallery</h3><p>Add your own video content in future updates.</p></div>
+<div class="card"><div class="icon">📥</div><h3>Downloads</h3><p>Share your own downloadable projects.</p></div>
+</div>
+</section>
+
+<section id="faq">
+<h2 class="heading">Frequently Asked Questions</h2>
+<p class="sub">Everything you need to know.</p>
+<details><summary>What is UshanuWorld?</summary><p>A personal digital platform about technology, gaming and creativity.</p></details>
+<details><summary>Where is it based?</summary><p>Created in India.</p></details>
+<details><summary>Is it mobile friendly?</summary><p>Yes, it adapts to different screen sizes.</p></details>
+<details><summary>Can I contact the owner?</summary><p>Contact information can be added by the owner.</p></details>
+</section>
+
+<section id="contact">
+<h2 class="heading">Contact Us</h2>
+<p class="sub">Share your ideas and suggestions.</p>
+<div class="about">
+<p>Have a suggestion or collaboration idea? We welcome friendly messages.</p>
+<p>Email: Add your real email address here.</p>
+</div>
+<form onsubmit="contact(event)">
+<input id="name" placeholder="Your Name" required>
+<input id="email" type="email" placeholder="Your Email" required>
+<textarea id="message" placeholder="Your Message" required></textarea>
+<button class="btn">Prepare Email</button>
+</form>
+</section>
+
+<section><div class="card" style="text-align:center">
+<h2 class="heading">Explore Beyond Limits</h2>
+<p>Think Big. Create More. Keep Learning.</p>
+<a class="btn" href="#home">Back to Home ↑</a>
+</div></section>
+</main>
+
+<footer>
+<h2 class="gradient">🌍 UshanuWorld</h2>
+<p>Explore • Create • Innovate</p>
+<p>🇮🇳 Made with passion in India</p>
+<p><a href="#about">About</a><a href="#contact">Contact</a><a href="#faq">FAQ</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></p>
+<p>© <span id="year"></span> UshanuWorld. All Rights Reserved.</p>
+
+<!-- USHANUWORLD SOCIAL START -->
+<style>
+.uw-social{padding:35px 18px;margin:30px auto;max-width:1000px;text-align:center}
+.uw-social h2{font-size:27px;margin:0 0 8px}
+.uw-social p{opacity:.75;margin:0 0 22px}
+.uw-social-links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.uw-social-btn{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;
+border-radius:14px;text-decoration:none;font-weight:700;color:white;
+background:linear-gradient(135deg,#24243e,#302b63);border:1px solid #ffffff25;
+transition:transform .2s,filter .2s;box-shadow:0 6px 20px #0002}
+.uw-social-btn:hover{transform:translateY(-4px);filter:brightness(1.2)}
+.uw-social-btn svg{width:23px;height:23px;fill:currentColor}
+.uw-instagram{background:linear-gradient(45deg,#feda75,#d62976,#962fbf,#4f5bd5);color:white}
+.uw-youtube{background:#e62117;color:white}
+.uw-whatsapp{background:#128c4a;color:white}
+.uw-telegram{background:#168bd1;color:white}
+</style>
+<section class="uw-social" id="social-media">
+  <h2>Connect With Me</h2>
+  <p>Follow UshanuWorld on social media</p>
+  <div class="uw-social-links">
+    <a class="uw-social-btn uw-instagram" href="https://www.instagram.com/ushanubairagi?evlk=MnV1dWNhbnQ2eG54" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2.2A2.8 2.8 0 0 0 4.2 7v10A2.8 2.8 0 0 0 7 19.8h10a2.8 2.8 0 0 0 2.8-2.8V7A2.8 2.8 0 0 0 17 4.2H7zm5 2.3a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 2.2a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6zm5.8-3.5a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6z"/></svg>
+      Instagram
+    </a>
+    <a class="uw-social-btn uw-youtube" href="https://youtube.com/@warriergaming238?si=2pvier6tBb3jZ4c2" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+      <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
+      YouTube
+    </a>
+    <a class="uw-social-btn uw-whatsapp" href="https://chat.whatsapp.com/Ef20DOqfAKlC3m7T0lcpsM?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+      <svg viewBox="0 0 24 24"><path d="M12 2a9.8 9.8 0 0 0-8.4 14.9L2.3 22l5.2-1.4A9.9 9.9 0 1 0 12 2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8 8 0 1 1 12 19.8zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8.9-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-1.9-1.2 7 7 0 0 1-1.3-1.6c-.1-.2 0-.3.1-.4l.4-.5c.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4a9 9 0 0 0 3.5 3.1c.5.2.9.4 1.2.5.5.1 1 .1 1.3.1.4-.1 1.4-.6 1.6-1.1.2-.5.2-.9.1-1-.1-.1-.3-.2-.5-.3z"/></svg>
+      WhatsApp
+    </a>
+    <a class="uw-social-btn uw-telegram" href="https://t.me/+ke99xenHeEJjYWY1" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+      <svg viewBox="0 0 24 24"><path d="M22 3.2 18.8 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.2 13.6l-5-1.6c-1.1-.3-1.1-1.1.2-1.6L21 2.8c.9-.3 1.6.2 1 1.4z"/></svg>
+      Telegram
+    </a>
+  </div>
+</section>
+<!-- USHANUWORLD SOCIAL END -->
+
+</footer>
+<button class="top" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+function toggleTheme(){document.body.classList.toggle('light')}
+function toggleLanguage(){
+let b=document.getElementById('heroText');
+b.textContent=b.textContent.startsWith('Explore')?'প্রযুক্তি, গেমিং, সৃজনশীলতা এবং নতুন ধারণার জগতে স্বাগতম।':'Explore technology, gaming, creativity and innovation. Discover new ideas and enjoy a digital world built with passion.';
+}
+function filter(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.searchable .card').forEach(c=>c.classList.toggle('hidden',!c.innerText.toLowerCase().includes(q)));
+}
+function contact(e){
+e.preventDefault();
+alert('Contact form preview only. Configure a trusted form service to receive messages online.');
+}
+document.getElementById('year').textContent=new Date().getFullYear();
+function clock(){document.getElementById('clock').textContent='India Time: '+new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata'})}
+clock();setInterval(clock,1000);
+document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.links').classList.remove('show')));
+</script>
+
+<!-- USHANUWORLD FEEDBACK EMAIL -->
+<section id="feedback" style="text-align:center;padding:35px 18px;margin:25px auto;max-width:850px">
+  <h2>Feedback & Contact</h2>
+  <p>Have a suggestion or feedback? Send me an email!</p>
+  <a href="mailto:bairagiushanu140@gmail.com?subject=UshanuWorld%20Feedback"
+     style="display:inline-block;padding:14px 25px;background:#6c4cff;color:white;
+     border-radius:12px;text-decoration:none;font-weight:bold">
+     ✉ Send Feedback
+  </a>
+  <p style="margin-top:15px">
+    Email: <a href="mailto:bairagiushanu140@gmail.com">bairagiushanu140@gmail.com</a>
+  </p>
+</section>
+<!-- END USHANUWORLD FEEDBACK EMAIL -->
+
+
+<!-- USHANUWORLD NEW FEATURES START -->
+<style>
+#uw-tools{position:fixed;right:15px;bottom:18px;z-index:9999;display:flex;flex-direction:column;gap:9px}
+.uw-tool{border:0;border-radius:50%;width:46px;height:46px;background:#7657ff;color:white;font-size:20px;box-shadow:0 4px 16px #0004;cursor:pointer}
+#uw-search-panel{display:none;position:fixed;z-index:9998;top:15%;left:5%;width:90%;max-width:550px;margin:auto;padding:20px;border-radius:18px;background:#202033;color:white;box-shadow:0 10px 50px #0009}
+#uw-search-panel input{box-sizing:border-box;width:100%;padding:13px;border-radius:10px;border:1px solid #888;background:#fff;color:#111;font-size:16px}
+#uw-search-results a{display:block;color:inherit;padding:10px;border-bottom:1px solid #ffffff22;text-decoration:none}
+#uw-search-results a:hover{background:#7657ff}
+#uw-extra-footer{text-align:center;padding:25px 12px;margin-top:30px;border-top:1px solid #8885}
+#uw-extra-footer a{color:inherit;margin:5px}
+#uw-clock{font-size:13px;opacity:.8;text-align:center;padding:8px}
+.uw-reveal{animation:uwFade .6s ease both}
+@keyframes uwFade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+body.uw-light-mode{background:#f5f5fa!important;color:#202033!important}
+body.uw-light-mode section,body.uw-light-mode header,body.uw-light-mode footer{color:#202033}
+#uw-feedback{display:inline-block;background:#7657ff;color:white;padding:11px 18px;border-radius:10px;text-decoration:none;font-weight:bold}
+@media(max-width:600px){#uw-tools{right:10px;bottom:12px}.uw-tool{width:42px;height:42px}}
+</style>
+
+<div id="uw-search-panel" hidden role="dialog" aria-label="Website search">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+    <strong>Search UshanuWorld</strong>
+    <button id="uw-search-close" class="uw-tool" aria-label="Close search">×</button>
+  </div>
+  <input id="uw-search-input" type="search" placeholder="Search anything on this page..." autocomplete="off">
+  <div id="uw-search-results"></div>
+</div>
+
+<div id="uw-tools">
+  
+  <button class="uw-tool" id="uw-theme" title="Change theme" aria-label="Change theme">☀</button>
+  <button class="uw-tool" id="uw-top" title="Back to top" aria-label="Back to top">↑</button>
+</div>
+
+<div id="uw-clock">Loading date and time...</div>
+
+<footer id="uw-extra-footer">
+  <h3>UshanuWorld</h3>
+  <p>Explore • Create • Connect</p>
+  <p>
+    <a href="https://www.instagram.com/ushanubairagi?evlk=MnV1dWNhbnQ2eG54" target="_blank" rel="noopener">Instagram</a> |
+    <a href="https://youtube.com/@warriergaming238?si=2pvier6tBb3jZ4c2" target="_blank" rel="noopener">YouTube</a> |
+    <a href="https://chat.whatsapp.com/Ef20DOqfAKlC3m7T0lcpsM?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener">WhatsApp</a> |
+    <a href="https://t.me/+ke99xenHeEJjYWY1" target="_blank" rel="noopener">Telegram</a>
+  </p>
+  <p>Email: <a href="mailto:bairagiushanu140@gmail.com">bairagiushanu140@gmail.com</a></p>
+  <a id="uw-feedback" href="mailto:bairagiushanu140@gmail.com?subject=UshanuWorld%20Feedback">✉ Send Feedback</a>
+  <p style="font-size:12px;opacity:.7">© <span id="uw-year"></span> UshanuWorld. All rights reserved.</p>
+  <p style="font-size:11px;opacity:.6">Made with ❤️</p>
+</footer>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const panel = $("uw-search-panel");
+  const input = $("uw-search-input");
+  const results = $("uw-search-results");
+
+  // Search visible page sections and headings
+  function runSearch(){
+    const q = input.value.trim().toLowerCase();
+    results.innerHTML = "";
+    if(!q) return;
+    const nodes = [...document.querySelectorAll("h1,h2,h3,h4,section,article")];
+    const seen = new Set();
+    let count = 0;
+    nodes.forEach((el, i) => {
+      if(el.closest("#uw-search-panel,#uw-tools,#uw-extra-footer")) return;
+      const text = (el.innerText || "").trim();
+      if(!text || !text.toLowerCase().includes(q)) return;
+      const label = (text.split("\n")[0] || "Matching content").slice(0,90);
+      if(seen.has(label)) return;
+      seen.add(label);
+      const a = document.createElement("a");
+      a.href = "#uw-result-" + i;
+      a.textContent = "🔎 " + label;
+      el.id = "uw-result-" + i;
+      a.addEventListener("click", () => {
+        panel.style.display = "none";
+        el.scrollIntoView({behavior:"smooth",block:"center"});
+      });
+      results.appendChild(a);
+      count++;
+    });
+    if(!count) results.textContent = "No matching content found.";
+  }
+
+  $("uw-search-open").addEventListener("click",()=>{
+    panel.style.display = "block";
+    input.focus();
+  });
+  $("uw-search-close").addEventListener("click",()=>panel.style.display="none");
+  input.addEventListener("input",runSearch);
+  document.addEventListener("keydown",e=>{
+    if((e.ctrlKey || e.metaKey) && e.key.toLowerCase()==="k"){
+      e.preventDefault(); panel.style.display="block"; input.focus();
+    }
+    if(e.key==="Escape") panel.style.display="none";
+  });
+
+  // Theme toggle
+  try {
+    if(localStorage.getItem("uw-theme")==="light") document.body.classList.add("uw-light-mode");
+    $("uw-theme").textContent = document.body.classList.contains("uw-light-mode") ? "☾" : "☀";
+    $("uw-theme").addEventListener("click",()=>{
+      document.body.classList.toggle("uw-light-mode");
+      const light = document.body.classList.contains("uw-light-mode");
+      $("uw-theme").textContent = light ? "☾" : "☀";
+      localStorage.setItem("uw-theme",light ? "light" : "dark");
+    });
+  } catch(e) {}
+
+  // Back to top
+  $("uw-top").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+
+  // Live date and time
+  function clock(){
+    $("uw-clock").textContent = new Date().toLocaleString();
+  }
+  clock();
+  setInterval(clock,1000);
+  $("uw-year").textContent = new Date().getFullYear();
+
+  // Gentle reveal effect
+  document.querySelectorAll("section,article").forEach(el=>{
+    if(!el.closest("#uw-extra-footer")) el.classList.add("uw-reveal");
+  });
+})();
+</script>
+<!-- USHANUWORLD NEW FEATURES END -->
+
+
+<!-- UW PREMIUM TOOLS START -->
+<style>
+#uw-progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,#7657ff,#00d4ff);z-index:100001}
+#uw-float{position:fixed;right:14px;bottom:18px;z-index:100000;display:flex;flex-direction:column;gap:9px}
+.uw-fbtn{width:45px;height:45px;border:0;border-radius:50%;background:#7657ff;color:white;font-size:19px;cursor:pointer;box-shadow:0 4px 16px #0004}
+#uw-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#202033;color:white;padding:12px 18px;border-radius:12px;z-index:100002;display:none;max-width:85%;text-align:center}
+#uw-status{font-size:12px;text-align:center;opacity:.75;padding:7px}
+body.uw-light{background:#f5f6fc!important;color:#202033!important}
+body.uw-light header,body.uw-light footer,body.uw-light section{color:inherit}
+html{scroll-behavior:smooth}
+@media print{#uw-float,#uw-progress,#uw-toast{display:none!important}}
+</style>
+
+<div id="uw-progress"></div>
+<div id="uw-float">
+ <button class="uw-fbtn" id="uw-theme-btn" title="Dark / Light mode" aria-label="Change theme">☀️</button>
+ <button class="uw-fbtn" id="uw-share-btn" title="Share website" aria-label="Share website">↗</button>
+ <button class="uw-fbtn" id="uw-copy-btn" title="Copy website link" aria-label="Copy website link">🔗</button>
+ <button class="uw-fbtn" id="uw-email-btn" title="Copy email" aria-label="Copy email">✉</button>
+ <button class="uw-fbtn" id="uw-print-btn" title="Print website" aria-label="Print website">🖨</button>
+ <button class="uw-fbtn" id="uw-top-btn" title="Back to top" aria-label="Back to top">↑</button>
+</div>
+<div id="uw-toast" role="status" aria-live="polite"></div>
+<div id="uw-status">Checking connection...</div>
+<div id="uw-live-clock" style="text-align:center;font-size:12px;opacity:.7;padding:5px"></div>
+
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ const toast=$("uw-toast");
+ let toastTimer;
+ function message(t){
+   toast.textContent=t;
+   toast.style.display="block";
+   clearTimeout(toastTimer);
+   toastTimer=setTimeout(()=>toast.style.display="none",2300);
+ }
+ async function copyText(t){
+   try{
+     if(navigator.clipboard && window.isSecureContext){
+       await navigator.clipboard.writeText(t);
+     }else{
+       const el=document.createElement("textarea");
+       el.value=t;el.style.position="fixed";el.style.opacity="0";
+       document.body.appendChild(el);el.select();
+       document.execCommand("copy");el.remove();
+     }
+     message("Copied successfully!");
+   }catch(e){message("Copy unavailable in this browser.");}
+ }
+
+ // Reading progress
+ function progress(){
+   const max=document.documentElement.scrollHeight-innerHeight;
+   const percent=max>0?(scrollY/max)*100:0;
+   $("uw-progress").style.width=percent+"%";
+ }
+ addEventListener("scroll",progress,{passive:true});
+ addEventListener("resize",progress);
+ progress();
+
+ // Theme setting
+ try{
+   if(localStorage.getItem("uw-premium-theme")==="light")document.body.classList.add("uw-light");
+ }catch(e){}
+ function updateThemeIcon(){
+   $("uw-theme-btn").textContent=document.body.classList.contains("uw-light")?"🌙":"☀️";
+ }
+ updateThemeIcon();
+ $("uw-theme-btn").addEventListener("click",()=>{
+   document.body.classList.toggle("uw-light");
+   try{localStorage.setItem("uw-premium-theme",document.body.classList.contains("uw-light")?"light":"dark");}catch(e){}
+   updateThemeIcon();
+   message("Theme changed!");
+ });
+
+ // Share
+ $("uw-share-btn").addEventListener("click",async()=>{
+   const data={title:document.title||"UshanuWorld",text:"Visit my website!",url:location.href};
+   if(navigator.share){
+     try{await navigator.share(data);}catch(e){}
+   }else{
+     copyText(location.href);
+   }
+ });
+
+ // Copy website and email
+ $("uw-copy-btn").addEventListener("click",()=>copyText(location.href));
+ $("uw-email-btn").addEventListener("click",()=>copyText("bairagiushanu140@gmail.com"));
+
+ // Print
+ $("uw-print-btn").addEventListener("click",()=>window.print());
+
+ // Back to top
+ $("uw-top-btn").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+
+ // Online / offline status
+ function connection(){
+   $("uw-status").textContent=navigator.onLine?"🟢 You are online":"🔴 You are offline";
+ }
+ addEventListener("online",connection);
+ addEventListener("offline",connection);
+ connection();
+
+ // Live date and time
+ function clock(){
+   $("uw-live-clock").textContent=new Date().toLocaleString();
+ }
+ clock();
+ setInterval(clock,1000);
+})();
+</script>
+<!-- UW PREMIUM TOOLS END -->
+
+
+<!-- UW PERSONAL PROFILE START -->
+<section id="about" style="max-width:850px;margin:35px auto;padding:30px 18px;text-align:center">
+  <div style="width:105px;height:105px;margin:auto;border-radius:50%;background:linear-gradient(135deg,#7657ff,#00c8ff);display:grid;place-items:center;color:white;font-size:40px;font-weight:bold">U</div>
+  <h2>About Me</h2>
+  <h3>Ushanu Bairagi</h3>
+  <p>Welcome to my personal website — UshanuWorld!</p>
+</section>
+<!-- UW PERSONAL PROFILE END -->
+
+
+<!-- UW RANDOM GALLERY START -->
+<style>
+#uw-random-gallery{max-width:1100px;margin:40px auto;padding:20px;text-align:center}
+.uw-photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px;margin:22px 0}
+.uw-photo-card{overflow:hidden;border-radius:16px;background:#8882;box-shadow:0 5px 18px #0002}
+.uw-photo-card img{width:100%;height:190px;object-fit:cover;display:block;cursor:zoom-in;transition:transform .3s}
+.uw-photo-card img:hover{transform:scale(1.06)}
+#uw-more-photos{border:0;padding:13px 25px;border-radius:12px;background:#7657ff;color:white;font-weight:bold;font-size:15px;cursor:pointer}
+#uw-photo-viewer{display:none;position:fixed;inset:0;background:#000e;z-index:999999;align-items:center;justify-content:center;padding:15px}
+#uw-photo-viewer img{max-width:95%;max-height:85vh;object-fit:contain;border-radius:12px}
+#uw-photo-close{position:absolute;top:20px;right:22px;background:white;color:#111;border:0;border-radius:50%;width:42px;height:42px;font-size:25px;cursor:pointer}
+</style>
+
+<section id="uw-random-gallery">
+  <h2>Random Photo Gallery 📸</h2>
+  <p>Explore beautiful random photos</p>
+  <div class="uw-photo-grid" id="uw-photo-grid"></div>
+  <button id="uw-more-photos">↻ Show More Photos</button>
+</section>
+
+<div id="uw-photo-viewer" role="dialog" aria-label="Photo viewer">
+  <button id="uw-photo-close" aria-label="Close photo">×</button>
+  <img id="uw-large-photo" alt="Enlarged gallery photo">
+</div>
+
+<script>
+(function(){
+ const grid=document.getElementById("uw-photo-grid");
+ const viewer=document.getElementById("uw-photo-viewer");
+ const large=document.getElementById("uw-large-photo");
+ const seeds=["nature","mountains","ocean","forest","flowers","city","travel","sunset","wildlife","architecture","space","beach","waterfall","desert","sky","garden","river","village","bridge","night"];
+ function showPhotos(){
+   grid.innerHTML="";
+   const chosen=[...seeds].sort(()=>Math.random()-.5).slice(0,6);
+   chosen.forEach((seed,i)=>{
+     const card=document.createElement("div");
+     card.className="uw-photo-card";
+     const img=document.createElement("img");
+     img.src="https://picsum.photos/seed/"+seed+"-"+Date.now()+"-"+i+"/600/400";
+     img.alt="Random photo "+seed;
+     img.loading="lazy";
+     img.addEventListener("click",()=>{
+       large.src=img.src;
+       viewer.style.display="flex";
+     });
+     card.appendChild(img);
+     grid.appendChild(card);
+   });
+ }
+ document.getElementById("uw-more-photos").addEventListener("click",showPhotos);
+ document.getElementById("uw-photo-close").addEventListener("click",()=>viewer.style.display="none");
+ viewer.addEventListener("click",e=>{if(e.target===viewer)viewer.style.display="none";});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")viewer.style.display="none";});
+ showPhotos();
+})();
+</script>
+<!-- UW RANDOM GALLERY END -->
+
+
+<section id="uwMusic">
+<h2>🎵 UshanuWorld Music</h2>
+<p style="text-align:center"><small id="uwNow">Choose your music files</small></p>
+<audio id="uwAudio" controls style="width:100%"></audio>
+<div class="controls">
+<button id="uwPrev">⏮</button>
+<button id="uwPlay">▶ Play</button>
+<button id="uwNext">⏭</button>
+</div>
+<label for="uwFiles">＋ Add Music Files</label>
+<input id="uwFiles" type="file" accept="audio/*" multiple>
+<p>Playlist</p>
+<div id="uwList"></div>
+<p>Volume</p>
+<input id="uwVolume" type="range" min="0" max="1" step="0.01" value="0.8">
+</section>
+<script id="uw-music-script">
+(()=>{
+const audio=document.getElementById('uwAudio');
+const files=document.getElementById('uwFiles');
+const list=document.getElementById('uwList');
+const now=document.getElementById('uwNow');
+const play=document.getElementById('uwPlay');
+let tracks=[],index=0;
+function load(i){
+ if(!tracks.length)return;
+ index=(i+tracks.length)%tracks.length;
+ audio.src=tracks[index].url;
+ now.textContent=tracks[index].name;
+ [...list.children].forEach((el,n)=>el.classList.toggle('active',n===index));
+ audio.play().catch(()=>{});
+ play.textContent='⏸ Pause';
+}
+files.addEventListener('change',()=>{
+ tracks.forEach(t=>URL.revokeObjectURL(t.url));
+ tracks=Array.from(files.files).filter(f=>f.type.startsWith('audio/')).map(f=>({name:f.name,url:URL.createObjectURL(f)}));
+ list.innerHTML='';
+ tracks.forEach((t,i)=>{
+  const el=document.createElement('div');
+  el.className='track';
+  el.textContent='🎵 '+t.name;
+  el.addEventListener('click',()=>load(i));
+  list.appendChild(el);
+ });
+ if(tracks.length)load(0);
+});
+play.addEventListener('click',()=>{
+ if(!tracks.length){files.click();return;}
+ if(audio.paused){audio.play();play.textContent='⏸ Pause';}
+ else{audio.pause();play.textContent='▶ Play';}
+});
+document.getElementById('uwPrev').onclick=()=>load(index-1);
+document.getElementById('uwNext').onclick=()=>load(index+1);
+audio.onended=()=>load(index+1);
+document.getElementById('uwVolume').oninput=e=>audio.volume=e.target.value;
+})();
+</script>
+\n
+<style id="uw-global-music-search">
+#uwGlobalMusic{max-width:650px;margin:30px auto;padding:22px;background:#19152b;color:white;border-radius:20px;text-align:center}
+#uwGlobalMusic input{box-sizing:border-box;width:100%;padding:14px;border-radius:12px;border:1px solid #777;margin:12px 0;background:#fff;color:#111;font-size:16px}
+#uwGlobalMusic button{padding:13px 20px;border:0;border-radius:12px;background:#8b5cf6;color:white;font-weight:bold;font-size:16px}
+</style>
+<section id="uwGlobalMusic">
+<h2>🎵 UshanuWorld Music</h2>
+<p>Search for your favourite songs</p>
+<form id="uwMusicSearch">
+<input id="uwMusicQuery" type="search" placeholder="Search any song or artist..." required>
+<button type="submit">🔎 Search Music</button>
+</form>
+<p>Find songs, artists, albums and playlists on YouTube Music.</p>
+</section>
+<script>
+document.getElementById('uwMusicSearch').addEventListener('submit',function(e){
+e.preventDefault();
+const q=document.getElementById('uwMusicQuery').value.trim();
+if(q)window.open('https://music.youtube.com/search?q='+encodeURIComponent(q),'_blank','noopener');
+});
+</script>
+
+
+
+<!-- UW SMART ASSISTANT START -->
+<div id="uw-ai" style="position:fixed;bottom:18px;right:15px;z-index:99999;font-family:Arial">
+<button onclick="document.getElementById('uw-chat').style.display='block'" style="background:#7c3aed;color:white;border:0;border-radius:30px;padding:14px 20px;font-weight:bold">🤖 AI Assistant</button>
+<div id="uw-chat" style="display:none;width:280px;background:#171326;color:white;padding:15px;border-radius:15px;margin-top:8px;box-shadow:0 4px 20px #0008">
+<b>🤖 UshanuWorld Assistant</b>
+<button onclick="document.getElementById('uw-chat').style.display='none'" style="float:right">✕</button>
+<div id="uw-answer" style="padding:12px 0">Hello! কী জানতে চাও?</div>
+<input id="uw-question" placeholder="Write your question..." style="width:95%;padding:9px;border-radius:8px">
+<button onclick="uwAsk()" style="margin-top:8px;padding:9px 15px">Send</button>
+</div></div>
+<script>
+function uwAsk(){
+let q=document.getElementById('uw-question').value.toLowerCase();
+let a="দুঃখিত, এই প্রশ্নের উত্তর আমার কাছে নেই।";
+if(q.includes('hello')||q.includes('hi'))a="Hello! Welcome to UshanuWorld!";
+else if(q.includes('youtube'))a="আমার YouTube: youtube.com/@warriergaming238";
+else if(q.includes('instagram'))a="Instagram: @ushanubairagi";
+else if(q.includes('email')||q.includes('contact'))a="Feedback email: bairagiushanu140@gmail.com";
+else if(q.includes('music'))a="Music section-এ গিয়ে গান চালাতে পারো।";
+else if(q.includes('website'))a="এটি UshanuWorld-এর official website!";
+document.getElementById('uw-answer').textContent=a;
+}
+</script>
+<!-- UW SMART ASSISTANT END -->
+
+
+<!-- UW ALL FEATURES START -->
+<style>
+#uw-tools{position:fixed;right:12px;bottom:16px;z-index:99999;font:14px Arial}
+#uw-tools button{cursor:pointer;border:0;border-radius:12px;padding:10px;background:#7138df;color:white;margin:3px}
+#uw-panel{display:none;background:#171326;color:white;width:min(310px,85vw);max-height:70vh;overflow:auto;padding:14px;border-radius:16px;box-shadow:0 4px 25px #0008;margin-bottom:8px}
+#uw-panel input{width:95%;padding:9px;border-radius:8px;margin:5px 0}
+#uw-panel section{padding:9px 0;border-bottom:1px solid #555}
+#uw-panel a{color:#c5a5ff}
+</style>
+<div id="uw-tools">
+<div id="uw-panel">
+<b>✨ UshanuWorld Super Tools</b>
+<button onclick="document.getElementById('uw-panel').style.display='none'">Close</button>
+
+<section><b>🤖 Smart Assistant</b>
+<p id="uw-ai-answer">Hello! Ask me about this website.</p>
+<input id="uw-ai-input" placeholder="Ask something">
+<button onclick="uwAsk()">Send</button></section>
+
+<section><b>🌦️ Live Weather</b>
+<input id="uw-city" placeholder="Enter city e.g. Kolkata">
+<button onclick="uwWeather()">Check Weather</button>
+<p id="uw-weather-result">Weather needs internet.</p></section>
+
+<section><b>🔔 Notifications</b>
+<button onclick="uwNotify()">Enable Notifications</button>
+<p id="uw-notify-result"></p></section>
+
+<section><b>🎮 Gaming Zone</b>
+<a href="https://www.youtube.com/results?search_query=mobile+gaming" target="_blank">Gaming videos</a> ·
+<a href="https://www.crazygames.com/" target="_blank">Browser games</a></section>
+
+<section><b>🌍 World Clock</b>
+<p id="uw-clock"></p></section>
+
+<section><b>💬 Live Chat Demo</b>
+<input id="uw-chat-input" placeholder="Write a message">
+<button onclick="uwChat()">Send</button>
+<p id="uw-chat-result">This is a local demo; messages are not sent to other people.</p></section>
+
+<section><b>🔍 Website Search</b>
+<input id="uw-search" placeholder="Search this page">
+<button onclick="uwSearch()">Search</button>
+<p id="uw-search-result"></p></section>
+
+<section><b>🎵 Music Player</b>
+<input type="file" id="uw-audio-file" accept="audio/*">
+<audio id="uw-audio" controls style="width:100%"></audio>
+<p>Choose an audio file saved on your device.</p></section>
+</div>
+<button onclick="let p=document.getElementById('uw-panel');p.style.display=p.style.display==='block'?'none':'block'">✨ All Features</button>
+</div>
+<script>
+function uwAsk(){
+ let q=document.getElementById('uw-ai-input').value.toLowerCase(),a="I am a basic demo assistant. Try asking about YouTube, Instagram, email or music.";
+ if(q.includes('hello')||q.includes('hi'))a="Hello! Welcome to UshanuWorld!";
+ else if(q.includes('youtube'))a="YouTube: youtube.com/@warriergaming238";
+ else if(q.includes('instagram'))a="Instagram: @ushanubairagi";
+ else if(q.includes('email')||q.includes('contact'))a="Feedback: bairagiushanu140@gmail.com";
+ else if(q.includes('music'))a="Choose an audio file in the Music Player.";
+ document.getElementById('uw-ai-answer').textContent=a;
+}
+function uwWeather(){
+ let city=document.getElementById('uw-city').value.trim();
+ if(!city){document.getElementById('uw-weather-result').textContent="Enter a city name first.";return;}
+ window.open("https://www.google.com/search?q="+encodeURIComponent(city+" weather"),"_blank");
+ document.getElementById('uw-weather-result').textContent="Opened live weather search for "+city+".";
+}
+function uwNotify(){
+ let out=document.getElementById('uw-notify-result');
+ if(!("Notification" in window)){out.textContent="Notifications are not supported.";return;}
+ Notification.requestPermission().then(v=>{
+ out.textContent="Permission: "+v;
+ if(v==="granted")new Notification("UshanuWorld",{body:"Notifications are enabled!"});
+ });
+}
+function uwChat(){
+ let v=document.getElementById('uw-chat-input').value.trim();
+ if(v)document.getElementById('uw-chat-result').textContent="You: "+v+" (local demo only)";
+}
+function uwSearch(){
+ let q=document.getElementById('uw-search').value.trim().toLowerCase();
+ let text=document.body.innerText.toLowerCase();
+ document.getElementById('uw-search-result').textContent=q?(text.includes(q)?"Found on this page.":"Not found on this page."):"Enter a search word.";
+}
+function uwTick(){
+ let zones=["Asia/Kolkata","Europe/London","America/New_York","Asia/Tokyo"];
+ document.getElementById('uw-clock').textContent=zones.map(z=>z+": "+new Date().toLocaleTimeString("en-US",{timeZone:z})).join(" | ");
+}
+setInterval(uwTick,1000);uwTick();
+document.getElementById('uw-audio-file').addEventListener('change',function(){
+ if(this.files[0]){let a=document.getElementById('uw-audio');a.src=URL.createObjectURL(this.files[0]);a.play();}
+});
+</script>
+<!-- UW ALL FEATURES END -->
+
+
+
+
+
+<!-- UW PREMIUM 10 START -->
+<div id="uw-premium" style="position:fixed;left:12px;bottom:16px;z-index:99998;font:14px Arial">
+<button onclick="document.getElementById('uw-premium-box').style.display='block'" style="background:#8b5cf6;color:white;padding:12px;border:0;border-radius:20px">🚀 Premium Tools</button>
+<div id="uw-premium-box" style="display:none;background:#171326;color:white;padding:14px;border-radius:15px;width:min(300px,85vw);max-height:70vh;overflow:auto;margin-top:6px">
+<button onclick="document.getElementById('uw-premium-box').style.display='none'">✕ Close</button>
+<h3>✨ UshanuWorld Tools</h3>
+<hr>
+<h4>🎨 Theme Customizer</h4>
+<button onclick="document.body.style.background='#101827'">Dark Blue</button>
+<button onclick="document.body.style.background='#30104b'">Purple</button>
+<button onclick="document.body.style.background='#164e3b'">Green</button>
+<h4>📝 Personal Notes</h4>
+<textarea id="uw-notes" placeholder="Write notes..." style="width:95%;height:65px"></textarea>
+<button onclick="localStorage.setItem('uw-notes',document.getElementById('uw-notes').value)">Save Notes</button>
+<h4>📅 Event Countdown</h4>
+<input type="datetime-local" id="uw-event-date">
+<button onclick="uwCountdown()">Start Countdown</button><p id="uw-event-result"></p>
+<h4>⏱️ Stopwatch</h4>
+<p id="uw-stopwatch">0 seconds</p>
+<button onclick="uwStart()">Start</button><button onclick="uwStop()">Stop</button><button onclick="uwReset()">Reset</button>
+<h4>🧮 Calculator</h4>
+<input id="uw-calc-a" type="number" placeholder="First number">
+<input id="uw-calc-b" type="number" placeholder="Second number">
+<button onclick="uwCalculate('+')">+</button><button onclick="uwCalculate('-')">−</button><button onclick="uwCalculate('*')">×</button><button onclick="uwCalculate('/')">÷</button><p id="uw-calc-result"></p>
+<h4>🎲 Random Number</h4>
+<input id="uw-rmin" type="number" placeholder="Minimum">
+<input id="uw-rmax" type="number" placeholder="Maximum">
+<button onclick="uwRandom()">Generate</button><p id="uw-random-result"></p>
+<h4>🔐 Password Generator</h4>
+<button onclick="uwPassword()">Generate Password</button><p id="uw-password"></p>
+<h4>📋 To-Do List</h4>
+<input id="uw-todo-input" placeholder="New task">
+<button onclick="uwTodo()">Add Task</button><ul id="uw-todo-list"></ul>
+<h4>🌐 Translator</h4>
+<button onclick="window.open('https://translate.google.com/','_blank')">Open Google Translate</button>
+<h4>📤 Share Website</h4>
+<button onclick="navigator.share?navigator.share({title:'UshanuWorld',url:location.href}):navigator.clipboard.writeText(location.href)">Share / Copy Link</button>
+</div></div>
+<script>
+(function(){
+const n=document.getElementById('uw-notes');if(n)n.value=localStorage.getItem('uw-notes')||'';
+let sec=0,clock=null;
+window.uwStart=()=>{if(!clock)clock=setInterval(()=>{sec++;document.getElementById('uw-stopwatch').textContent=sec+' seconds'},1000)};
+window.uwStop=()=>{clearInterval(clock);clock=null};
+window.uwReset=()=>{uwStop();sec=0;document.getElementById('uw-stopwatch').textContent='0 seconds'};
+window.uwCalculate=op=>{
+ let a=Number(document.getElementById('uw-calc-a').value),b=Number(document.getElementById('uw-calc-b').value);
+ let r=op==='+'?a+b:op==='-'?a-b:op==='*'?a*b:b===0?'Cannot divide by zero':a/b;
+ document.getElementById('uw-calc-result').textContent='Result: '+r;
+};
+window.uwRandom=()=>{
+ let a=Number(document.getElementById('uw-rmin').value),b=Number(document.getElementById('uw-rmax').value);
+ document.getElementById('uw-random-result').textContent=Number.isFinite(a)&&Number.isFinite(b)&&b>=a?'Result: '+Math.floor(Math.random()*(b-a+1))+a:'Enter a valid range';
+};
+window.uwPassword=()=>{
+ let chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%';
+ let out='';for(let i=0;i<14;i++)out+=chars[Math.floor(Math.random()*chars.length)];
+ document.getElementById('uw-password').textContent=out;
+};
+window.uwTodo=()=>{
+ let i=document.getElementById('uw-todo-input'),v=i.value.trim();if(!v)return;
+ let li=document.createElement('li'),c=document.createElement('input'),t=document.createElement('span');
+ c.type='checkbox';t.textContent=' '+v+' ';c.onchange=()=>t.style.textDecoration=c.checked?'line-through':'none';
+ li.append(c,t);document.getElementById('uw-todo-list').append(li);i.value='';
+};
+window.uwCountdown=()=>{
+ let d=new Date(document.getElementById('uw-event-date').value);
+ document.getElementById('uw-event-result').textContent=isNaN(d)?'Choose a date first':d<=new Date()?'Date has passed':Math.ceil((d-new Date())/86400000)+' days remaining';
+};
+})();
+</script>
+<!-- UW PREMIUM 10 END -->
+
+
+<!-- UW ADVANCED 10 START -->
+<div id="uw-advanced" style="position:fixed;right:12px;top:100px;z-index:99997;font:14px Arial">
+<button onclick="document.getElementById('uw-advanced-box').style.display='block'" style="background:#e879f9;color:#171326;border:0;padding:12px;border-radius:20px;font-weight:bold">🏆 More Fun</button>
+<div id="uw-advanced-box" style="display:none;background:#171326;color:white;padding:14px;border-radius:15px;width:min(300px,85vw);max-height:70vh;overflow:auto">
+<button onclick="document.getElementById('uw-advanced-box').style.display='none'">✕ Close</button>
+<h3>🏆 UshanuWorld Fun Zone</h3>
+<h4>🎮 Gaming Leaderboard</h4>
+<input id="uw-player" placeholder="Player name">
+<input id="uw-score" type="number" placeholder="Score">
+<button onclick="uwAddScore()">Add Score</button><ol id="uw-leaderboard"></ol>
+<h4>🎯 Daily Challenge</h4><p id="uw-challenge">Click for today's challenge!</p><button onclick="uwChallenge()">Get Challenge</button>
+<h4>🧠 Quiz Game</h4><p id="uw-quiz"></p><button onclick="uwQuiz()">New Question</button>
+<h4>🎨 Background Customizer</h4>
+<button onclick="document.body.style.background='#101827'">Blue</button><button onclick="document.body.style.background='#30104b'">Purple</button><button onclick="document.body.style.background='#164e3b'">Green</button>
+<h4>🔊 Sound Effects</h4><button onclick="uwSound()">Play Sound</button>
+<h4>📸 Photo Gallery</h4><input type="file" id="uw-photos" accept="image/*" multiple><div id="uw-gallery"></div>
+<h4>🎂 Birthday Countdown</h4><input type="date" id="uw-birthday"><button onclick="uwBirthday()">Calculate</button><p id="uw-birthday-result"></p>
+<h4>📊 Local Visit Counter</h4><p id="uw-visits"></p>
+<h4>🌈 Text Animation</h4><p id="uw-animated">Welcome to UshanuWorld!</p><button onclick="uwAnimate()">Animate</button>
+<h4>🌙 Display Mode</h4><button onclick="document.body.style.filter='invert(1) hue-rotate(180deg)'">Toggle Display</button><button onclick="document.body.style.filter=''">Reset</button>
+</div></div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+let scores=JSON.parse(localStorage.getItem('uw-scores')||'[]');
+function draw(){ $('uw-leaderboard').innerHTML='';scores.sort((a,b)=>b.score-a.score).slice(0,10).forEach(x=>{let li=document.createElement('li');li.textContent=x.name+' — '+x.score;$('uw-leaderboard').append(li)});}
+window.uwAddScore=()=>{let name=$('uw-player').value.trim(),score=Number($('uw-score').value);if(!name||!Number.isFinite(score)||score<0)return;scores.push({name,score});localStorage.setItem('uw-scores',JSON.stringify(scores));draw();};
+draw();
+const challenges=['Learn something new today!','Solve a puzzle!','Play a new game!','Share your favourite website feature!'];
+window.uwChallenge=()=>{$('uw-challenge').textContent=challenges[new Date().getDate()%challenges.length]};
+const questions=[['Which planet is called the Red Planet?',['Mars','Venus','Jupiter'],0],['How many days are in a week?',['5','7','10'],1],['Which is the largest ocean?',['Atlantic','Indian','Pacific'],2]];
+window.uwQuiz=()=>{let q=questions[Math.floor(Math.random()*questions.length)],ans=prompt(q[0]+'\n0: '+q[1][0]+'\n1: '+q[1][1]+'\n2: '+q[1][2]);if(ans!==null)alert(Number(ans)===q[2]?'Correct!':'Good try! Correct answer: '+q[1][q[2]])};
+window.uwSound=()=>{try{let c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=660;g.gain.value=.08;o.start();o.stop(c.currentTime+.18)}catch(e){alert('Sound unavailable')}};
+$('uw-photos').addEventListener('change',e=>{for(let f of e.target.files){let img=document.createElement('img');img.src=URL.createObjectURL(f);img.style='width:85px;height:85px;object-fit:cover;margin:4px;border-radius:8px';$('uw-gallery').append(img)}});
+window.uwBirthday=()=>{let v=$('uw-birthday').value;if(!v)return;let d=new Date(v+'T00:00:00'),now=new Date();d.setFullYear(now.getFullYear());if(d<now)d.setFullYear(now.getFullYear()+1);$('uw-birthday-result').textContent=Math.ceil((d-now)/86400000)+' days to go!'};
+let visits=Number(localStorage.getItem('uw-visits')||0)+1;localStorage.setItem('uw-visits',visits);$('uw-visits').textContent='Visits on this browser: '+visits+' (local demo)';
+window.uwAnimate=()=>{$('uw-animated').animate([{transform:'scale(1)',opacity:.3},{transform:'scale(1.2)',opacity:1},{transform:'scale(1)',opacity:1}],{duration:900})};
+})();
+</script>
+<!-- UW ADVANCED 10 END -->
+
+
+<!-- UW TOOLBOX 10 START -->
+<div id="uw-toolbox" style="position:fixed;left:12px;top:100px;z-index:99996;font:14px Arial">
+<button onclick="document.getElementById('uw-toolbox-panel').style.display='block'" style="background:#06b6d4;color:#082f49;padding:12px;border:0;border-radius:18px;font-weight:bold">🧰 Toolbox</button>
+<div id="uw-toolbox-panel" style="display:none;background:#101827;color:white;padding:14px;border-radius:15px;width:min(300px,85vw);max-height:70vh;overflow:auto">
+<button onclick="document.getElementById('uw-toolbox-panel').style.display='none'">✕ Close</button>
+<h3>🧰 UshanuWorld Toolbox</h3>
+<section><h4>📰 Live News</h4><button onclick="window.open('https://news.google.com/','_blank')">Open News</button></section>
+<section><h4>🌍 Country Information</h4><input id="uw-country" placeholder="Country name"><button onclick="uwCountry()">Search</button><p id="uw-country-result"></p></section>
+<section><h4>💱 Currency Converter</h4><input id="uw-money" type="number" placeholder="Amount"><select id="uw-currency"><option value="USD">USD to INR</option><option value="EUR">EUR to INR</option><option value="GBP">GBP to INR</option></select><button onclick="uwCurrency()">Convert</button><p id="uw-currency-result">Uses an online search for current rates.</p></section>
+<section><h4>📅 Calendar</h4><input type="date" id="uw-calendar"><p id="uw-calendar-result"></p></section>
+<section><h4>⏰ Alarm Clock</h4><input type="time" id="uw-alarm"><button onclick="uwSetAlarm()">Set Alarm</button><p id="uw-alarm-result"></p></section>
+<section><h4>🎨 Color Picker</h4><input type="color" id="uw-color" value="#7138df"><button onclick="document.body.style.background=document.getElementById('uw-color').value">Apply Color</button></section>
+<section><h4>✍️ Word Counter</h4><textarea id="uw-words" placeholder="Write text..." style="width:95%;height:65px"></textarea><button onclick="uwCount()">Count</button><p id="uw-word-result"></p></section>
+<section><h4>📄 QR Code Generator</h4><input id="uw-qr-text" placeholder="Text or website URL"><button onclick="uwQR()">Create QR</button><div id="uw-qr-result"></div><p>QR image uses an external QR service.</p></section>
+<section><h4>🔗 URL Shortener</h4><button onclick="window.open('https://tinyurl.com/','_blank')">Open URL Shortener</button></section>
+<section><h4>🧩 Puzzle Game</h4><p id="uw-puzzle">What has keys but cannot open locks?</p><button onclick="alert('A piano!')">Show Answer</button><button onclick="document.getElementById('uw-puzzle').textContent='What has hands but cannot clap?'">Next Puzzle</button></section>
+</div></div>
+<script>
+(function(){
+window.uwCountry=()=>{let v=document.getElementById('uw-country').value.trim();if(!v)return;window.open('https://www.google.com/search?q='+encodeURIComponent(v+' country information'),'_blank');document.getElementById('uw-country-result').textContent='Opened country information search.'};
+window.uwCurrency=()=>{let v=document.getElementById('uw-money').value,c=document.getElementById('uw-currency').value;if(!v||Number(v)<=0)return;window.open('https://www.google.com/search?q='+encodeURIComponent(v+' '+c+' to INR current rate'),'_blank')};
+document.getElementById('uw-calendar').addEventListener('change',e=>document.getElementById('uw-calendar-result').textContent=e.target.value);
+window.uwSetAlarm=()=>{let v=document.getElementById('uw-alarm').value;if(!v)return;let [h,m]=v.split(':').map(Number),now=new Date(),d=new Date();d.setHours(h,m,0,0);if(d<=now)d.setDate(d.getDate()+1);let ms=d-now;document.getElementById('uw-alarm-result').textContent='Alarm set in '+Math.round(ms/60000)+' minutes. Keep this page open.';setTimeout(()=>{alert('⏰ UshanuWorld Alarm!');},ms)};
+window.uwCount=()=>{let t=document.getElementById('uw-words').value;document.getElementById('uw-word-result').textContent='Words: '+(t.trim()?t.trim().split(/\s+/).length:0)+' | Characters: '+t.length};
+window.uwQR=()=>{let v=document.getElementById('uw-qr-text').value.trim(),box=document.getElementById('uw-qr-result');box.innerHTML='';if(!v)return;let img=document.createElement('img');img.alt='QR code';img.width=180;img.height=180;img.src='https://api.qrserver.com/v1/create-qr-code/?size=180x180&data='+encodeURIComponent(v);box.append(img)};
+})();
+</script>
+<!-- UW TOOLBOX 10 END -->
+
+
+<!-- UW UNIFIED MENU START -->
+<button id="uw-menu-button" onclick="uwToggleMenu()" aria-label="Open menu">☰</button>
+<div id="uw-menu-panel">
+<h2>🌐 UshanuWorld Menu</h2>
+<button onclick="uwToggleMenu()">✕ Close</button>
+<h3>🤖 Assistant & Search</h3>
+<button onclick="uwOpen('uw-chat')">AI Assistant</button>
+<button onclick="uwOpen('uw-search')">Website Search</button>
+<h3>🎵 Music & Gallery</h3>
+<button onclick="uwOpen('uw-audio-file')">Music Player</button>
+<button onclick="uwOpen('uw-photos')">Photo Gallery</button>
+<h3>🌦️ Internet Tools</h3>
+<button onclick="window.open('https://www.google.com/search?q=weather','_blank')">Weather</button>
+<button onclick="window.open('https://news.google.com/','_blank')">Live News</button>
+<button onclick="window.open('https://translate.google.com/','_blank')">Translator</button>
+<button onclick="window.open('https://www.google.com/search?q=currency+converter','_blank')">Currency</button>
+<h3>🎮 Games & Fun</h3>
+<button onclick="uwOpen('uw-advanced-box')">Gaming & Quiz</button>
+<button onclick="uwOpen('uw-puzzle')">Puzzle</button>
+<h3>🧰 Useful Tools</h3>
+<button onclick="uwOpen('uw-premium-box')">Calculator, Notes & To-Do</button>
+<button onclick="uwOpen('uw-toolbox-panel')">Calendar, Alarm & QR</button>
+<button onclick="uwOpen('uw-clock')">World Clock</button>
+<h3>📱 Social Media</h3>
+<a href="https://www.instagram.com/ushanubairagi" target="_blank">Instagram</a> ·
+<a href="https://youtube.com/@warriergaming238" target="_blank">YouTube</a> ·
+<a href="https://t.me/+ke99xenHeEJjYWY1" target="_blank">Telegram</a>
+<h3>✉️ Contact</h3>
+<a href="mailto:bairagiushanu140@gmail.com">Feedback Email</a>
+</div>
+<script>
+function uwToggleMenu(){
+ let p=document.getElementById('uw-menu-panel');
+ p.style.display=p.style.display==='block'?'none':'block';
+}
+function uwOpen(id){
+ let el=document.getElementById(id);
+ if(el){el.style.display='block';el.scrollIntoView({behavior:'smooth',block:'center'});}
+ else alert('এই ফিচারটি পাওয়া যায়নি।');
+}
+</script>
+<!-- UW UNIFIED MENU END -->
+
+
+<!-- UW CREATOR DASHBOARD START -->
+<div id="uw-creator" style="max-width:900px;margin:30px auto;padding:18px;background:#171326;color:white;border-radius:18px;font-family:Arial">
+<h2>🚀 UshanuWorld Creator Dashboard</h2>
+<p>Welcome to your personal creator space!</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<div style="padding:12px;background:#30234c;border-radius:12px;flex:1">📊 Local Visits<br><b id="uw-dash-visits">0</b></div>
+<div style="padding:12px;background:#30234c;border-radius:12px;flex:1">📝 Saved Posts<br><b id="uw-dash-posts">0</b></div>
+<div style="padding:12px;background:#30234c;border-radius:12px;flex:1">⭐ Favourites<br><b id="uw-dash-favs">0</b></div>
+</div>
+<h3>👤 Profile Card</h3>
+<input id="uw-creator-name" placeholder="Your display name" value="Ushanu Bairagi">
+<input id="uw-creator-bio" placeholder="Write a short bio">
+<input type="file" id="uw-creator-photo" accept="image/*">
+<img id="uw-creator-preview" style="display:none;width:100px;height:100px;object-fit:cover;border-radius:50%">
+<button onclick="uwSaveProfile()">Save Profile</button>
+<div id="uw-profile-view"></div>
+<h3>📝 Create a Post</h3>
+<input id="uw-post-title" placeholder="Post title">
+<textarea id="uw-post-body" placeholder="Write your post..." style="width:98%;height:75px"></textarea>
+<button onclick="uwCreatePost()">Publish on this browser</button>
+<div id="uw-post-list"></div>
+<h3>⭐ Favourite Links</h3>
+<input id="uw-fav-name" placeholder="Link name">
+<input id="uw-fav-url" placeholder="https://example.com">
+<button onclick="uwAddFav()">Add Favourite</button>
+<div id="uw-fav-list"></div>
+<h3>📤 Share</h3>
+<button onclick="navigator.clipboard.writeText(location.href).then(()=>alert('Website link copied!')).catch(()=>alert(location.href))">Copy Website Link</button>
+<h3>🎨 Profile Theme</h3>
+<input type="color" id="uw-creator-color" value="#30234c" onchange="document.getElementById('uw-creator').style.background=this.value">
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const get=k=>JSON.parse(localStorage.getItem(k)||'[]');
+const put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+$('uw-dash-visits').textContent=localStorage.getItem('uw-visits')||'1';
+let posts=get('uw-creator-posts'),favs=get('uw-creator-favs');
+function render(){
+ $('uw-dash-posts').textContent=posts.length;
+ $('uw-dash-favs').textContent=favs.length;
+ $('uw-post-list').innerHTML='';
+ posts.forEach((p,i)=>{let d=document.createElement('div');d.style='padding:10px;margin:8px 0;background:#30234c;border-radius:10px';let h=document.createElement('b');h.textContent=p.title;let para=document.createElement('p');para.textContent=p.body;let del=document.createElement('button');del.textContent='Delete';del.onclick=()=>{posts.splice(i,1);put('uw-creator-posts',posts);render()};d.append(h,para,del);$('uw-post-list').append(d)});
+ $('uw-fav-list').innerHTML='';
+ favs.forEach((f,i)=>{let d=document.createElement('p'),a=document.createElement('a'),del=document.createElement('button');a.textContent=f.name;a.href=f.url;a.target='_blank';del.textContent='Remove';del.onclick=()=>{favs.splice(i,1);put('uw-creator-favs',favs);render()};d.append(a,del);$('uw-fav-list').append(d)});
+}
+window.uwCreatePost=()=>{let title=$('uw-post-title').value.trim(),body=$('uw-post-body').value.trim();if(!title||!body)return alert('Enter a title and post.');posts.unshift({title,body});put('uw-creator-posts',posts);$('uw-post-title').value='';$('uw-post-body').value='';render()};
+window.uwAddFav=()=>{let name=$('uw-fav-name').value.trim(),url=$('uw-fav-url').value.trim();try{let u=new URL(url);if(!['http:','https:'].includes(u.protocol))throw 0;favs.push({name:name||u.hostname,url:u.href});put('uw-creator-favs',favs);render()}catch(e){alert('Enter a valid http or https link.')}};
+window.uwSaveProfile=()=>{let data={name:$('uw-creator-name').value,bio:$('uw-creator-bio').value};localStorage.setItem('uw-creator-profile',JSON.stringify(data));$('uw-profile-view').textContent=data.name+' — '+data.bio;};
+$('uw-creator-photo').onchange=e=>{let f=e.target.files[0];if(f){let img=$('uw-creator-preview');img.src=URL.createObjectURL(f);img.style.display='block'}};
+let profile=JSON.parse(localStorage.getItem('uw-creator-profile')||'null');if(profile){$('uw-creator-name').value=profile.name;$('uw-creator-bio').value=profile.bio;$('uw-profile-view').textContent=profile.name+' — '+profile.bio}
+render();
+})();
+</script>
+<!-- UW CREATOR DASHBOARD END -->
+
+
+<!-- UW ENTERTAINMENT START -->
+<section id="uw-entertainment" style="max-width:900px;margin:25px auto;padding:18px;border-radius:18px;background:#211637;color:white;font-family:Arial">
+<h2>🎉 Ultimate Entertainment Zone</h2>
+<h3>🎬 Movie & Anime Search</h3>
+<input id="uw-media-search" placeholder="Movie or anime name">
+<button onclick="uwMedia()">Search</button>
+<h3>🎮 Gaming News</h3>
+<button onclick="window.open('https://www.google.com/search?q=gaming+news','_blank')">Latest Gaming News</button>
+<h3>🎧 Online Radio</h3>
+<button onclick="window.open('https://radio.garden/','_blank')">Explore Online Radio</button>
+<h3>🧩 Memory Matching Game</h3>
+<div id="uw-memory" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px"></div>
+<button onclick="uwMemory()">New Game</button><p id="uw-memory-status"></p>
+<h3>❓ Trivia Quiz</h3>
+<p id="uw-trivia-question">Press Start Quiz</p>
+<div id="uw-trivia-options"></div><p id="uw-trivia-result"></p>
+<button onclick="uwTrivia()">Start Quiz</button>
+<h3>🎲 Spin the Wheel</h3>
+<button onclick="uwSpin()">SPIN!</button><p id="uw-spin-result"></p>
+<h3>🏅 Achievements</h3>
+<p id="uw-achievements">Play games to unlock achievements.</p>
+<h3>📅 Daily Quote</h3>
+<p id="uw-quote"></p>
+<h3>🎨 Emoji Generator</h3>
+<button onclick="uwEmoji()">Generate Emoji</button><p id="uw-emoji"></p>
+<h3>🎉 Celebration</h3>
+<button onclick="uwCelebrate()">Celebrate!</button><p id="uw-celebrate"></p>
+</section>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const quotes=["Keep learning and keep growing!","Small steps make big progress.","Creativity makes every day special.","Never stop exploring new ideas."];
+$('uw-quote').textContent=quotes[Math.floor((Date.now()/86400000))%quotes.length];
+window.uwMedia=()=>{let q=$('uw-media-search').value.trim();if(q)window.open('https://www.google.com/search?q='+encodeURIComponent(q+' movie anime'),'_blank')};
+let symbols=['🍎','🚀','⭐','🎮','🌈','🎵','🐱','⚽'],first=null,lock=false,moves=0,matches=0;
+window.uwMemory=()=>{first=null;lock=false;moves=0;matches=0;let arr=[...symbols,...symbols].sort(()=>Math.random()-.5),box=$('uw-memory');box.innerHTML='';arr.forEach((v)=>{let b=document.createElement('button');b.textContent='❔';b.style='font-size:23px;padding:12px;background:#7541a5';b.dataset.value=v;b.onclick=()=>{if(lock||b.dataset.open)return;b.textContent=v;b.dataset.open='1';if(!first){first=b;return}moves++;if(first.dataset.value===v){matches++;first=null;if(matches===8){$('uw-memory-status').textContent='You won in '+moves+' moves!';uwAchievement('Memory Master')}}else{lock=true;let prev=first;first=null;setTimeout(()=>{prev.textContent='❔';b.textContent='❔';delete prev.dataset.open;delete b.dataset.open;lock=false},700)}};box.append(b)})};
+window.uwTrivia=()=>{let q=[['Which planet is known as the Red Planet?',['Mars','Earth','Venus'],0],['How many sides has a triangle?',['2','3','4'],1],['Which animal is known as the king of the jungle?',['Tiger','Lion','Elephant'],1]][Math.floor(Math.random()*3)];$('uw-trivia-question').textContent=q[0];let box=$('uw-trivia-options');box.innerHTML='';q[1].forEach((v,i)=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>{$('uw-trivia-result').textContent=i===q[2]?'Correct! 🎉':'Try again!';if(i===q[2])uwAchievement('Quiz Star')};box.append(b)})};
+window.uwSpin=()=>{let opts=['Play a game 🎮','Listen to music 🎵','Learn something 📚','Take a break 🌿','Watch anime 🎬'];$('uw-spin-result').textContent='Result: '+opts[Math.floor(Math.random()*opts.length)]};
+function uwAchievement(v){let a=JSON.parse(localStorage.getItem('uw-achievements')||'[]');if(!a.includes(v))a.push(v);localStorage.setItem('uw-achievements',JSON.stringify(a));$('uw-achievements').textContent=a.join(' • ')||'Play games to unlock achievements.'}
+$('uw-achievements').textContent=(JSON.parse(localStorage.getItem('uw-achievements')||'[]')).join(' • ')||'Play games to unlock achievements.';
+window.uwEmoji=()=>{$('uw-emoji').textContent=['😀','🥳','🚀','🎮','🌟','🐱','🔥','🎉'][Math.floor(Math.random()*8)]};
+window.uwCelebrate=()=>{$('uw-celebrate').textContent='🎉 🎊 ✨ 🌟 🎈 🎉';$('uw-celebrate').animate([{transform:'scale(.7)'},{transform:'scale(1.2)'},{transform:'scale(1)'}],{duration:700})};
+uwMemory();
+})();
+</script>
+<!-- UW ENTERTAINMENT END -->
+
+
+<!-- UW 50+ UNIQUE HUB START -->
+<style>
+#uw50{--u50bg:rgba(20,25,45,.94);margin:28px auto;padding:20px;max-width:1100px;border:1px solid #6474ff55;border-radius:24px;background:var(--u50bg);color:white;font-family:system-ui}
+#uw50 *{box-sizing:border-box}#uw50 h2{text-align:center;font-size:clamp(25px,5vw,38px);margin:8px}
+#uw50 .uw50-sub{text-align:center;color:#b9c3e8;margin:8px 0 20px}
+#uw50 input,#uw50 textarea,#uw50 select{width:100%;padding:13px;margin:8px 0;border:1px solid #6574aa;border-radius:12px;background:#10172c;color:white}
+#uw50 .uw50-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+#uw50 .uw50-card{min-height:105px;border:1px solid #7583b455;border-radius:15px;background:linear-gradient(145deg,#252d50,#141a31);color:white;padding:13px;text-align:left;cursor:pointer}
+#uw50 .uw50-card span{display:block;color:#9daaff;font-size:19px}
+#uw50 .uw50-card b{display:block;font-size:14px;margin:5px 0}
+#uw50 .uw50-card small{color:#b8c3e5}
+#uw50 .uw50-card:active{transform:scale(.97)}
+#uw50 .uw50-result{white-space:pre-wrap;overflow-wrap:anywhere;background:#0d1428;padding:14px;border-radius:12px;min-height:55px;margin-top:12px}
+#uw50 .uw50-action{border:0;border-radius:12px;padding:12px 16px;background:#6878ff;color:white;margin:5px;cursor:pointer}
+#uw50 .uw50-panel{margin-top:18px;padding:16px;border:1px solid #7180bb55;border-radius:17px}
+#uw50 .uw50-hidden{display:none!important}
+</style>
+<section id="uw50">
+<h2>✦ UshanuWorld Universe</h2>
+<p class="uw50-sub">70+ Smart Tools • Creator Zone • Games • Productivity</p>
+<input id="uw50search" placeholder="🔎 Search any tool..." autocomplete="off">
+<div class="uw50-grid" id="uw50grid"><button class="uw50-card" data-tool="calc"><span>✦</span><b>Calculator</b><small>দ্রুত হিসাব</small></button><button class="uw50-card" data-tool="scientific"><span>✦</span><b>Scientific Calculator</b><small>বৈজ্ঞানিক হিসাব</small></button><button class="uw50-card" data-tool="words"><span>✦</span><b>Word Counter</b><small>শব্দ গণনা</small></button><button class="uw50-card" data-tool="chars"><span>✦</span><b>Character Counter</b><small>অক্ষর গণনা</small></button><button class="uw50-card" data-tool="case"><span>✦</span><b>Case Converter</b><small>বড়/ছোট হাতের অক্ষর</small></button><button class="uw50-card" data-tool="reverse"><span>✦</span><b>Text Reverser</b><small>লেখা উল্টে দাও</small></button><button class="uw50-card" data-tool="unique"><span>✦</span><b>Remove Duplicate Lines</b><small>ডুপ্লিকেট লাইন বাদ</small></button><button class="uw50-card" data-tool="sort"><span>✦</span><b>Sort Text Lines</b><small>লাইন সাজাও</small></button><button class="uw50-card" data-tool="spaces"><span>✦</span><b>Remove Extra Spaces</b><small>অতিরিক্ত স্পেস বাদ</small></button><button class="uw50-card" data-tool="pick"><span>✦</span><b>Random Picker</b><small>এলোমেলো নির্বাচন</small></button><button class="uw50-card" data-tool="random"><span>✦</span><b>Number Generator</b><small>র‍্যান্ডম নম্বর</small></button><button class="uw50-card" data-tool="dice"><span>✦</span><b>Dice Roller</b><small>ডাইস রোল</small></button><button class="uw50-card" data-tool="coin"><span>✦</span><b>Coin Toss</b><small>হেডস/টেলস</small></button><button class="uw50-card" data-tool="color"><span>✦</span><b>Color Picker</b><small>রং নির্বাচন</small></button><button class="uw50-card" data-tool="gradient"><span>✦</span><b>Gradient Maker</b><small>গ্রেডিয়েন্ট তৈরি</small></button><button class="uw50-card" data-tool="palette"><span>✦</span><b>Palette Generator</b><small>কালার প্যালেট</small></button><button class="uw50-card" data-tool="todo"><span>✦</span><b>To-do List</b><small>কাজের তালিকা</small></button><button class="uw50-card" data-tool="notes"><span>✦</span><b>Quick Notes</b><small>দ্রুত নোট</small></button><button class="uw50-card" data-tool="journal"><span>✦</span><b>Daily Journal</b><small>দৈনিক ডায়েরি</small></button><button class="uw50-card" data-tool="habits"><span>✦</span><b>Habit Tracker</b><small>অভ্যাস ট্র্যাকার</small></button><button class="uw50-card" data-tool="focus"><span>✦</span><b>Focus Timer</b><small>ফোকাস টাইমার</small></button><button class="uw50-card" data-tool="stopwatch"><span>✦</span><b>Stopwatch</b><small>স্টপওয়াচ</small></button><button class="uw50-card" data-tool="countdown"><span>✦</span><b>Countdown</b><small>কাউন্টডাউন</small></button><button class="uw50-card" data-tool="calendar"><span>✦</span><b>Calendar</b><small>ক্যালেন্ডার</small></button><button class="uw50-card" data-tool="datediff"><span>✦</span><b>Date Difference</b><small>দুই তারিখের ব্যবধান</small></button><button class="uw50-card" data-tool="day"><span>✦</span><b>Day Finder</b><small>তারিখের বার</small></button><button class="uw50-card" data-tool="age"><span>✦</span><b>Age Calculator</b><small>বয়সের হিসাব</small></button><button class="uw50-card" data-tool="unit"><span>✦</span><b>Unit Converter</b><small>একক পরিবর্তন</small></button><button class="uw50-card" data-tool="temp"><span>✦</span><b>Temperature Converter</b><small>তাপমাত্রা</small></button><button class="uw50-card" data-tool="length"><span>✦</span><b>Length Converter</b><small>দৈর্ঘ্য</small></button><button class="uw50-card" data-tool="weight"><span>✦</span><b>Weight Converter</b><small>ওজন</small></button><button class="uw50-card" data-tool="speed"><span>✦</span><b>Speed Converter</b><small>গতি</small></button><button class="uw50-card" data-tool="time"><span>✦</span><b>Time Converter</b><small>সময়</small></button><button class="uw50-card" data-tool="json"><span>✦</span><b>JSON Formatter</b><small>JSON সাজাও</small></button><button class="uw50-card" data-tool="b64e"><span>✦</span><b>Base64 Encoder</b><small>Base64 encode</small></button><button class="uw50-card" data-tool="b64d"><span>✦</span><b>Base64 Decoder</b><small>Base64 decode</small></button><button class="uw50-card" data-tool="urle"><span>✦</span><b>URL Encoder</b><small>URL encode</small></button><button class="uw50-card" data-tool="urld"><span>✦</span><b>URL Decoder</b><small>URL decode</small></button><button class="uw50-card" data-tool="escape"><span>✦</span><b>HTML Escape</b><small>HTML নিরাপদ টেক্সট</small></button><button class="uw50-card" data-tool="markdown"><span>✦</span><b>Markdown Preview</b><small>Markdown প্রিভিউ</small></button><button class="uw50-card" data-tool="password"><span>✦</span><b>Password Generator</b><small>পাসওয়ার্ড তৈরি</small></button><button class="uw50-card" data-tool="qr"><span>✦</span><b>QR Code Creator</b><small>QR কোড তৈরি</small></button><button class="uw50-card" data-tool="typing"><span>✦</span><b>Typing Practice</b><small>টাইপিং অনুশীলন</small></button><button class="uw50-card" data-tool="memory"><span>✦</span><b>Memory Game</b><small>মেমরি গেম</small></button><button class="uw50-card" data-tool="guess"><span>✦</span><b>Number Guessing</b><small>নম্বর অনুমান</small></button><button class="uw50-card" data-tool="rps"><span>✦</span><b>Rock Paper Scissors</b><small>মজার গেম</small></button><button class="uw50-card" data-tool="ttt"><span>✦</span><b>Tic Tac Toe</b><small>টিক ট্যাক টো</small></button><button class="uw50-card" data-tool="quote"><span>✦</span><b>Daily Quote</b><small>আজকের উক্তি</small></button><button class="uw50-card" data-tool="google"><span>✦</span><b>Google Search</b><small>ওয়েব সার্চ</small></button><button class="uw50-card" data-tool="youtube"><span>✦</span><b>YouTube Search</b><small>ভিডিও খোঁজো</small></button><button class="uw50-card" data-tool="wiki"><span>✦</span><b>Wikipedia Search</b><small>তথ্য খোঁজো</small></button><button class="uw50-card" data-tool="weather"><span>✦</span><b>Weather Search</b><small>আবহাওয়া খোঁজো</small></button><button class="uw50-card" data-tool="translate"><span>✦</span><b>Translate Text</b><small>অনুবাদ</small></button><button class="uw50-card" data-tool="clock"><span>✦</span><b>World Clock</b><small>বিশ্বের সময়</small></button><button class="uw50-card" data-tool="country"><span>✦</span><b>Country Search</b><small>দেশ সম্পর্কে জানো</small></button><button class="uw50-card" data-tool="currency"><span>✦</span><b>Currency Search</b><small>মুদ্রার দর খোঁজো</small></button><button class="uw50-card" data-tool="site"><span>✦</span><b>Website Search</b><small>ওয়েবসাইট খোঁজো</small></button><button class="uw50-card" data-tool="speech"><span>✦</span><b>Text to Speech</b><small>লেখা শুনুন</small></button><button class="uw50-card" data-tool="recognition"><span>✦</span><b>Speech to Text</b><small>কথা থেকে লেখা</small></button><button class="uw50-card" data-tool="image"><span>✦</span><b>Image Preview</b><small>ছবি দেখুন</small></button><button class="uw50-card" data-tool="link"><span>✦</span><b>Link Opener</b><small>লিংক খোলো</small></button><button class="uw50-card" data-tool="scanner"><span>✦</span><b>QR Scanner Info</b><small>QR স্ক্যানার খোঁজো</small></button><button class="uw50-card" data-tool="emoji"><span>✦</span><b>Emoji Finder</b><small>ইমোজি খোঁজো</small></button><button class="uw50-card" data-tool="randomquote"><span>✦</span><b>Random Quote</b><small>র‍্যান্ডম উক্তি</small></button><button class="uw50-card" data-tool="study"><span>✦</span><b>Study Planner</b><small>পড়ার পরিকল্পনা</small></button><button class="uw50-card" data-tool="bookmarks"><span>✦</span><b>Bookmark Saver</b><small>লিংক সেভ</small></button><button class="uw50-card" data-tool="clean"><span>✦</span><b>Text Cleaner</b><small>লেখা পরিষ্কার</small></button><button class="uw50-card" data-tool="htmlpreview"><span>✦</span><b>HTML Preview</b><small>HTML প্রিভিউ</small></button><button class="uw50-card" data-tool="contrast"><span>✦</span><b>Color Contrast</b><small>রঙের কোড</small></button><button class="uw50-card" data-tool="reminder"><span>✦</span><b>Quick Reminder</b><small>রিমাইন্ডার</small></button><button class="uw50-card" data-tool="quiz"><span>✦</span><b>Fun Quiz</b><small>ছোট কুইজ</small></button></div>
+<div class="uw50-panel">
+<h3 id="uw50title">Choose a tool</h3>
+<div id="uw50inputs"></div>
+<div>
+<button class="uw50-action" id="uw50run">Run Tool</button>
+<button class="uw50-action" id="uw50copy">Copy Result</button>
+<button class="uw50-action" id="uw50clear">Clear</button>
+</div>
+<div class="uw50-result" id="uw50result" aria-live="polite">Your result will appear here.</div>
+</div>
+<p class="uw50-sub">UshanuWorld • Made for creativity and productivity</p>
+</section>
+<script>
+(()=>{
+const root=document.getElementById('uw50');if(!root)return;
+const data=[('Calculator', 'দ্রুত হিসাব', 'calc'), ('Scientific Calculator', 'বৈজ্ঞানিক হিসাব', 'scientific'), ('Word Counter', 'শব্দ গণনা', 'words'), ('Character Counter', 'অক্ষর গণনা', 'chars'), ('Case Converter', 'বড়/ছোট হাতের অক্ষর', 'case'), ('Text Reverser', 'লেখা উল্টে দাও', 'reverse'), ('Remove Duplicate Lines', 'ডুপ্লিকেট লাইন বাদ', 'unique'), ('Sort Text Lines', 'লাইন সাজাও', 'sort'), ('Remove Extra Spaces', 'অতিরিক্ত স্পেস বাদ', 'spaces'), ('Random Picker', 'এলোমেলো নির্বাচন', 'pick'), ('Number Generator', 'র\u200d্যান্ডম নম্বর', 'random'), ('Dice Roller', 'ডাইস রোল', 'dice'), ('Coin Toss', 'হেডস/টেলস', 'coin'), ('Color Picker', 'রং নির্বাচন', 'color'), ('Gradient Maker', 'গ্রেডিয়েন্ট তৈরি', 'gradient'), ('Palette Generator', 'কালার প্যালেট', 'palette'), ('To-do List', 'কাজের তালিকা', 'todo'), ('Quick Notes', 'দ্রুত নোট', 'notes'), ('Daily Journal', 'দৈনিক ডায়েরি', 'journal'), ('Habit Tracker', 'অভ্যাস ট্র্যাকার', 'habits'), ('Focus Timer', 'ফোকাস টাইমার', 'focus'), ('Stopwatch', 'স্টপওয়াচ', 'stopwatch'), ('Countdown', 'কাউন্টডাউন', 'countdown'), ('Calendar', 'ক্যালেন্ডার', 'calendar'), ('Date Difference', 'দুই তারিখের ব্যবধান', 'datediff'), ('Day Finder', 'তারিখের বার', 'day'), ('Age Calculator', 'বয়সের হিসাব', 'age'), ('Unit Converter', 'একক পরিবর্তন', 'unit'), ('Temperature Converter', 'তাপমাত্রা', 'temp'), ('Length Converter', 'দৈর্ঘ্য', 'length'), ('Weight Converter', 'ওজন', 'weight'), ('Speed Converter', 'গতি', 'speed'), ('Time Converter', 'সময়', 'time'), ('JSON Formatter', 'JSON সাজাও', 'json'), ('Base64 Encoder', 'Base64 encode', 'b64e'), ('Base64 Decoder', 'Base64 decode', 'b64d'), ('URL Encoder', 'URL encode', 'urle'), ('URL Decoder', 'URL decode', 'urld'), ('HTML Escape', 'HTML নিরাপদ টেক্সট', 'escape'), ('Markdown Preview', 'Markdown প্রিভিউ', 'markdown'), ('Password Generator', 'পাসওয়ার্ড তৈরি', 'password'), ('QR Code Creator', 'QR কোড তৈরি', 'qr'), ('Typing Practice', 'টাইপিং অনুশীলন', 'typing'), ('Memory Game', 'মেমরি গেম', 'memory'), ('Number Guessing', 'নম্বর অনুমান', 'guess'), ('Rock Paper Scissors', 'মজার গেম', 'rps'), ('Tic Tac Toe', 'টিক ট্যাক টো', 'ttt'), ('Daily Quote', 'আজকের উক্তি', 'quote'), ('Google Search', 'ওয়েব সার্চ', 'google'), ('YouTube Search', 'ভিডিও খোঁজো', 'youtube'), ('Wikipedia Search', 'তথ্য খোঁজো', 'wiki'), ('Weather Search', 'আবহাওয়া খোঁজো', 'weather'), ('Translate Text', 'অনুবাদ', 'translate'), ('World Clock', 'বিশ্বের সময়', 'clock'), ('Country Search', 'দেশ সম্পর্কে জানো', 'country'), ('Currency Search', 'মুদ্রার দর খোঁজো', 'currency'), ('Website Search', 'ওয়েবসাইট খোঁজো', 'site'), ('Text to Speech', 'লেখা শুনুন', 'speech'), ('Speech to Text', 'কথা থেকে লেখা', 'recognition'), ('Image Preview', 'ছবি দেখুন', 'image'), ('Link Opener', 'লিংক খোলো', 'link'), ('QR Scanner Info', 'QR স্ক্যানার খোঁজো', 'scanner'), ('Emoji Finder', 'ইমোজি খোঁজো', 'emoji'), ('Random Quote', 'র\u200d্যান্ডম উক্তি', 'randomquote'), ('Study Planner', 'পড়ার পরিকল্পনা', 'study'), ('Bookmark Saver', 'লিংক সেভ', 'bookmarks'), ('Text Cleaner', 'লেখা পরিষ্কার', 'clean'), ('HTML Preview', 'HTML প্রিভিউ', 'htmlpreview'), ('Color Contrast', 'রঙের কোড', 'contrast'), ('Quick Reminder', 'রিমাইন্ডার', 'reminder'), ('Fun Quiz', 'ছোট কুইজ', 'quiz')];
+const grid=root.querySelector('#uw50grid'),search=root.querySelector('#uw50search');
+const title=root.querySelector('#uw50title'),inputs=root.querySelector('#uw50inputs'),result=root.querySelector('#uw50result');
+let current='',last='';
+const $=id=>root.querySelector('#'+id);
+const field=(label,placeholder='Enter text...',type='text')=>`<label>${label}<input id="u50a" type="${type}" placeholder="${placeholder}"></label>`;
+const area=(label='Your text')=>`<label>${label}<textarea id="u50a" rows="4" placeholder="Type here..."></textarea></label>`;
+function render(q=''){grid.innerHTML=data.filter(x=>(x[0]+' '+x[1]).toLowerCase().includes(q.toLowerCase())).map(x=>`<button class="uw50-card" data-key="${x[2]}"><span>✦</span><b>${x[0]}</b><small>${x[1]}</small></button>`).join('')||'<p>No tools found.</p>'}
+render();
+search.addEventListener('input',()=>render(search.value));
+grid.addEventListener('click',e=>{const b=e.target.closest('[data-key]');if(!b)return;current=b.dataset.key;const item=data.find(x=>x[2]===current);title.textContent=item[0];inputs.innerHTML=area();result.textContent='Ready. Enter your information and press Run Tool.';});
+function val(){return $('u50a')?.value||''}
+function out(x){last=String(x);result.textContent=last}
+function ask(label){return prompt(label)}
+function save(k,v){try{localStorage.setItem('uw50_'+k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem('uw50_'+k)||''}catch(e){return ''}}
+function openSearch(base,label){const q=ask(label);if(q)window.open(base+encodeURIComponent(q),'_blank','noopener')}
+$('uw50run').addEventListener('click',()=>{
+const v=val(),n=Number(v);try{
+switch(current){
+case 'calc':{const x=ask('Enter a basic calculation (example: 25*4+3)');if(!/^[0-9+\-*/(). %]+$/.test(x||''))return out('Only basic maths symbols allowed.');out(Function('"use strict";return ('+x+')')());break}
+case 'scientific':out('Use standard calculator: sin, cos, tan, square root and powers are available in your phone calculator.');break;
+case 'words':out('Words: '+(v.trim()?v.trim().split(/\s+/).length:0));break;
+case 'chars':out('Characters: '+v.length+'\nWithout spaces: '+v.replace(/\s/g,'').length);break;
+case 'case':out('UPPERCASE: '+v.toUpperCase()+'\n lowercase: '+v.toLowerCase()+'\nTitle Case: '+v.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()));break;
+case 'reverse':out([...v].reverse().join(''));break;
+case 'unique':out([...new Set(v.split('\n'))].join('\n'));break;
+case 'sort':out(v.split('\n').sort((a,b)=>a.localeCompare(b)).join('\n'));break;
+case 'spaces':out(v.replace(/\s+/g,' ').trim());break;
+case 'pick':{let a=v.split(',').map(x=>x.trim()).filter(Boolean);out(a.length?a[Math.floor(Math.random()*a.length)]:'Enter comma-separated choices.');break}
+case 'random':out('Random number: '+Math.floor(Math.random()*100000));break;
+case 'dice':out('🎲 '+(1+Math.floor(Math.random()*6)));break;
+case 'coin':out(Math.random()<.5?'Heads':'Tails');break;
+case 'color':out('Selected colour: '+v+'\nPreview: '+v);break;
+case 'gradient':out('background: linear-gradient(135deg, #667eea, #764ba2);');break;
+case 'palette':out(Array.from({length:5},()=> '#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0')).join('\n'));break;
+case 'todo':case 'notes':case 'journal':case 'habits':case 'study':case 'bookmarks':{let k=current;save(k,v);out('Saved on this browser ✓\n\n'+load(k));break}
+case 'focus':out('Focus session: 25 minutes. Keep this page open and use your phone timer.');break;
+case 'stopwatch':out('Use your phone clock app stopwatch for reliable background timing.');break;
+case 'countdown':{let sec=Math.max(0,Math.min(86400,n||60));out('Countdown set for '+sec+' seconds. Keep page open.');setTimeout(()=>{if(current==='countdown')alert('UshanuWorld countdown finished!')},sec*1000);break}
+case 'calendar':out(new Date().toLocaleDateString(undefined,{dateStyle:'full'}));break;
+case 'datediff':{let d=ask('Enter first date YYYY-MM-DD');let e=ask('Enter second date YYYY-MM-DD');let a=Date.parse(d),b=Date.parse(e);out(isNaN(a)||isNaN(b)?'Invalid date':Math.abs(Math.round((b-a)/86400000))+' days');break}
+case 'day':{let d=new Date(v);out(isNaN(d)?'Enter a valid date.':d.toLocaleDateString(undefined,{weekday:'long'}));break}
+case 'age':{let d=new Date(v),now=new Date();out(isNaN(d)?'Enter your birth date.':Math.max(0,now.getFullYear()-d.getFullYear()-(now<new Date(now.getFullYear(),d.getMonth(),d.getDate())?1:0))+' years (approximate)');break}
+case 'unit':case 'length':case 'weight':case 'speed':case 'time':out('Use a trusted unit converter: https://www.google.com/search?q='+encodeURIComponent(v+' unit conversion'));break;
+case 'temp':out('Temperature conversion: '+(n*9/5+32)+' °F');break;
+case 'json':out(JSON.stringify(JSON.parse(v),null,2));break;
+case 'b64e':out(btoa(unescape(encodeURIComponent(v))));break;
+case 'b64d':out(decodeURIComponent(escape(atob(v))));break;
+case 'urle':out(encodeURIComponent(v));break;
+case 'urld':out(decodeURIComponent(v));break;
+case 'escape':out(v.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])));break;
+case 'markdown':out(v.replace(/^# (.*)$/gm,'【$1】').replace(/\*\*(.*?)\*\*/g,'$1'));break;
+case 'password':out(Array.from(crypto.getRandomValues(new Uint8Array(20)),x=>'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*'[x%68]).join(''));break;
+case 'qr':{let u='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(v);out('QR image link: '+u);window.open(u,'_blank','noopener');break}
+case 'typing':out('Type this sentence as quickly and accurately as you can: The quick brown fox jumps over the lazy dog.');break;
+case 'memory':out('Remember these: 🍎 🚀 🌙 🎮 🌈. Now look away and try to recall them!');break;
+case 'guess':out('Guess a number from 1 to 10: '+(1+Math.floor(Math.random()*10)));break;
+case 'rps':out('Computer chose: '+['Rock','Paper','Scissors'][Math.floor(Math.random()*3)]);break;
+case 'ttt':out('Tic Tac Toe: draw a 3×3 grid on paper and take turns with a friend.');break;
+case 'quote':case 'randomquote':out(['Keep learning, keep growing.','Small steps make big progress.','Creativity starts with curiosity.','Every day is a new chance to learn.'][Math.floor(Math.random()*4)]);break;
+case 'google':openSearch('https://www.google.com/search?q=','Search Google for:');break;
+case 'youtube':openSearch('https://www.youtube.com/results?search_query=','Search YouTube for:');break;
+case 'wiki':openSearch('https://en.wikipedia.org/w/index.php?search=','Wikipedia topic:');break;
+case 'weather':openSearch('https://www.google.com/search?q=weather+','City name:');break;
+case 'translate':openSearch('https://translate.google.com/?sl=auto&tl=en&text=','Text to translate:');break;
+case 'clock':out('Your local time: '+new Date().toLocaleTimeString()+'\nUTC: '+new Date().toUTCString());break;
+case 'country':openSearch('https://www.google.com/search?q=country+','Country name:');break;
+case 'currency':openSearch('https://www.google.com/search?q=currency+conversion+','Currency conversion (example INR to USD):');break;
+case 'site':openSearch('https://www.google.com/search?q=','Website or topic:');break;
+case 'speech':{let u=new SpeechSynthesisUtterance(v);speechSynthesis.speak(u);out('Speaking...');break}
+case 'recognition':out('Speech recognition support depends on your browser. Try the microphone on your keyboard.');break;
+case 'image':{let f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=()=>{let u=URL.createObjectURL(f.files[0]);let im=document.createElement('img');im.src=u;im.style.maxWidth='100%';result.replaceChildren(im)};f.click();break}
+case 'link':{let u=v.startsWith('http')?v:'https://'+v;window.open(u,'_blank','noopener');out('Opened link if your browser allows it.');break}
+case 'scanner':openSearch('https://www.google.com/search?q=','Search for a QR scanner app:');break;
+case 'emoji':out('😀 😎 🚀 🎮 🌟 🎉 ❤️ 🔥 💡 🌈');break;
+case 'reminder':{let mins=Math.max(1,Math.min(1440,n||1));out('Reminder set for '+mins+' minutes. Keep this page open.');setTimeout(()=>alert('UshanuWorld reminder!'),mins*60000);break}
+case 'clean':out(v.replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim());break;
+case 'htmlpreview':{let w=window.open('','_blank');if(w){w.document.write(v);w.document.close();out('Preview opened in a new tab.')}else out('Allow pop-ups to preview HTML.');break}
+case 'contrast':out('Hex colour: '+v+'\nUse a contrast checker to test readability.');break;
+case 'quiz':out('Quick quiz: What is the capital of India?\nA) Mumbai  B) New Delhi  C) Kolkata');break;
+case 'scanner':out('Use your phone camera QR scanner.');break;
+default:out('This tool is ready for future enhancement.');
+}
+}catch(e){out('Could not process this input: '+e.message)}
+});
+$('uw50copy').addEventListener('click',()=>{if(last)navigator.clipboard?.writeText(last).then(()=>out(last+'\n\nCopied ✓')).catch(()=>out('Copy not supported. Select the text manually.'))});
+$('uw50clear').addEventListener('click',()=>{inputs.innerHTML=area();result.textContent='Cleared.';last=''});
+})();
+</script>
+<!-- UW 50+ UNIQUE HUB END -->
+
+
+<!-- UW LIVE WELCOME START -->
+<style>
+#uw-live-welcome{max-width:650px;margin:22px auto;padding:22px;text-align:center;border-radius:20px;background:linear-gradient(135deg,#111827,#312e81);color:white;box-shadow:0 8px 30px #0003}
+#uw-live-welcome .uw-clock{font-size:clamp(30px,8vw,48px);font-weight:800;letter-spacing:2px}
+#uw-live-welcome p{margin:9px 0;color:#ddd}
+#uw-live-welcome button{border:0;border-radius:30px;padding:10px 18px;margin-top:10px;background:#fff;color:#222;font-weight:700}
+</style>
+<section id="uw-live-welcome">
+ <h2>🌍 Welcome to UshanuWorld</h2>
+ <p id="uw-greeting">Welcome!</p>
+ <div class="uw-clock" id="uw-clock">00:00:00</div>
+ <p id="uw-date"></p>
+ <p>✨ Your world, your digital space.</p>
+ <button onclick="if(navigator.share){navigator.share({title:'UshanuWorld',url:location.href})}else{navigator.clipboard.writeText(location.href).then(()=>alert('Website link copied!'))}">Share Website ↗</button>
+</section>
+<script>
+(function(){
+ const clock=document.getElementById('uw-clock');
+ const date=document.getElementById('uw-date');
+ const greeting=document.getElementById('uw-greeting');
+ function update(){
+  const now=new Date(),h=now.getHours();
+  clock.textContent=now.toLocaleTimeString();
+  date.textContent=now.toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  greeting.textContent=h<12?'☀️ Good Morning!':h<17?'🌤️ Good Afternoon!':h<21?'🌆 Good Evening!':'🌙 Good Night!';
+ }
+ update();setInterval(update,1000);
+})();
+</script>
+<!-- UW LIVE WELCOME END -->
+
+<!-- UW QR GENERATOR START -->
+<section id="uw-qr" style="max-width:600px;margin:25px auto;padding:22px;background:#17172b;color:white;border-radius:18px;text-align:center">
+<h2>📱 Smart QR Generator</h2>
+<p>Create a QR code for any text or website link</p>
+<input id="uwQrInput" type="text" placeholder="Enter text or website URL" style="box-sizing:border-box;width:100%;padding:13px;border-radius:10px;border:1px solid #888;margin:12px 0">
+<button id="uwQrMake" style="padding:12px 20px;border:0;border-radius:9px;background:#7c5cff;color:white;font-weight:bold">Generate QR</button>
+<div id="uwQrResult" style="margin:18px auto"></div>
+<button id="uwQrDownload" hidden style="padding:11px 18px;border:0;border-radius:9px">Download QR</button>
+<p id="uwQrStatus" aria-live="polite"></p>
+</section>
+<script>
+(function(){
+const input=document.getElementById('uwQrInput');
+const result=document.getElementById('uwQrResult');
+const download=document.getElementById('uwQrDownload');
+const status=document.getElementById('uwQrStatus');
+let imageUrl='';
+document.getElementById('uwQrMake').addEventListener('click',()=>{
+ const value=input.value.trim();
+ if(!value){status.textContent='Please enter some text or a URL.';return;}
+ if(value.length>1500){status.textContent='Please keep your text under 1500 characters.';return;}
+ result.innerHTML='';
+ const img=document.createElement('img');
+ img.alt='Generated QR code';
+ img.width=220;img.height=220;
+ img.style.cssText='max-width:100%;background:white;padding:10px;border-radius:12px';
+ img.src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(value);
+ img.onload=()=>{imageUrl=img.src;download.hidden=false;status.textContent='QR code ready!';};
+ img.onerror=()=>{status.textContent='QR service unavailable. Please try again.';download.hidden=true;};
+ result.appendChild(img);
+});
+download.addEventListener('click',async()=>{
+ if(!imageUrl)return;
+ try{
+  const response=await fetch(imageUrl);
+  if(!response.ok)throw new Error();
+  const blob=await response.blob();
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement('a');
+  link.href=url;link.download='ushanuworld-qr.png';link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+ }catch(e){status.textContent='Download failed. You can long-press the QR image to save it.';}
+});
+})();
+</script>
+<!-- UW QR GENERATOR END -->
+</body></html>
+
+<style>
+#uw-search, #uw-search-panel, #uw-search-open,
+#uw-search-form, #uw-search-results {display:none !important;}
+</style>
+
+<style>
+#uw-float,
+#uw-tools,
+#uw-search-open,
+#uw-top,
+#uw-theme,
+#uw-share-btn,
+#uw-copy-btn,
+#uw-email-btn,
+#uw-print-btn,
+#uw-top-btn {
+  display: none !important;
+}
+</style>
