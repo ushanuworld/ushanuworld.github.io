@@ -19,8 +19,18 @@ button{background:#713cff;color:white;font-weight:bold;cursor:pointer}
 <script src="/socket.io/socket.io.js"></script></head>
 <body>
 <h1>🌍 UshanuWORLD</h1>
-<h2>🎲 Multiplayer Ludo</h2>
-<div class="card">
+<h2>🎲 UshanuWORLD Ludo</h2>
+<div class="card" id="modeMenu">
+<h3>⚔️ Choose Battle Mode</h3>
+<button style="background:#16a765;width:90%;padding:16px" onclick="startSolo()">🤖 SOLO BATTLE — PLAY VS COMPUTER</button>
+<button style="width:90%;padding:16px" onclick="startMulti()">🌐 MULTIPLAYER BATTLE</button>
+<p id="modeStatus">Choose your battle mode</p>
+</div>
+<div class="card"><h3>Choose Game Mode</h3>
+<button onclick="startSolo()">🤖 Play vs Computer</button>
+<button onclick="startMulti()">🌐 Multiplayer</button>
+<p id="modeStatus">Select a game mode</p></div>
+<div class="card" id="multiCard" style="display:none">
 <input id="name" placeholder="Your player name">
 <br>
 <button onclick="create()">Create Room</button>
@@ -38,7 +48,44 @@ button{background:#713cff;color:white;font-weight:bold;cursor:pointer}
 
 <script>
 const socket=io();
-let room='',player='';
+let room='',player='',mode='multi',humanPos=0,botPos=0,soloTurn='human';
+function startSolo(){
+ mode='solo'; room='SOLO'; humanPos=0; botPos=0; soloTurn='human';
+ document.getElementById('multiCard').style.display='none';
+ document.getElementById('modeStatus').textContent='Solo: You vs Computer';
+ document.getElementById('status').textContent='Your turn! Roll the dice.';
+ drawSolo();
+}
+function startMulti(){
+ mode='multi';
+ document.getElementById('multiCard').style.display='block';
+ document.getElementById('modeStatus').textContent='Multiplayer selected';
+ document.getElementById('status').textContent='Create or join a room.';
+}
+function drawSolo(){
+ const board=document.getElementById('board'); board.innerHTML='';
+ for(let i=0;i<=30;i++){
+  const cell=document.createElement('div'); cell.className='cell';
+  cell.textContent=(i===humanPos?'🔴':'')+(i===botPos?' 🤖':'')|| (i===0?'START':i===30?'FINISH':i);
+  board.appendChild(cell);
+ }
+ document.getElementById('turn').textContent='You: '+humanPos+'/30 | Computer: '+botPos+'/30';
+}
+function soloRoll(){
+ if(soloTurn!=='human')return;
+ const n=Math.floor(Math.random()*6)+1;
+ document.getElementById('dice').textContent=['','⚀','⚁','⚂','⚃','⚄','⚅'][n];
+ humanPos=Math.min(30,humanPos+n); drawSolo();
+ if(humanPos===30){document.getElementById('status').textContent='🏆 You win!';soloTurn='done';return;}
+ soloTurn='computer';document.getElementById('status').textContent='Computer is playing...';
+ setTimeout(()=>{
+  const b=Math.floor(Math.random()*6)+1;
+  document.getElementById('dice').textContent=['','⚀','⚁','⚂','⚃','⚄','⚅'][b];
+  botPos=Math.min(30,botPos+b);drawSolo();
+  if(botPos===30){document.getElementById('status').textContent='🤖 Computer wins!';soloTurn='done';}
+  else{soloTurn='human';document.getElementById('status').textContent='Your turn! Roll the dice.';}
+ },900);
+}
 const $=id=>document.getElementById(id);
 function create(){
  player=$('name').value.trim()||'Player';
@@ -50,6 +97,7 @@ function join(){
  socket.emit('joinRoom',{code:room,name:player});
 }
 function roll(){
+ if(mode==='solo'){soloRoll();return;}
  if(!room)return alert('Create or join a room first');
  socket.emit('rollDice',room);
 }
