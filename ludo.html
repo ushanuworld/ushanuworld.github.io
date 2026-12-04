@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UshanuWORLD Ludo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101329;color:white;font-family:Arial;text-align:center;padding:18px}
+h1{color:#8be9ff}
+.card{max-width:480px;margin:18px auto;padding:18px;background:#202747;border-radius:18px}
+input,button{padding:12px;border:0;border-radius:10px;margin:5px;font-size:16px}
+button{background:#713cff;color:white;font-weight:bold;cursor:pointer}
+#board{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:340px;margin:20px auto}
+.cell{aspect-ratio:1;background:#303c60;border-radius:9px;display:grid;place-items:center;font-size:24px}
+.red{background:#bd414b}.green{background:#279d6b}.yellow{background:#d9ad32}.blue{background:#367bc9}
+#dice{font-size:55px;margin:15px}
+</style>
+<script src="/socket.io/socket.io.js"></script></head>
+<body>
+<h1>🌍 UshanuWORLD</h1>
+<h2>🎲 Multiplayer Ludo</h2>
+<div class="card">
+<input id="name" placeholder="Your player name">
+<br>
+<button onclick="create()">Create Room</button>
+<button onclick="join()">Join Room</button>
+<p id="room"></p>
+<input id="code" placeholder="Enter room code">
+<p id="status">Create a room to start.</p>
+</div>
+<div class="card">
+<div id="board"></div>
+<div id="dice">🎲</div>
+<button onclick="roll()">ROLL DICE</button>
+<p id="turn">Waiting for players...</p>
+</div>
+
+<script>
+const socket=io();
+let room='',player='';
+const $=id=>document.getElementById(id);
+function create(){
+ player=$('name').value.trim()||'Player';
+ socket.emit('createRoom',player);
+}
+function join(){
+ player=$('name').value.trim()||'Player';
+ room=$('code').value.trim().toUpperCase();
+ socket.emit('joinRoom',{code:room,name:player});
+}
+function roll(){
+ if(!room)return alert('Create or join a room first');
+ socket.emit('rollDice',room);
+}
+socket.on('roomCreated',data=>{
+ room=data.code;
+ $('room').textContent='Room Code: '+room;
+ $('status').textContent='Share this code with friends!';
+ updatePlayers(data.room);
+});
+socket.on('roomUpdate',updatePlayers);
+function updatePlayers(data){
+ $('status').textContent='Players: '+data.players.map(p=>p.name).join(', ');
+ $('turn').textContent='Players connected: '+data.players.length;
+}
+socket.on('gameUpdate',data=>{
+ $('dice').textContent=['','⚀','⚁','⚂','⚃','⚄','⚅'][data.dice];
+ $('status').textContent='Dice rolled: '+data.dice;
+ $('turn').textContent='Next player: '+(data.turn+1);
+});
+socket.on('errorMsg',msg=>alert(msg));
+</script>
+
+</body>
+</html>

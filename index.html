@@ -143,6 +143,17 @@ overflow-wrap:anywhere!important;
 }
 </style>
 <!-- UW ALL CARDS THREE COLUMNS END -->
+
+<style id="uw-show-all-options">
+[hidden], .hidden, .hide, .d-none, .is-hidden {
+ display: revert !important;
+ visibility: visible !important;
+ opacity: 1 !important;
+}
+</style>
+<script id="uw-show-all-options-script">
+document.querySelectorAll('[hidden]').forEach(e=>e.removeAttribute('hidden'));
+</script>
 </head>
 <body>
 <header><nav>
@@ -1679,7 +1690,28 @@ root.querySelector('#uwAllSearch').addEventListener('input',e=>{
 })();
 </script>
 <!-- UW ALL OPTIONS LINE END -->
-</body></html>
+
+<style>
+#uw-back-to-top {
+ position:fixed;right:22px;bottom:25px;z-index:99999;
+ width:50px;height:50px;border:1px solid #00d9ff;
+ border-radius:50%;background:linear-gradient(135deg,#7b2cff,#007bff);
+ color:white;font-size:25px;font-weight:bold;cursor:pointer;
+ box-shadow:0 0 18px #008cff;display:none;
+}
+#uw-back-to-top:hover {transform:scale(1.12);}
+</style>
+<button id="uw-back-to-top" aria-label="Back to top">↑</button>
+<script>
+(()=>{
+ const b=document.getElementById('uw-back-to-top');
+ window.addEventListener('scroll',()=> {
+  b.style.display=window.scrollY>300?'block':'none';
+ });
+ b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+})();
+</script>
+<div id="uw-ludo-link" style="text-align:center;padding:20px"><a href="ludo.html" style="display:inline-block;background:linear-gradient(90deg,#713cff,#008cff);color:white;padding:14px 25px;border-radius:12px;text-decoration:none;font-weight:bold">🎲 Play UshanuWORLD Ludo</a></div></body></html>
 
 <style>
 #uw-search, #uw-search-panel, #uw-search-open,
